@@ -158,11 +158,11 @@ h1 em, h2 em { font-family: var(--fonte-italico); font-style: italic; font-weigh
 .hero-foto::before {
   content: ""; position: absolute; inset: 18px -18px -18px 18px;
   border: 1.5px solid rgba(114, 47, 55, 0.45);
-  border-radius: 48px 48px var(--raio) var(--raio); /* arco suave: nao corta a placa da fachada */
+  border-radius: 999px 999px var(--raio) var(--raio);
 }
 .hero-foto img {
   position: relative; width: 100%; height: auto; aspect-ratio: 1200 / 1451; object-fit: cover; object-position: center top;
-  border-radius: 48px 48px var(--raio) var(--raio);
+  border-radius: 999px 999px var(--raio) var(--raio);
   box-shadow: var(--sombra);
 }
 .hero-foto figcaption {
