@@ -1,0 +1,309 @@
+/* ================================================================
+   assets/script.js — comportamento da página, módulos pequenos:
+   1 menu mobile · 2 cabeçalho/progresso · 3 foto dos procedimentos
+   4 formulário → WhatsApp · 5 vídeos · 6 reveal no scroll · 7 parallax
+   Sem JS a página continua legível e o formulário abre o WhatsApp
+   com mensagem genérica.
+   ================================================================ */
+(function () {
+  'use strict';
+
+  var CONFIG = {
+    whatsapp: '5567998285784', // trocar aqui E nos links wa.me do HTML
+    // Legendas da coluna visual dos procedimentos, na ordem do data-img
+    procCaptions: ['Estética facial', 'Lábios & micropigmentação', 'Corporal & massagem', 'Unhas']
+  };
+
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+
+  /* ---------- 1 · Menu mobile ---------- */
+  function initMenu() {
+    var burger = $('#burger');
+    var menu = $('#mmenu');
+    if (!burger || !menu) return;
+
+    function setMenu(open) {
+      menu.classList.toggle('open', open);
+      menu.inert = !open;
+      document.body.classList.toggle('menu-open', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) {
+        var first = menu.querySelector('a');
+        if (first) first.focus({ preventScroll: true });
+      }
+    }
+    function isOpen() { return menu.classList.contains('open'); }
+
+    burger.addEventListener('click', function () { setMenu(!isOpen()); });
+    $$('a', menu).forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') { setMenu(false); burger.focus(); return; }
+      if (e.key === 'Tab') { // mantém o foco dentro do menu aberto
+        var focusables = [burger].concat($$('a', menu));
+        var i = focusables.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); focusables[focusables.length - 1].focus(); }
+        else if (!e.shiftKey && i === focusables.length - 1) { e.preventDefault(); focusables[0].focus(); }
+      }
+    });
+  }
+
+  /* ---------- 2 · Cabeçalho e barra de progresso ---------- */
+  var header = $('header');
+  var progress = $('#progress');
+
+  function updateChrome() {
+    if (header) header.classList.toggle('scrolled', window.scrollY > 24);
+    if (progress) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progress.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    }
+  }
+
+  /* ---------- 3 · Foto dos procedimentos (desktop) ----------
+     Hover, foco ou abertura de uma categoria troca a mídia da coluna
+     visual. A ordem das mídias em .proc-photo segue o data-img. */
+  function initProcedures() {
+    var medias = $$('.proc-photo img, .proc-photo video, .proc-photo .proc-ph');
+    var caption = $('#procCap');
+    if (!medias.length) return;
+
+    function showMedia(index) {
+      medias.forEach(function (media, j) {
+        var active = index === j;
+        media.classList.toggle('on', active);
+        if (media.tagName === 'VIDEO') {
+          if (active && !reducedMotion) playSafe(media);
+          else media.pause();
+        }
+      });
+      if (caption && caption.textContent !== CONFIG.procCaptions[index]) {
+        caption.textContent = CONFIG.procCaptions[index];
+        caption.classList.remove('swap');
+        void caption.offsetWidth; // reinicia a animação da legenda
+        caption.classList.add('swap');
+      }
+    }
+
+    $$('details.proc').forEach(function (item) {
+      var index = Number(item.getAttribute('data-img'));
+      var summary = item.querySelector('summary');
+      summary.addEventListener('mouseenter', function () { showMedia(index); });
+      summary.addEventListener('focus', function () { showMedia(index); });
+      item.addEventListener('toggle', function () { if (item.open) showMedia(index); });
+    });
+  }
+
+  /* ---------- 4 · Formulário → mensagem pronta no WhatsApp ---------- */
+  function initBookingForm() {
+    var form = $('#bookForm');
+    if (!form) return;
+    var nameInput = $('#fNome');
+    var nameField = $('#fieldNome');
+    var hint = $('#formHint');
+
+    function radioValue(name) {
+      var checked = form.querySelector('input[name="' + name + '"]:checked');
+      return checked ? checked.value : '';
+    }
+
+    function buildMessage() {
+      var name = nameInput.value.trim();
+      var day = radioValue('fDia');
+      var shift = radioValue('fTurno');
+      var visit = radioValue('fVez');
+      var note = $('#fObs').value.trim();
+      var lines = ['Olá! ' + (name ? 'Sou ' + name + '. ' : '') + 'Quero agendar: ' + $('#fProc').value + '.'];
+      if (day || shift) lines.push('Prefiro ' + (day || 'qualquer dia') + (shift ? ', ' + shift : '') + '.');
+      if (visit) lines.push(visit);
+      if (note) lines.push(note);
+      lines.push('Podem me confirmar os horários disponíveis?');
+      return lines.join('\n');
+    }
+
+    function updatePreview() {
+      var bubble = $('#pvBubble');
+      if (bubble) bubble.textContent = buildMessage();
+    }
+
+    function validateName(showError) {
+      var ok = nameInput.value.trim().length >= 2;
+      nameField.classList.toggle('invalid', !ok && showError);
+      nameInput.setAttribute('aria-invalid', !ok && showError ? 'true' : 'false');
+      return ok;
+    }
+
+    form.addEventListener('input', function () {
+      updatePreview();
+      if (nameField.classList.contains('invalid')) validateName(true);
+    });
+    form.addEventListener('change', updatePreview);
+    nameInput.addEventListener('blur', function () {
+      if (nameInput.value.trim()) validateName(true);
+    });
+    updatePreview();
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!validateName(true)) {
+        if (hint) hint.textContent = 'Falta só seu nome para montar a mensagem.';
+        nameInput.focus();
+        return;
+      }
+      var url = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(buildMessage());
+      var button = $('#fBtn');
+      var originalLabel = button.innerHTML;
+      button.innerHTML = 'Abrindo o WhatsApp…';
+      button.disabled = true;
+
+      var opened = window.open(url, '_blank', 'noopener');
+      var fallback = $('#fFallback');
+      if (opened) {
+        if (hint) hint.textContent = 'WhatsApp aberto com a mensagem pronta — é só tocar em enviar por lá. A equipe confirma a disponibilidade.';
+        if (fallback) fallback.classList.remove('show');
+      } else { // navegador bloqueou a abertura automática: oferece o link
+        if (hint) hint.textContent = 'O navegador bloqueou a abertura automática. Use o link abaixo:';
+        $('#fFallbackLink').href = url;
+        if (fallback) fallback.classList.add('show');
+      }
+      setTimeout(function () {
+        button.innerHTML = originalLabel;
+        button.disabled = false;
+      }, 2200);
+    });
+  }
+
+  /* ---------- 5 · Vídeos: tocam só quando visíveis ----------
+     O vídeo da premiação tem versão 4K (data-hires) servida apenas em
+     tela grande e conexão rápida; no mobile fica a versão leve. */
+  function playSafe(video) {
+    var promise = video.play();
+    if (promise) promise.catch(function () {});
+  }
+
+  function initVideos() {
+    $$('video[data-hires]').forEach(function (video) {
+      var conn = navigator.connection || {};
+      var fast = !conn.saveData && (!conn.effectiveType || conn.effectiveType === '4g');
+      if (window.matchMedia('(min-width: 1024px)').matches && fast) {
+        var source = video.querySelector('source');
+        if (source) { source.src = video.getAttribute('data-hires'); video.load(); }
+      }
+    });
+
+    if (reducedMotion || !('IntersectionObserver' in window)) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var video = entry.target;
+        var inProcPhoto = video.closest('.proc-photo');
+        if (entry.isIntersecting && (!inProcPhoto || video.classList.contains('on'))) playSafe(video);
+        else video.pause();
+      });
+    }, { threshold: 0.25 });
+    $$('video[data-loop]').forEach(function (video) { observer.observe(video); });
+  }
+
+  /* ---------- 6 · Reveal no scroll ----------
+     Elementos .rv e .divide ganham .in ao entrar na tela (uma vez).
+     Com movimento reduzido, tudo já nasce visível. */
+  function initReveal() {
+    var targets = $$('.rv, .divide');
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      targets.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px 8% 0px' });
+    targets.forEach(function (el) { observer.observe(el); });
+  }
+
+  /* ---------- 7 · Parallax sutil ----------
+     data-px="0.04" desloca na vertical; data-px-x na horizontal
+     (palavras-fantasma das divisões). data-px-scale mantém um zoom
+     leve para a foto não mostrar as bordas ao deslocar. */
+  var parallaxItems = [];
+  var parallaxFrame = 0;
+
+  function initParallax() {
+    if (reducedMotion) return;
+    document.body.classList.add('px');
+    parallaxItems = $$('[data-px], [data-px-x]').map(function (el) {
+      return { el: el, current: 0, target: 0 };
+    });
+    requestParallax();
+  }
+
+  function computeParallaxTargets() {
+    var vh = window.innerHeight;
+    var mobile = window.innerWidth <= 640;
+    parallaxItems.forEach(function (item) {
+      var rect = item.el.getBoundingClientRect();
+      if (rect.bottom < -120 || rect.top > vh + 120) { item.target = item.current; return; }
+      var p = (rect.top + rect.height / 2 - vh / 2) / vh; // -0,5..0,5 na tela
+      if (item.el.hasAttribute('data-px-x')) {
+        var capX = mobile ? 14 : 58;
+        item.target = clamp(-p * parseFloat(item.el.getAttribute('data-px-x')) * vh, capX);
+      } else {
+        var cap = Math.min(mobile ? 13 : 24, Math.max(8, rect.height * 0.035));
+        item.target = clamp(-p * parseFloat(item.el.getAttribute('data-px')) * vh * (mobile ? 0.6 : 1), cap);
+      }
+    });
+  }
+
+  function clamp(value, cap) { return Math.max(-cap, Math.min(cap, value)); }
+
+  function parallaxStep() {
+    parallaxFrame = 0;
+    var moving = false;
+    parallaxItems.forEach(function (item) {
+      var diff = item.target - item.current;
+      if (Math.abs(diff) > 0.05) { item.current += diff * 0.11; moving = true; }
+      else item.current = item.target;
+      if (item.el.hasAttribute('data-px-x')) {
+        item.el.style.transform = 'translate(-50%, 0) translateX(' + item.current.toFixed(1) + 'px)';
+      } else {
+        item.el.style.transform = 'translateY(' + item.current.toFixed(1) + 'px)' +
+          (item.el.hasAttribute('data-px-scale') ? ' scale(1.09)' : '');
+      }
+    });
+    if (moving) parallaxFrame = requestAnimationFrame(parallaxStep);
+  }
+
+  function requestParallax() {
+    if (!parallaxItems.length) return;
+    computeParallaxTargets();
+    if (!parallaxFrame) parallaxFrame = requestAnimationFrame(parallaxStep);
+  }
+
+  /* ---------- Liga tudo ---------- */
+  initMenu();
+  initProcedures();
+  initBookingForm();
+  initVideos();
+  initReveal();
+  initParallax();
+  updateChrome();
+
+  window.addEventListener('scroll', function () {
+    updateChrome();
+    requestParallax();
+  }, { passive: true });
+  window.addEventListener('resize', function () {
+    updateChrome();
+    requestParallax();
+  });
+})();

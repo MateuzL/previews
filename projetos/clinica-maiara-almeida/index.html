@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Clínica Maiara Almeida: estética facial e corporal, micropigmentação, massagem e unhas em Ladário-MS. Agende pelo WhatsApp.">
+  <meta property="og:title" content="Maiara Almeida — Estética Avançada · Ladário-MS">
+  <meta property="og:description" content="Estética facial e corporal, micropigmentação, massagem e unhas em Ladário-MS, desde 2020.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/maiara-hero.webp">
+  <link rel="icon" type="image/svg+xml" href="assets/simbolo.svg">
+  <title>Maiara Almeida — Estética Avançada · Ladário-MS</title>
+
+  <!-- Marca que há JavaScript: as animações de entrada só valem com .js -->
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Todo o visual fica em assets/style.css (seções numeradas) -->
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <!-- ================================================================
+       CLÍNICA MAIARA ALMEIDA — index.html: só estrutura e conteúdo (prévia)
+       Manutenção rápida:
+       · WhatsApp da clínica: busque 5567998285784 (HTML + CONFIG em assets/script.js)
+       · Preços: seção Procedimentos E opções do formulário (2 lugares)
+       · Visual/cores/fontes: assets/style.css (variáveis na seção 0)
+       · Comportamento/motion: assets/script.js (módulos numerados)
+       ================================================================ -->
+
+  <!-- Símbolo da marca (traço do logo), reutilizado via <use href="#marca"> -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <path id="marca" d="M58 122 C22 96 10 68 24 44 C36 24 58 28 64 50 C68 24 92 8 110 24 C130 42 116 88 64 130 M64 50 C72 72 70 96 52 114" />
+    </defs>
+  </svg>
+
+  <a class="skip" href="#inicio">Ir para o conteúdo</a>
+
+  <!-- ===== Cabeçalho fixo ===== -->
+  <header>
+    <div class="head-in">
+      <a class="brand" href="#inicio" aria-label="Maiara Almeida — Estética Avançada, voltar ao início">
+        <img src="assets/logo.svg" alt="Logo Maiara Almeida — Estética Avançada" width="886" height="352">
+      </a>
+      <nav class="desk" aria-label="Navegação principal">
+        <a href="#clinica">A clínica</a>
+        <a href="#procedimentos">Procedimentos</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a class="btn btn-dark" href="https://wa.me/5567998285784?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Maiara%20Almeida." target="_blank" rel="noopener">Agendar <span class="arr" aria-hidden="true">→</span></a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mmenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu mobile (tela cheia) -->
+  <div class="mmenu" id="mmenu" aria-hidden="true" inert>
+    <a class="big" href="#clinica">A <em>clínica</em></a>
+    <a class="big" href="#procedimentos">Procedimentos</a>
+    <a class="big" href="#equipe">Equipe</a>
+    <a class="big" href="#avaliacoes">Avaliações</a>
+    <a class="btn btn-paper" href="https://wa.me/5567998285784?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Maiara%20Almeida." target="_blank" rel="noopener">Agendar no WhatsApp <span class="arr" aria-hidden="true">→</span></a>
+    <p class="mono">Ladário — MS</p>
+  </div>
+
+  <!-- Barra de progresso de leitura -->
+  <div id="progress" aria-hidden="true"></div>
+
+  <main id="inicio" tabindex="-1">
+
+    <!-- ===== Hero ===== -->
+    <div class="hero">
+      <div class="hero-txt">
+        <p class="hero-eyebrow mono">Estética avançada · Ladário — MS</p>
+        <h1>
+          <span class="hl"><span>Beleza que continua</span></span>
+          <span class="hl"><span>sendo <em>você.</em></span></span>
+        </h1>
+        <p class="hero-sub">Facial e corporal, micropigmentação, massagem e unhas — num só endereço.</p>
+        <div class="hero-cta">
+          <a class="btn btn-dark" href="https://wa.me/5567998285784?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Maiara%20Almeida." target="_blank" rel="noopener">Agendar avaliação <span class="arr" aria-hidden="true">→</span></a>
+          <a class="link-u" href="#procedimentos">Ver procedimentos</a>
+        </div>
+        <p class="hero-proof mono">
+          <span><b>Prêmio Corumbá 2026</b></span>
+          <span>Google <b>5,0</b> · 16 avaliações</span>
+          <span>Desde <b>2020</b></span>
+        </p>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/maiara-hero.webp" alt="Retrato de Maiara Almeida em luz dourada do fim de tarde" width="1600" height="1600" fetchpriority="high">
+        <figcaption class="mono">Maiara Almeida · fundadora</figcaption>
+      </figure>
+      <svg class="hero-line" viewBox="0 0 130 140" aria-hidden="true"><use href="#marca" /></svg>
+    </div>
+
+    <!-- Divisão de capítulo: --from/--to são as cores das seções vizinhas -->
+    <div class="divide divide--to-alt" aria-hidden="true">
+      <span class="ghost" data-px-x="0.07">cuidado</span>
+      <div class="divide-in">
+        <span class="d-rule"></span>
+        <span class="d-badge"><svg viewBox="0 0 130 140"><use href="#marca" /></svg></span>
+        <span class="d-rule r"></span>
+      </div>
+    </div>
+
+    <!-- ===== 01 · A clínica ===== -->
+    <section id="clinica">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <p class="label mono">01 — A clínica</p>
+            <h2>
+              <span class="tl"><span>Estética avançada,</span></span>
+              <span class="tl"><span>feita em <em>Ladário</em></span></span>
+            </h2>
+          </div>
+        </div>
+        <div class="clinic">
+          <div class="clinic-txt rv stagger">
+            <p><strong>4,7 mil seguidoras</strong> no Instagram e uma <strong>sala nova</strong>, reformada no verde-petróleo da marca.</p>
+            <div class="facts">
+              <div class="fact">
+                <span class="mono">Desde 2020</span>
+                <p>Clientela construída no boca a boca.</p>
+              </div>
+              <div class="fact">
+                <span class="mono">Avaliação primeiro</span>
+                <p>Plano explicado antes de você decidir.</p>
+              </div>
+              <div class="fact">
+                <span class="mono">Equipe completa</span>
+                <p>Biomédica, fisioterapeuta e manicure.</p>
+              </div>
+            </div>
+            <p class="clinic-cta"><a class="link-u" href="#procedimentos">Ver procedimentos e preços →</a></p>
+          </div>
+          <figure class="clinic-photo rv d1">
+            <div class="ph">
+              <img data-px="0.045" data-px-scale src="assets/sala.webp" alt="Sala nova da Clínica Maiara Almeida, parede verde-petróleo e mesa de atendimento" width="1152" height="2096" loading="lazy">
+            </div>
+            <figcaption class="mono"><span>Sala nova</span><span>Junho de 2026</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="divide divide--to-paper" aria-hidden="true">
+      <span class="ghost" data-px-x="-0.07">procedimentos</span>
+      <div class="divide-in">
+        <span class="d-rule"></span>
+        <span class="d-badge"><svg viewBox="0 0 130 140"><use href="#marca" /></svg></span>
+        <span class="d-rule r"></span>
+      </div>
+    </div>
+
+    <!-- ===== 02 · Procedimentos e preços =====
+         Cada categoria é um <details class="proc" data-img="N">; N é a posição
+         da mídia correspondente na coluna .proc-photo (desktop). No mobile a
+         mídia aparece dentro do próprio item (.ph-m). Ao trocar preço aqui,
+         trocar também na opção equivalente do formulário. -->
+    <section id="procedimentos">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <p class="label mono">02 — Procedimentos</p>
+            <h2>
+              <span class="tl"><span>Escolha por onde</span></span>
+              <span class="tl"><span><em>começar</em></span></span>
+            </h2>
+          </div>
+          <p class="side">Preço e duração de cada sessão.</p>
+        </div>
+
+        <!-- Mídias (24/12/2026): uso definitivo sujeito à autorização da clínica/pacientes.
+             Corporal: sessão real de PEIM; URL original não localizada nas 85 publicações
+             lidas do perfil oficial — confirmar origem/autorização antes de publicar.
+             Fontes oficiais p/ troca futura: liberação miofascial
+             https://www.instagram.com/reel/DW17T3WISOp/ · massagem+drenagem
+             https://www.instagram.com/reel/DMyKFYovPZR/
+             Unhas: placeholder rotulado, sem foto real em qualidade utilizável.
+             Fontes mapeadas: https://www.instagram.com/p/DHBZod8xEEx/ ·
+             https://www.instagram.com/p/DF-sNHjJj6up/ ·
+             https://www.instagram.com/reel/DFv82mqpgmy/ ·
+             https://www.instagram.com/p/DRkb8-YidjP/ — pedir originais à clínica. -->
+        <div class="proc-wrap">
+          <div class="proc-list rv">
+
+            <details class="proc" data-img="0" open>
+              <summary>
+                <span class="no mono">01</span>
+                <h3>Estética <em>facial</em></h3>
+                <span class="area mono">Rosto · pele</span>
+                <span class="plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="proc-body">
+                <figure class="ph-m">
+                  <video data-loop muted loop playsinline preload="metadata" poster="assets/facial-poster.webp" aria-label="Vídeo de tratamento facial na Clínica Maiara Almeida">
+                    <source src="assets/facial-video.mp4" type="video/mp4">
+                  </video>
+                </figure>
+                <p>Resultado natural, pele cuidada.</p>
+                <ul class="proc-items">
+                  <li>Avaliação facial <span><b>R$ 50</b> · 30 min</span></li>
+                  <li>Toxina botulínica <span><b>consultar</b></span></li>
+                  <li>Preenchimento labial · 1 ml <span><b>R$ 850</b> · 90 min</span></li>
+                  <li>Preenchimento facial · 1 ml <span><b>R$ 850</b> · 60 min</span></li>
+                  <li>Limpeza de pele <span><b>R$ 140</b> · 90 min</span></li>
+                  <li>Microagulhamento facial <span><b>R$ 160</b> · 60 min</span></li>
+                  <li>Peeling coreano <span><b>R$ 150</b> · 60 min</span></li>
+                  <li>Peeling de diamante <span><b>R$ 100</b> · 45 min</span></li>
+                  <li>Revitalização facial <span><b>R$ 100</b> · 60 min</span></li>
+                </ul>
+                <a class="link-u" href="https://wa.me/5567998285784?text=Ol%C3%A1!%20Quero%20saber%20sobre%20est%C3%A9tica%20facial." target="_blank" rel="noopener">Agendar estética facial →</a>
+              </div>
+            </details>
+
+            <details class="proc" data-img="1">
+              <summary>
+                <span class="no mono">02</span>
+                <h3>Lábios &amp; <em>micropigmentação</em></h3>
+                <span class="area mono">Cor · contorno</span>
+                <span class="plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="proc-body">
+                <figure class="ph-m">
+                  <img class="crop-lips" src="assets/labios-gloss.webp" alt="Close de lábios após preenchimento labial na clínica" loading="lazy">
+                </figure>
+                <p>Cor e contorno com efeito batom.</p>
+                <ul class="proc-items">
+                  <li>Micropigmentação labial <span><b>R$ 350</b> · 2 h</span></li>
+                  <li>Microblading fio a fio <span><b>R$ 300</b> · 80 min</span></li>
+                  <li>Micropigmentação ombré shadow <span><b>R$ 300</b> · 90 min</span></li>
+                  <li>Design de sobrancelhas com henna <span><b>R$ 45</b> · 60 min</span></li>
+                  <li>Design simples <span><b>R$ 35</b> · 30 min</span></li>
+                  <li>Cílios de seda <span><b>R$ 50</b> · 30 min</span></li>
+                  <li>Combo henna com cílios <span><b>R$ 80</b> · 60 min</span></li>
+                </ul>
+                <a class="link-u" href="https://wa.me/5567998285784?text=Ol%C3%A1!%20Quero%20saber%20sobre%20micropigmenta%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar micropigmentação →</a>
+              </div>
+            </details>
+
+            <details class="proc" data-img="2">
+              <summary>
+                <span class="no mono">03</span>
+                <h3>Corporal &amp; <em>massagem</em></h3>
+                <span class="area mono">Corpo · bem-estar</span>
+                <span class="plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="proc-body">
+                <figure class="ph-m">
+                  <img class="crop-leg" src="assets/corporal-peim.webp" alt="Aplicação de PEIM para microvasos na perna de uma cliente" loading="lazy">
+                </figure>
+                <p>Massagem e tratamentos corporais.</p>
+                <ul class="proc-items">
+                  <li>Avaliação corporal <span><b>R$ 50</b> · 30 min</span></li>
+                  <li>Drenagem linfática <span><b>R$ 100</b> · 50 min</span></li>
+                  <li>Liberação miofascial <span><b>R$ 150</b> · 60 min</span></li>
+                  <li>PEIM · tratamento para microvasos <span><b>R$ 150</b> · 90 min</span></li>
+                  <li>Radiofrequência corporal <span><b>R$ 100</b> · 60 min</span></li>
+                  <li>Ultrassom corporal <span>a partir de <b>R$ 100</b> · 60 min</span></li>
+                  <li>Depilação <span><b>R$ 15–55</b> · buço a perna</span></li>
+                  <li>Harmonização de glúteo <span><b>consultar</b> · biomédica</span></li>
+                </ul>
+                <a class="link-u" href="https://wa.me/5567998285784?text=Ol%C3%A1!%20Quero%20saber%20sobre%20est%C3%A9tica%20corporal." target="_blank" rel="noopener">Agendar corporal →</a>
+              </div>
+            </details>
+
+            <details class="proc" data-img="3">
+              <summary>
+                <span class="no mono">04</span>
+                <h3><em>Unhas</em></h3>
+                <span class="area mono">Mãos · pés</span>
+                <span class="plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="proc-body">
+                <figure class="ph-m">
+                  <div class="proc-ph" role="img" aria-label="Espaço reservado para foto real de manicure e pedicure da Clínica Maiara Almeida, ainda a caminho">
+                    <svg viewBox="0 0 130 140" aria-hidden="true"><use href="#marca" /></svg>
+                    <span class="ph-tag mono">Foto real a caminho</span>
+                    <span class="ph-word">Unhas</span>
+                    <span class="ph-rule" aria-hidden="true"></span>
+                  </div>
+                </figure>
+                <p>Manicure, pedicure e design.</p>
+                <ul class="proc-items">
+                  <li>Manicure <span><b>R$ 30</b> · 60 min</span></li>
+                  <li>Pedicure <span><b>R$ 35</b> · 60 min</span></li>
+                  <li>Pé e mão <span><b>R$ 60</b> · 2 h</span></li>
+                  <li>Plástica dos pés <span><b>R$ 70</b> · 60 min</span></li>
+                  <li>Unhas postiças <span><b>R$ 55</b> · 60 min</span></li>
+                </ul>
+                <a class="link-u" href="https://wa.me/5567998285784?text=Ol%C3%A1!%20Quero%20agendar%20unhas." target="_blank" rel="noopener">Agendar unhas →</a>
+              </div>
+            </details>
+
+          </div>
+
+          <!-- Coluna visual (desktop): a mídia .on é a da categoria ativa.
+               A ordem aqui precisa acompanhar o data-img de cada categoria. -->
+          <figure class="proc-photo rv d1" aria-hidden="true">
+            <video class="on" data-loop muted loop playsinline preload="metadata" poster="assets/facial-poster.webp" aria-hidden="true" tabindex="-1">
+              <source src="assets/facial-video.mp4" type="video/mp4">
+            </video>
+            <img class="crop-lips" src="assets/labios-gloss.webp" alt="" loading="lazy">
+            <img class="crop-leg" src="assets/corporal-peim.webp" alt="" loading="lazy">
+            <div class="proc-ph">
+              <svg viewBox="0 0 130 140" aria-hidden="true"><use href="#marca" /></svg>
+              <span class="ph-tag mono">Foto real a caminho</span>
+              <span class="ph-word">Unhas</span>
+              <span class="ph-rule" aria-hidden="true"></span>
+            </div>
+            <figcaption class="mono" id="procCap">Estética facial</figcaption>
+          </figure>
+        </div>
+
+        <p class="proc-note">Tabela completa na <a href="https://online.maapp.com.br/esteticamaiaraalmeida" target="_blank" rel="noopener">agenda online</a>.</p>
+      </div>
+    </section>
+
+    <div class="divide divide--to-alt" aria-hidden="true">
+      <span class="ghost" data-px-x="0.07">equipe</span>
+      <div class="divide-in">
+        <span class="d-rule"></span>
+        <span class="d-badge"><svg viewBox="0 0 130 140"><use href="#marca" /></svg></span>
+        <span class="d-rule r"></span>
+      </div>
+    </div>
+
+    <!-- ===== 03 · Equipe ===== -->
+    <section id="equipe">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <p class="label mono">03 — Equipe</p>
+            <h2>
+              <span class="tl"><span>Quem cuida</span></span>
+              <span class="tl"><span>de <em>você</em></span></span>
+            </h2>
+          </div>
+        </div>
+        <div class="team">
+          <article class="member rv">
+            <span class="no mono">01</span>
+            <div>
+              <h3>Maiara <em>Almeida</em></h3>
+              <p class="role mono">Estética avançada · Fundadora</p>
+            </div>
+            <p>Facial, corporal e micropigmentação.</p>
+          </article>
+          <article class="member rv">
+            <span class="no mono">02</span>
+            <div>
+              <h3>Dayanne Helen</h3>
+              <p class="role mono">Biomédica · CRBM 71545</p>
+            </div>
+            <p>Harmonização de glúteo.</p>
+          </article>
+          <article class="member rv">
+            <span class="no mono">03</span>
+            <div>
+              <h3>Alessandra Alzamende</h3>
+              <p class="role mono">Fisioterapeuta</p>
+            </div>
+            <p>Corumbá, Ladário e domiciliar.</p>
+          </article>
+          <article class="member rv">
+            <span class="no mono">04</span>
+            <div>
+              <h3>Alessandra Rodrigues</h3>
+              <p class="role mono">Manicure e pedicure</p>
+            </div>
+            <p>Unhas e design.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="divide divide--to-paper" aria-hidden="true">
+      <span class="ghost" data-px-x="-0.06">reconhecimento</span>
+      <div class="divide-in">
+        <span class="d-rule"></span>
+        <span class="d-badge"><svg viewBox="0 0 130 140"><use href="#marca" /></svg></span>
+        <span class="d-rule r"></span>
+      </div>
+    </div>
+
+    <!-- ===== 04 · Prêmio, avaliações e antes/depois ===== -->
+    <section id="avaliacoes" class="award">
+      <div class="wrap">
+        <div class="award-grid">
+          <!-- Vídeo real da premiação (fonte 720×746): upscale com IA (FSRCNN ×3)
+               para 2160×2238 em premio-video-4k.mp4 (telas grandes/conexão rápida);
+               premio-video.mp4 (1080×1118) é a versão leve, para mobile. -->
+          <figure class="award-photo rv">
+            <div class="ph">
+              <video data-px="0.04" data-px-scale data-loop data-hires="assets/premio-video-4k.mp4" muted loop playsinline preload="metadata" poster="assets/premio-poster.webp" aria-label="Vídeo de Maiara Almeida recebendo o Prêmio Corumbá 2026 no palco">
+                <source src="assets/premio-video.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="trophy" data-px="0.07">
+              <img src="assets/premio-trofeu.webp" alt="Troféu do Prêmio Corumbá 2026 com o nome Maiara Almeida Estética Avançada" loading="lazy">
+            </div>
+            <figcaption class="mono">Prêmio Corumbá · dezembro de 2026</figcaption>
+          </figure>
+
+          <div class="award-txt rv d1 stagger">
+            <p class="label mono">04 — Reconhecimento</p>
+            <h2><span class="tl"><span>Prêmio Corumbá <em>2026</em></span></span></h2>
+            <p>Empreendedorismo, Criatividade e Inovação.</p>
+            <p class="stars" role="img" aria-label="Cinco de cinco estrelas">★★★★★</p>
+            <p><strong>Nota 5,0 no Google</strong>, em 16 avaliações.</p>
+            <p class="bigquote">“A melhor clínica de beleza da região!!!!”</p>
+            <p class="quote-who mono">Aline — avaliação no Google</p>
+            <div class="notes">
+              <div class="note">
+                <p class="q">Atendimento elogiado, lugar lindo e profissionais educadas.</p>
+                <b class="mono">Thaysia L.</b>
+              </div>
+              <div class="note">
+                <p class="q">Profissional excelente.</p>
+                <b class="mono">Rosenira A.</b>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Antes/depois: casos publicados pela clínica (autorização das
+             pacientes pendente para uso definitivo, como nas demais mídias). -->
+        <div class="results rv">
+          <div>
+            <h3>
+              <span class="tl"><span>Antes, depois —</span></span>
+              <span class="tl"><span>e o resultado <em>de perto</em></span></span>
+            </h3>
+            <p>Casos da clínica. Cada plano começa com avaliação.</p>
+            <p class="results-cta">
+              <a class="btn btn-dark" href="https://www.instagram.com/esteticamaiaraalmeida/" target="_blank" rel="noopener">Mais casos no Instagram <span class="arr" aria-hidden="true">↗</span></a>
+            </p>
+          </div>
+          <div class="ba-grid">
+            <figure>
+              <div class="ph"><img src="assets/antes-depois-toxina.webp" alt="Antes e depois de aplicação de toxina botulínica, publicado pela Clínica Maiara Almeida" width="1080" height="1080" loading="lazy"></div>
+              <figcaption class="mono"><span>Toxina botulínica</span><b>antes · depois</b></figcaption>
+            </figure>
+            <figure>
+              <div class="ph"><img src="assets/micro-labial.webp" alt="Close de lábios com micropigmentação labial em tom vermelho, publicado pela clínica" width="1400" height="1400" loading="lazy"></div>
+              <figcaption class="mono"><span>Micropigmentação labial</span><b>resultado</b></figcaption>
+            </figure>
+            <!-- Vídeo real do Instagram oficial (reel DaQ8dlhI0kO), close de lábios 5,7s–9,4s, mudo em loop. -->
+            <figure>
+              <div class="ph">
+                <video data-loop muted loop playsinline preload="metadata" poster="assets/labios-poster.webp" aria-label="Vídeo de close de lábios após preenchimento labial, publicado pela Clínica Maiara Almeida">
+                  <source src="assets/labios-video.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="mono"><span>Preenchimento labial</span><b>resultado em vídeo</b></figcaption>
+            </figure>
+            <!-- Casos de 24/12/2026, uma foto de cada:
+                 preenchimento labial 1 ml https://www.instagram.com/p/DdFGWEpGaLy/
+                 toxina + preenchimento, cliente sorrindo https://www.instagram.com/p/DaTOikOlb9Y/?img_index=2 -->
+            <figure>
+              <div class="ph"><img class="crop-profile" src="assets/antes-depois-labial-1ml.webp" alt="Antes e depois de preenchimento labial de 1 ml, perfil dos lábios, publicado pela Clínica Maiara Almeida" width="1080" height="1299" loading="lazy"></div>
+              <figcaption class="mono"><span>Preenchimento labial · 1 ml</span><b>antes · depois</b></figcaption>
+            </figure>
+            <figure>
+              <div class="ph"><img src="assets/antes-depois-toxina-sorrindo.webp" alt="Antes e depois de toxina botulínica, cliente sorrindo nos dois momentos, publicado pela Clínica Maiara Almeida" width="1080" height="1080" loading="lazy"></div>
+              <figcaption class="mono"><span>Toxina botulínica</span><b>antes · depois</b></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divide to-dark" aria-hidden="true">
+      <span class="ghost" data-px-x="0.07">agende</span>
+      <div class="divide-in">
+        <span class="d-rule"></span>
+        <span class="d-badge"><svg viewBox="0 0 130 140"><use href="#marca" /></svg></span>
+        <span class="d-rule r"></span>
+      </div>
+    </div>
+
+    <!-- ===== 05 · Agendamento ===== -->
+    <section id="agendar" class="book">
+      <svg class="wm" viewBox="0 0 130 140" aria-hidden="true"><use href="#marca" /></svg>
+      <div class="wrap">
+        <div class="book-grid">
+          <div class="rv stagger">
+            <p class="label mono">05 — Agendamento</p>
+            <h2>
+              <span class="tl"><span>Sua próxima versão</span></span>
+              <span class="tl"><span>começa com uma <em>conversa.</em></span></span>
+            </h2>
+            <p class="sub">Mensagem pronta no WhatsApp, ou reserva na agenda online.</p>
+            <div class="book-cta">
+              <a class="btn btn-paper" href="https://wa.me/5567998285784?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Maiara%20Almeida." target="_blank" rel="noopener">WhatsApp (67) 99828-5784</a>
+              <a class="link-u" href="https://online.maapp.com.br/esteticamaiaraalmeida" target="_blank" rel="noopener">Agendar online ↗</a>
+            </div>
+            <div class="book-info">
+              <div>
+                <h3>Endereço</h3>
+                <p>Rua Nossa Sra. dos Navegantes, 80<br>Santo Antônio · Ladário-MS · 79370-000</p>
+              </div>
+              <div>
+                <h3>Horário</h3>
+                <p>Terça a sexta · 9h–11h e 13h–18h<br>Sábado · 9h–11h e 13h–17h<br><span class="note-hours">Com hora marcada.</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulário em 3 passos: monta a mensagem e abre o WhatsApp.
+               Sem JavaScript, o botão abre o WhatsApp com texto genérico. -->
+          <form class="form rv d1" id="bookForm" aria-describedby="formHint" action="https://wa.me/5567998285784" method="get" target="_blank" rel="noopener" novalidate>
+            <h3>Pedir um horário</h3>
+            <p>Sem compromisso.</p>
+
+            <p class="step mono">01 · Você</p>
+            <div class="field" id="fieldNome">
+              <label class="mono" for="fNome">Seu nome *</label>
+              <input id="fNome" type="text" placeholder="Como podemos te chamar?" autocomplete="name" aria-required="true" aria-describedby="errNome">
+              <p class="err" id="errNome" role="alert">Conta pra gente seu nome.</p>
+            </div>
+            <fieldset class="chips">
+              <legend class="mono">Primeira vez na clínica?</legend>
+              <label class="chip"><input type="radio" name="fVez" value="É minha primeira vez na clínica."><span>Primeira vez</span></label>
+              <label class="chip"><input type="radio" name="fVez" value="Já sou cliente da clínica."><span>Já sou cliente</span></label>
+            </fieldset>
+
+            <p class="step mono">02 · Procedimento</p>
+            <div class="field">
+              <label class="mono" for="fProc">Procedimento</label>
+              <select id="fProc">
+                <optgroup label="Começar">
+                  <option value="uma avaliação (ainda não sei o procedimento)">Avaliação — ainda não sei</option>
+                  <option value="avaliação facial (R$ 50 · 30 min)">Avaliação facial · R$ 50</option>
+                  <option value="avaliação corporal (R$ 50 · 30 min)">Avaliação corporal · R$ 50</option>
+                </optgroup>
+                <optgroup label="Estética facial">
+                  <option value="toxina botulínica (valor na avaliação)">Toxina botulínica · consultar</option>
+                  <option value="preenchimento labial 1 ml (R$ 850 · 90 min)">Preenchimento labial · R$ 850</option>
+                  <option value="preenchimento facial 1 ml (R$ 850 · 60 min)">Preenchimento facial · R$ 850</option>
+                  <option value="limpeza de pele (R$ 140 · 90 min)">Limpeza de pele · R$ 140</option>
+                  <option value="microagulhamento facial (R$ 160 · 60 min)">Microagulhamento · R$ 160</option>
+                  <option value="peeling coreano (R$ 150 · 60 min)">Peeling coreano · R$ 150</option>
+                  <option value="peeling de diamante (R$ 100 · 45 min)">Peeling de diamante · R$ 100</option>
+                  <option value="revitalização facial (R$ 100 · 60 min)">Revitalização facial · R$ 100</option>
+                </optgroup>
+                <optgroup label="Lábios &amp; micropigmentação">
+                  <option value="micropigmentação labial (R$ 350 · 2 h)">Micropigmentação labial · R$ 350</option>
+                  <option value="microblading fio a fio (R$ 300 · 80 min)">Microblading fio a fio · R$ 300</option>
+                  <option value="micropigmentação ombré shadow (R$ 300 · 90 min)">Ombré shadow · R$ 300</option>
+                  <option value="design de sobrancelhas com henna (R$ 45 · 60 min)">Design com henna · R$ 45</option>
+                  <option value="design simples de sobrancelhas (R$ 35 · 30 min)">Design simples · R$ 35</option>
+                  <option value="cílios de seda (R$ 50 · 30 min)">Cílios de seda · R$ 50</option>
+                  <option value="combo henna com cílios (R$ 80 · 60 min)">Combo henna + cílios · R$ 80</option>
+                </optgroup>
+                <optgroup label="Corporal &amp; massagem">
+                  <option value="drenagem linfática (R$ 100 · 50 min)">Drenagem linfática · R$ 100</option>
+                  <option value="liberação miofascial (R$ 150 · 60 min)">Liberação miofascial · R$ 150</option>
+                  <option value="PEIM para microvasos (R$ 150 · 90 min)">PEIM · microvasos · R$ 150</option>
+                  <option value="radiofrequência corporal (R$ 100 · 60 min)">Radiofrequência · R$ 100</option>
+                  <option value="ultrassom corporal (a partir de R$ 100 · 60 min)">Ultrassom corporal · a partir de R$ 100</option>
+                  <option value="depilação (R$ 15–55)">Depilação · R$ 15–55</option>
+                  <option value="harmonização de glúteo (valor na avaliação)">Harmonização de glúteo · consultar</option>
+                </optgroup>
+                <optgroup label="Unhas">
+                  <option value="manicure (R$ 30 · 60 min)">Manicure · R$ 30</option>
+                  <option value="pedicure (R$ 35 · 60 min)">Pedicure · R$ 35</option>
+                  <option value="pé e mão (R$ 60 · 2 h)">Pé e mão · R$ 60</option>
+                  <option value="plástica dos pés (R$ 70 · 60 min)">Plástica dos pés · R$ 70</option>
+                  <option value="unhas postiças (R$ 55 · 60 min)">Unhas postiças · R$ 55</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <p class="step mono">03 · Dia e turno</p>
+            <fieldset class="chips">
+              <legend class="mono">Dia preferido</legend>
+              <label class="chip"><input type="radio" name="fDia" value="terça"><span>Terça</span></label>
+              <label class="chip"><input type="radio" name="fDia" value="quarta"><span>Quarta</span></label>
+              <label class="chip"><input type="radio" name="fDia" value="quinta"><span>Quinta</span></label>
+              <label class="chip"><input type="radio" name="fDia" value="sexta"><span>Sexta</span></label>
+              <label class="chip"><input type="radio" name="fDia" value="sábado"><span>Sábado</span></label>
+              <label class="chip"><input type="radio" name="fDia" value="" checked><span>Qualquer dia</span></label>
+            </fieldset>
+            <fieldset class="chips">
+              <legend class="mono">Turno</legend>
+              <label class="chip"><input type="radio" name="fTurno" value="de manhã"><span>Manhã · 9h–11h</span></label>
+              <label class="chip"><input type="radio" name="fTurno" value="à tarde"><span>Tarde · 13h–18h</span></label>
+              <label class="chip"><input type="radio" name="fTurno" value="" checked><span>Tanto faz</span></label>
+            </fieldset>
+            <div class="field">
+              <label class="mono" for="fObs">Mensagem <span class="opt">(opcional)</span></label>
+              <textarea id="fObs" rows="2" maxlength="280" placeholder="Ex.: primeiro horário da tarde…"></textarea>
+            </div>
+
+            <!-- Prévia ao vivo da mensagem (atualizada pelo JS) -->
+            <div class="preview" aria-hidden="true">
+              <span class="pv-label mono">Sua mensagem</span>
+              <div class="bubble" id="pvBubble"></div>
+            </div>
+
+            <input type="hidden" name="text" value="Olá! Quero agendar uma avaliação na Clínica Maiara Almeida.">
+            <button class="btn btn-paper" type="submit" id="fBtn">Enviar pelo WhatsApp <span class="arr" aria-hidden="true">→</span></button>
+            <p class="hint" id="formHint" role="status" aria-live="polite">O WhatsApp abre com a mensagem pronta — você confirma lá.</p>
+            <p class="fallback" id="fFallback">
+              <a class="link-u" id="fFallbackLink" href="https://wa.me/5567998285784" target="_blank" rel="noopener">Abrir o WhatsApp com a mensagem pronta →</a>
+            </p>
+            <noscript><p class="hint">Sem JavaScript, o botão abre o WhatsApp com uma mensagem genérica — conte nome, procedimento e horário por lá.</p></noscript>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="divide divide--from-dark" aria-hidden="true">
+      <span class="ghost" data-px-x="-0.07">dúvidas</span>
+      <div class="divide-in">
+        <span class="d-rule"></span>
+        <span class="d-badge"><svg viewBox="0 0 130 140"><use href="#marca" /></svg></span>
+        <span class="d-rule r"></span>
+      </div>
+    </div>
+
+    <!-- ===== 06 · Perguntas frequentes ===== -->
+    <section class="faq-sec">
+      <div class="wrap">
+        <div class="faq-grid">
+          <div class="rv">
+            <p class="label mono">06 — Dúvidas</p>
+            <h2>
+              <span class="tl"><span>Perguntas</span></span>
+              <span class="tl"><span><em>frequentes</em></span></span>
+            </h2>
+          </div>
+          <div class="faq rv d1">
+            <details>
+              <summary>Preciso de avaliação antes do procedimento?</summary>
+              <p>Sim. Define o plano, o procedimento e os valores antes de você decidir.</p>
+            </details>
+            <details>
+              <summary>Toxina e harmonização têm preço fechado?</summary>
+              <p>Não — são orçadas na avaliação.</p>
+            </details>
+            <details>
+              <summary>E se eu precisar remarcar?</summary>
+              <p>Confirmação um dia antes pelo WhatsApp. Cancelamento com 24 h.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="divide divide--to-alt" aria-hidden="true">
+    <span class="ghost" data-px-x="0.06">Maiara</span>
+    <div class="divide-in">
+      <span class="d-rule"></span>
+      <span class="d-badge"><svg viewBox="0 0 130 140"><use href="#marca" /></svg></span>
+      <span class="d-rule r"></span>
+    </div>
+  </div>
+
+  <!-- ===== Rodapé ===== -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <img class="flogo" src="assets/logo.svg" alt="Logo Maiara Almeida — Estética Avançada" width="886" height="352" loading="lazy">
+        </div>
+        <div>
+          <h3>Navegação</h3>
+          <ul>
+            <li><a href="#clinica">A clínica</a></li>
+            <li><a href="#procedimentos">Procedimentos</a></li>
+            <li><a href="#equipe">Equipe</a></li>
+            <li><a href="#avaliacoes">Avaliações</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contato</h3>
+          <ul>
+            <li><a href="https://wa.me/5567998285784" target="_blank" rel="noopener">WhatsApp (67) 99828-5784</a></li>
+            <li><a href="https://www.instagram.com/esteticamaiaraalmeida/" target="_blank" rel="noopener">Instagram @esteticamaiaraalmeida</a></li>
+            <li><a href="https://online.maapp.com.br/esteticamaiaraalmeida" target="_blank" rel="noopener">Agenda online</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Visite</h3>
+          <ul>
+            <li>Rua Nossa Sra. dos Navegantes, 80</li>
+            <li>Santo Antônio · Ladário-MS</li>
+            <li>Ter–sex 9h–11h e 13h–18h · Sáb até 17h</li>
+          </ul>
+        </div>
+      </div>
+      <p class="foot-small">© 2026 Clínica Maiara Almeida · Ladário-MS</p>
+    </div>
+  </footer>
+
+  <!-- Barra fixa do mobile: agendar + WhatsApp sempre à mão -->
+  <div class="mobile-bar">
+    <a href="#agendar">Agendar</a>
+    <a href="https://wa.me/5567998285784?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Maiara%20Almeida." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <!-- Comportamento da página: assets/script.js -->
+  <script src="assets/script.js"></script>
+</body>
+
+</html>

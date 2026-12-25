@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <!-- ============================================================
+       CLÍNICA MARISTELA ALBERTO — página institucional / agendamento
+       Estrutura do projeto (manutenção manual):
+         index.html          → conteúdo e estrutura (este arquivo)
+         assets/style.css    → todo o visual, comentado por seções
+         assets/script.js    → interações + lista de procedimentos/preços
+         assets/*.jpg|mp4    → fotos e vídeos reais da clínica
+       Preços e procedimentos ficam em assets/script.js (PROCEDURES).
+       ============================================================ -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clínica Maristela Alberto — Estética em Corumbá-MS</title>
+  <meta name="description" content="Estética facial, corporal e embelezamento em Corumbá-MS, com avaliação individual e naturalidade como padrão. Agende online ou pelo WhatsApp.">
+  <meta name="theme-color" content="#2f5d57">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Clínica Maristela Alberto — Estética em Corumbá-MS">
+  <meta property="og:description" content="Realce sua beleza com ciência e sofisticação. Estética facial, corporal e embelezamento no Centro de Corumbá-MS.">
+  <meta property="og:image" content="assets/retrato-hero.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- ======================= 1. CABEÇALHO ======================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-in">
+      <a class="brand" href="#inicio" aria-label="Clínica Maristela Alberto — voltar ao início">
+        <img src="assets/logo.png" alt="" width="490" height="481">
+        <span class="brand-name">Maristela Alberto<small>Estética · Corumbá-MS</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#sobre">Maristela</a>
+        <a href="#antes-depois">Antes e depois</a>
+        <a href="#procedimentos">Procedimentos</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-small" href="https://online.maapp.com.br/clinicamaristelaalberto" target="_blank" rel="noopener">Agendar</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
+      <a href="#sobre">Maristela</a>
+      <a href="#antes-depois">Antes e depois</a>
+      <a href="#procedimentos">Procedimentos</a>
+      <a href="#videos">Vídeos</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#agendar">Agendamento</a>
+      <a href="#faq">Dúvidas frequentes</a>
+      <a class="btn btn-primary" href="https://online.maapp.com.br/clinicamaristelaalberto" target="_blank" rel="noopener">Agendar horário</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================= 2. HERO ======================= -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-rating">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <strong>5,0 no Google</strong> · Centro de Corumbá-MS
+          </p>
+          <h1>Realce sua beleza<br>com <em>ciência</em> e<br>sofisticação.</h1>
+          <p class="hero-sub">Estética facial, corporal e embelezamento com avaliação
+            individual e naturalidade como padrão.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://online.maapp.com.br/clinicamaristelaalberto" target="_blank" rel="noopener">Agendar horário</a>
+            <a class="btn btn-ghost" href="https://wa.me/5567996129849?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20cl%C3%ADnica%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+          </div>
+          <ul class="hero-points">
+            <li>Atendendo desde 2020</li>
+            <li>Três áreas em um só lugar</li>
+            <li>Valores na agenda online</li>
+          </ul>
+        </div>
+        <figure class="hero-media">
+          <span class="hero-arch">
+            <img src="assets/retrato-hero.jpg" alt="Maristela Alberto, esteticista e cosmetóloga, de blazer branco" fetchpriority="high">
+          </span>
+          <figcaption class="hero-card">
+            <span class="hero-card-dot" aria-hidden="true"></span>
+            <span><strong>Agenda online aberta</strong><small>Escolha o melhor horário</small></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================= 3. SOBRE ======================= -->
+    <section class="section section-tint" id="sobre">
+      <div class="chapter wrap" aria-hidden="true"><span class="chapter-word">cuidado</span><span class="chapter-line"></span><span class="chapter-num">01</span></div>
+      <div class="wrap about-grid">
+        <div class="about-media">
+          <img class="about-main rv-img" src="assets/sobre-retrato.jpg" alt="Maristela Alberto em retrato na clínica" loading="lazy">
+          <img class="about-side rv-img" data-parallax="14" src="assets/sobre-atendimento.jpg" alt="Atendimento sendo realizado na Clínica Maristela Alberto" loading="lazy">
+        </div>
+        <div class="about-copy">
+          <p class="kicker rv">Conheça a Maristela</p>
+          <h2 class="rv">Por trás da clínica,<br><em>uma história de cuidado</em></h2>
+          <p class="rv"><strong>Maristela Alberto da Silva</strong> é esteticista e cosmetóloga e
+            atende desde 2020. Começou em salão de beleza, construiu sua clientela pelo
+            atendimento próximo e, em setembro de 2026, inaugurou a própria clínica
+            multiprofissional no Centro de Corumbá — onde a beleza encontra propósito.</p>
+          <p class="rv">Esposa, mãe e cristã, ela também forma outras profissionais: ministra o
+            curso de limpeza de pele com parte prática acompanhada de perto, do mesmo jeito
+            que atende — olho no detalhe e sem pressa.</p>
+          <blockquote class="rv">
+            “Harmonização não serve para mudar quem você é. Serve para realçar o que já é seu.”
+            <cite>Maristela Alberto · Esteticista e cosmetóloga</cite>
+          </blockquote>
+          <ul class="about-points">
+            <li class="rv"><strong>Avaliação individualizada</strong><span>Plano e valores claros antes de qualquer procedimento.</span></li>
+            <li class="rv"><strong>Naturalidade como padrão</strong><span>Expectativas honestas, sem promessas milagrosas.</span></li>
+            <li class="rv"><strong>Três áreas, um só lugar</strong><span>Facial, corporal e embelezamento na mesma clínica.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 4. ANTES E DEPOIS ======================= -->
+    <section class="section" id="antes-depois">
+      <div class="chapter wrap" aria-hidden="true"><span class="chapter-word">resultados</span><span class="chapter-line"></span><span class="chapter-num">02</span></div>
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker rv">Antes e depois</p>
+          <h2 class="rv">Veja a diferença, <em>arrastando</em></h2>
+          <p class="sec-sub rv">Casos reais publicados no Instagram oficial da clínica.
+            Arraste o controle de cada foto para comparar.</p>
+        </div>
+        <div class="ba-grid">
+          <article class="ba-card rv">
+            <div class="ba" style="--pos:50%">
+              <img class="ba-after" src="assets/ad-labial-depois.jpg" alt="Depois do preenchimento labial de 1 ml" width="1350" height="831">
+              <img class="ba-before" src="assets/ad-labial-antes.jpg" alt="Antes do preenchimento labial" width="1350" height="845">
+              <span class="ba-tag ba-tag-before">Antes</span>
+              <span class="ba-tag ba-tag-after">Depois</span>
+              <span class="ba-handle" aria-hidden="true"></span>
+              <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois do preenchimento labial">
+            </div>
+            <div class="ba-body">
+              <h3>Preenchimento labial · 1 ml</h3>
+              <p>Hidratação de volta, contorno definido e volume delicado, sem perder a identidade.</p>
+              <p class="ba-meta">Pós-imediato · <a href="https://www.instagram.com/p/DePacJyO6Z0/" target="_blank" rel="noopener">Ver no Instagram</a></p>
+            </div>
+          </article>
+          <article class="ba-card rv">
+            <div class="ba" style="--pos:50%">
+              <img class="ba-after" src="assets/ad-rino-depois.jpg" alt="Depois da rinomodelação com preenchimento de mento" width="1040" height="638">
+              <img class="ba-before" src="assets/ad-rino-antes.jpg" alt="Antes da rinomodelação com preenchimento de mento" width="1040" height="638">
+              <span class="ba-tag ba-tag-before">Antes</span>
+              <span class="ba-tag ba-tag-after">Depois</span>
+              <span class="ba-handle" aria-hidden="true"></span>
+              <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da rinomodelação e mento">
+            </div>
+            <div class="ba-body">
+              <h3>Rinomodelação + mento</h3>
+              <p>Mais definição na ponta do nariz, mais projeção no queixo e um perfil equilibrado.</p>
+              <p class="ba-meta">Perfil em equilíbrio · <a href="https://www.instagram.com/p/DgopCFyOLPZ/" target="_blank" rel="noopener">Ver no Instagram</a></p>
+            </div>
+          </article>
+          <article class="ba-card rv">
+            <div class="ba" style="--pos:50%">
+              <img class="ba-after" src="assets/ad-derma-depois.jpg" alt="Depois da limpeza de pele com dermaplaning" width="1080" height="664">
+              <img class="ba-before" src="assets/ad-derma-antes.jpg" alt="Antes da limpeza de pele com dermaplaning" width="1080" height="675">
+              <span class="ba-tag ba-tag-before">Antes</span>
+              <span class="ba-tag ba-tag-after">Depois</span>
+              <span class="ba-handle" aria-hidden="true"></span>
+              <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da limpeza de pele com dermaplaning">
+            </div>
+            <div class="ba-body">
+              <h3>Limpeza de pele + dermaplaning</h3>
+              <p>Renovação delicada da superfície da pele: toque mais liso, tom mais uniforme e brilho natural.</p>
+              <p class="ba-meta">Pós-imediato · <a href="https://www.instagram.com/p/DdRg7zUDh_9/" target="_blank" rel="noopener">Ver no Instagram</a></p>
+            </div>
+          </article>
+          <article class="ba-card rv">
+            <div class="ba" style="--pos:50%">
+              <img class="ba-after" src="assets/ad-lipo-depois.jpg" alt="Depois da lipo injetável no abdômen" width="1000" height="626">
+              <img class="ba-before" src="assets/ad-lipo-antes.jpg" alt="Antes da lipo injetável no abdômen" width="1000" height="626">
+              <span class="ba-tag ba-tag-before">Antes</span>
+              <span class="ba-tag ba-tag-after">Depois</span>
+              <span class="ba-handle" aria-hidden="true"></span>
+              <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da lipo injetável">
+            </div>
+            <div class="ba-body">
+              <h3>Lipo injetável · abdômen</h3>
+              <p>Protocolo personalizado para a gordura localizada, pensado para cada corpo.</p>
+              <p class="ba-meta">Protocolo personalizado · <a href="https://www.instagram.com/p/DhA-3lLJUIx/" target="_blank" rel="noopener">Ver no Instagram</a></p>
+            </div>
+          </article>
+        </div>
+        <p class="fineprint rv">Resultados variam de pessoa para pessoa e dependem de avaliação
+          individual; fotos de pós-imediato podem mostrar inchaço temporário, que faz parte do
+          processo. Imagens reais do Instagram oficial da clínica, exibidas em prévia — uso
+          definitivo sujeito à autorização da clínica e das pacientes. Mais casos por lá:
+          <a href="https://www.instagram.com/clinicamaristelaalberto/" target="_blank" rel="noopener">siga @clinicamaristelaalberto</a>.</p>
+      </div>
+    </section>
+
+    <!-- ======================= 5. PROCEDIMENTOS ======================= -->
+    <section class="section section-tint" id="procedimentos">
+      <div class="chapter wrap" aria-hidden="true"><span class="chapter-word">procedimentos</span><span class="chapter-line"></span><span class="chapter-num">03</span></div>
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker rv">Áreas e procedimentos</p>
+          <h2 class="rv">Comece pela sua <em>queixa</em></h2>
+          <p class="sec-sub rv">Não sabe o nome do tratamento? Toque no que você quer cuidar —
+            ou navegue por área. Valores publicados na agenda online da clínica.</p>
+        </div>
+        <div class="concerns rv" role="group" aria-label="Buscar por queixa">
+          <button type="button" data-tab="facial">Lábios e perfil</button>
+          <button type="button" data-tab="facial">Pele e manchas</button>
+          <button type="button" data-tab="facial">Linhas de expressão</button>
+          <button type="button" data-tab="corporal">Vasinhos</button>
+          <button type="button" data-tab="corporal">Inchaço e leveza</button>
+          <button type="button" data-tab="embelezamento">Sobrancelhas e unhas</button>
+        </div>
+        <div class="areas">
+          <a class="area-card rv" href="#procedimentos" data-goto-tab="facial">
+            <img src="assets/area-facial.jpg" alt="Procedimento de estética facial na clínica" width="1037" height="972">
+            <span class="area-body">
+              <strong>Estética facial</strong>
+              <small>Harmonização, preenchimentos e cuidados com a pele.</small>
+              <span class="area-from">Avaliação a partir de <b>R$ 100</b></span>
+            </span>
+          </a>
+          <a class="area-card rv" href="#procedimentos" data-goto-tab="corporal">
+            <img src="assets/area-corporal.jpg" alt="Tratamento de estética corporal na clínica" width="677" height="525">
+            <span class="area-body">
+              <strong>Estética corporal</strong>
+              <small>Leveza, bem-estar e cuidado com o corpo.</small>
+              <span class="area-from">Drenagem linfática <b>R$ 110</b></span>
+            </span>
+          </a>
+          <a class="area-card rv" href="#procedimentos" data-goto-tab="embelezamento">
+            <img src="assets/area-embelezamento.jpg" alt="Cuidado de embelezamento na clínica" width="960" height="930">
+            <span class="area-body">
+              <strong>Embelezamento</strong>
+              <small>Sobrancelhas, unhas, depilação e spa de mãos e pés.</small>
+              <span class="area-from">Design de sobrancelhas <b>R$ 40</b></span>
+            </span>
+          </a>
+        </div>
+        <div class="tabs rv" role="tablist" aria-label="Procedimentos por área">
+          <button type="button" role="tab" id="tab-facial" aria-selected="true" aria-controls="plist" data-tab="facial">Facial</button>
+          <button type="button" role="tab" id="tab-corporal" aria-selected="false" aria-controls="plist" data-tab="corporal" tabindex="-1">Corporal</button>
+          <button type="button" role="tab" id="tab-embelezamento" aria-selected="false" aria-controls="plist" data-tab="embelezamento" tabindex="-1">Embelezamento</button>
+        </div>
+        <!-- Cards gerados por assets/script.js a partir de PROCEDURES -->
+        <ul class="plist" id="plist" role="tabpanel" aria-labelledby="tab-facial"></ul>
+        <p class="fineprint rv">Valores “a partir de” variam conforme avaliação individual.
+          Confirme o valor final e a disponibilidade na agenda online ou pelo WhatsApp antes
+          do procedimento. Nenhum resultado é prometido — cada pele e cada corpo respondem de
+          um jeito. Onde a clínica ainda não liberou foto real do procedimento, a imagem é
+          ilustrativa e vem identificada no selo — não é paciente nem resultado da clínica.</p>
+      </div>
+    </section>
+
+    <!-- ======================= 6. VÍDEOS ======================= -->
+    <section class="section" id="videos">
+      <div class="chapter wrap" aria-hidden="true"><span class="chapter-word">bastidores</span><span class="chapter-line"></span><span class="chapter-num">04</span></div>
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker rv">Direto do Instagram</p>
+          <h2 class="rv">Veja os procedimentos <em>de pertinho</em></h2>
+          <p class="sec-sub rv">Vídeos reais do perfil oficial da clínica,
+            @clinicamaristelaalberto, tocando automaticamente aqui mesmo.</p>
+        </div>
+        <div class="video-grid">
+          <article class="video-card rv">
+            <div class="video-frame">
+              <video muted loop playsinline preload="metadata" poster="assets/poster-limpeza.jpg" aria-label="Vídeo da limpeza de pele premium na clínica">
+                <source src="assets/video-limpeza.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3>Limpeza de pele premium</h3>
+            <p>Higienização, preparo da pele, extração e finalização, passo a passo.</p>
+            <a href="https://www.instagram.com/reel/DgqIVdxhd69/" target="_blank" rel="noopener">Ver no Instagram</a>
+          </article>
+          <article class="video-card rv">
+            <div class="video-frame">
+              <video muted loop playsinline preload="metadata" poster="assets/poster-drenagem.jpg" aria-label="Vídeo da drenagem linfática na clínica">
+                <source src="assets/video-drenagem.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3>Drenagem linfática</h3>
+            <p>Para o corpo inchado e pesado: as manobras que trazem leveza e bem-estar.</p>
+            <a href="https://www.instagram.com/reel/DgFy5oGBZSY/" target="_blank" rel="noopener">Ver no Instagram</a>
+          </article>
+          <article class="video-card rv">
+            <div class="video-frame">
+              <video muted loop playsinline preload="metadata" poster="assets/poster-massagem.jpg" aria-label="Vídeo da massagem relaxante na clínica">
+                <source src="assets/video-massagem.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3>Massagem relaxante</h3>
+            <p>Uma hora para desacelerar: alívio para o corpo e para a mente.</p>
+            <a href="https://www.instagram.com/reel/DeKzrGVB_Qn/" target="_blank" rel="noopener">Ver no Instagram</a>
+          </article>
+          <article class="video-card rv">
+            <div class="video-frame">
+              <video muted loop playsinline preload="metadata" poster="assets/poster-spa-pes.jpg" aria-label="Vídeo da plástica dos pés na clínica">
+                <source src="assets/video-spa-pes.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3>Plástica dos pés</h3>
+            <p>Adeus, ressecamentos e asperezas: pele macia e renovada.</p>
+            <a href="https://www.instagram.com/reel/DeAL3JpBvpb/" target="_blank" rel="noopener">Ver no Instagram</a>
+          </article>
+        </div>
+        <p class="fineprint rv">Vídeos do Instagram oficial da clínica, exibidos em prévia —
+          uso definitivo sujeito à autorização da clínica. Há conteúdo novo por lá todos os
+          dias: <a href="https://www.instagram.com/clinicamaristelaalberto/" target="_blank" rel="noopener">siga @clinicamaristelaalberto</a>.</p>
+      </div>
+    </section>
+
+    <!-- ======================= 7. AVALIAÇÕES ======================= -->
+    <section class="section section-tint" id="avaliacoes">
+      <div class="chapter wrap" aria-hidden="true"><span class="chapter-word">clientes</span><span class="chapter-line"></span><span class="chapter-num">05</span></div>
+      <div class="wrap">
+        <div class="reviews-head">
+          <div>
+            <p class="kicker rv">Quem já foi atendida</p>
+            <h2 class="rv">O que dizem nossas <em>clientes</em></h2>
+            <p class="sec-sub rv">Comentários reais e públicos do Google, sem edição.</p>
+          </div>
+          <div class="score rv">
+            <strong>5,0</strong>
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <small>Todas as avaliações no Google são de cinco estrelas.</small>
+            <a href="https://g.page/r/CTqHUN_2JeGCEBI/" target="_blank" rel="noopener">Ler todas no Google</a>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <figure class="review rv">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <blockquote>“O espaço da Maristela é perfeito, lindo, histórico e organizado. O atendimento de primeira, as meninas e a própria Maristela é transmitem atenção e cuidado. Fiz a limpeza de pele e irei voltar mais vezes.”</blockquote>
+            <figcaption>Paola B<small>Avaliação no Google · há 2 meses</small></figcaption>
+          </figure>
+          <figure class="review rv">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <blockquote>“A experiência foi maravilhosa. Ótimo atendimento, pontual e com profissionais de excelência!”</blockquote>
+            <figcaption>Daisy Marques<small>Avaliação no Google · há uma semana</small></figcaption>
+          </figure>
+          <figure class="review rv">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <blockquote>“A melhor de Corumbá!!! Demorei para confiar em alguém da cidade para fazer a sobrancelha, atendeu a todas as minhas expectativas e melhor ainda, sempre mt gentil, pontual e atenciosa!!!”</blockquote>
+            <figcaption>Aline Aparecida dos Santos Barreto<small>Avaliação no Google · há 5 meses</small></figcaption>
+          </figure>
+          <figure class="review rv">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <blockquote>“Atendimento maravilhoso super atenciosa tira todas suas dúvidas❤️ qualidade dos procedimentos nem se fala amo demais.”</blockquote>
+            <figcaption>vitoria fernandes brajowitch<small>Avaliação no Google · há 4 meses</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 8. AGENDAMENTO ======================= -->
+    <section class="section section-dark" id="agendar">
+      <div class="chapter chapter-dark wrap" aria-hidden="true"><span class="chapter-word">agende</span><span class="chapter-line"></span><span class="chapter-num">06</span></div>
+      <div class="wrap booking-grid">
+        <div class="booking-copy">
+          <p class="kicker kicker-light rv">Agendamento</p>
+          <h2 class="rv">Seu momento de cuidado <em>começa aqui</em></h2>
+          <p class="rv">Agenda online em poucos toques ou uma mensagem no WhatsApp.
+            O cuidado começa antes do procedimento.</p>
+          <ol class="steps">
+            <li class="rv"><strong>Agende</strong><span>Escolha o serviço e o horário que cabem na sua rotina.</span></li>
+            <li class="rv"><strong>Avaliação</strong><span>Análise individual e plano com valores claros.</span></li>
+            <li class="rv"><strong>Cuidado pós</strong><span>Orientações e acompanhamento da sua evolução.</span></li>
+          </ol>
+          <a class="btn btn-light rv" href="https://online.maapp.com.br/clinicamaristelaalberto" target="_blank" rel="noopener">Abrir a agenda online →</a>
+        </div>
+        <form class="booking-form rv" id="bookForm" novalidate>
+          <h3>Solicitar pelo WhatsApp</h3>
+          <p>Só o essencial: seu nome e o procedimento. A mensagem chega pronta no
+            WhatsApp da clínica, (67) 99612-9849.</p>
+          <label for="fName">Seu nome</label>
+          <input id="fName" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required>
+          <label for="fProc">Procedimento</label>
+          <select id="fProc" name="procedimento" required>
+            <option value="">Selecione um procedimento</option>
+            <!-- Opções preenchidas por assets/script.js -->
+          </select>
+          <label for="fWhen">Dia e horário preferidos <small>(opcional)</small></label>
+          <input id="fWhen" name="quando" type="text" placeholder="Ex.: sexta à tarde">
+          <label for="fMsg">Mensagem <small>(opcional)</small></label>
+          <textarea id="fMsg" name="mensagem" rows="3" placeholder="Alguma dúvida ou observação?"></textarea>
+          <p class="form-error" id="formError" role="alert" hidden>Preencha seu nome e escolha um procedimento para continuar.</p>
+          <button class="btn btn-primary btn-block" type="submit">Enviar pelo WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======================= 9. DÚVIDAS ======================= -->
+    <section class="section" id="faq">
+      <div class="chapter wrap" aria-hidden="true"><span class="chapter-word">dúvidas</span><span class="chapter-line"></span><span class="chapter-num">07</span></div>
+      <div class="wrap faq-grid">
+        <div>
+          <p class="kicker rv">Dúvidas frequentes</p>
+          <h2 class="rv">Perguntas <em>frequentes</em></h2>
+          <img class="faq-photo rv-img" src="assets/sobre-equipe.jpg" alt="Equipe da Clínica Maristela Alberto" loading="lazy">
+        </div>
+        <div class="faq-list rv">
+          <details>
+            <summary>Como faço para agendar?</summary>
+            <p>Você pode agendar direto pela
+              <a href="https://online.maapp.com.br/clinicamaristelaalberto" target="_blank" rel="noopener">agenda online da clínica</a>,
+              escolhendo serviço e horário, ou chamar no WhatsApp
+              <a href="https://wa.me/5567996129849" target="_blank" rel="noopener">(67) 99612-9849</a>
+              para tirar dúvidas antes de decidir.</p>
+          </details>
+          <details>
+            <summary>Preciso passar por avaliação antes?</summary>
+            <p>Procedimentos injetáveis começam por uma avaliação individualizada, com valor a
+              partir de R$ 100, conforme a agenda online da clínica. É nela que a Maristela
+              entende o seu rosto, a sua pele e o seu momento, e define o plano e o valor
+              final antes de qualquer procedimento. E é sem compromisso: depois da avaliação,
+              você decide com calma se quer seguir.</p>
+          </details>
+          <details>
+            <summary>Por que alguns valores são “a partir de”?</summary>
+            <p>Porque o valor final depende da avaliação individual: região, quantidade de
+              produto e plano indicado para você. Os valores publicados são os de partida da
+              agenda online, e o valor final é confirmado antes de começar — sem surpresa.</p>
+          </details>
+          <details>
+            <summary>O resultado é garantido?</summary>
+            <p>Nenhum resultado é prometido. Cada pele e cada corpo respondem de um jeito, e a
+              filosofia da clínica é a naturalidade: realçar os seus traços com expectativas
+              honestas, conversadas na avaliação.</p>
+          </details>
+          <details>
+            <summary>Onde fica a clínica?</summary>
+            <p>Na Av. General Rondon, 363, Centro, Corumbá-MS. Você pode
+              <a href="https://maps.app.goo.gl/Xn4ZmsDTjzkd6MaL8" target="_blank" rel="noopener">abrir a rota no Google Maps</a>
+              e acompanhar o dia a dia da clínica no Instagram
+              <a href="https://www.instagram.com/clinicamaristelaalberto/" target="_blank" rel="noopener">@clinicamaristelaalberto</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= 10. RODAPÉ / CONTATO ======================= -->
+  <footer class="site-footer" id="contato">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="Logo da Clínica Maristela Alberto" width="490" height="481" loading="lazy">
+        <p>Estética facial, corporal e embelezamento em Corumbá-MS, com naturalidade,
+          avaliação individual e onde a beleza encontra propósito.</p>
+      </div>
+      <nav aria-label="Links da clínica">
+        <h3>Clínica</h3>
+        <a href="#sobre">Maristela</a>
+        <a href="#antes-depois">Antes e depois</a>
+        <a href="#procedimentos">Procedimentos</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#faq">Dúvidas frequentes</a>
+      </nav>
+      <div>
+        <h3>Contato</h3>
+        <p>Av. General Rondon, 363<br>Centro · Corumbá-MS</p>
+        <a href="https://wa.me/5567996129849" target="_blank" rel="noopener">WhatsApp (67) 99612-9849</a>
+        <a href="https://www.instagram.com/clinicamaristelaalberto/" target="_blank" rel="noopener">Instagram @clinicamaristelaalberto</a>
+        <a href="https://maps.app.goo.gl/Xn4ZmsDTjzkd6MaL8" target="_blank" rel="noopener">Abrir rota no Maps</a>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>Clínica Maristela Alberto · Corumbá-MS</span>
+      <span>Realce sua beleza com ciência e sofisticação.</span>
+    </div>
+  </footer>
+
+  <!-- Barra de ação fixa no mobile -->
+  <div class="mobile-bar">
+    <a class="btn btn-primary" href="https://online.maapp.com.br/clinicamaristelaalberto" target="_blank" rel="noopener">Agendar online</a>
+    <a class="btn btn-ghost" href="https://wa.me/5567996129849" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

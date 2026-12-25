@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- ============================================================
+       POUSADA PINDORAMA — Porto Morrinho, Corumbá-MS
+       Prévia institucional. Estrutura:
+         index.html        → conteúdo
+         assets/style.css  → visual (variáveis no topo)
+         assets/script.js  → menu, reveals, galeria, formulário
+       Para hospedar: suba este arquivo + a pasta assets/ inteira.
+       ============================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pousada Pindorama — Natureza, Pescaria e Boa Companhia | Porto Morrinho, Corumbá-MS</title>
+  <meta name="description" content="Pacote completo de pesca no Rio Paraguai: hospedagem, refeições, barco motorizado, guia, isca e combustível. Grupos de até 47 pescadores em Porto Morrinho, Corumbá-MS. Agenda 2027 aberta.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- ===== Ícones e logo (SVG inline, sem arquivo externo) ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffcf4d"/><stop offset="1" stop-color="#f5a623"/>
+      </linearGradient>
+    </defs>
+    <!-- Logo escolhida/aprovada: sol, pássaro, nome e onda do rio -->
+    <symbol id="logo-pindorama" viewBox="0 0 340 132">
+      <circle cx="282" cy="40" r="31" fill="url(#sunGrad)"/>
+      <path fill="currentColor" d="M238 52c9-3 15-10 18-20 1-6 1-13-1-20 7 6 11 14 11 23 0 4-1 8-3 11 8-4 17-5 26-2l20 6-19 3c-9 5-19 7-29 5-6 5-14 7-22 6l12-7c-5-1-9-3-13-5z"/>
+      <text x="6" y="34" font-family="'Playfair Display',Georgia,serif" font-size="21" font-weight="600" letter-spacing="9" fill="currentColor">POUSADA</text>
+      <text x="2" y="86" font-family="'Playfair Display',Georgia,serif" font-size="47" font-weight="800" letter-spacing="1" fill="currentColor">PINDORAMA</text>
+      <path d="M4 98c42-13 84 9 126-2 42-11 84 8 128-3 26-6 52-4 78 3-26 10-52 12-78 7-44-9-86 8-128 1C88 97 46 110 4 98z" fill="#1b6ca8"/>
+      <text x="6" y="124" font-family="'Manrope',sans-serif" font-size="12.5" font-weight="700" letter-spacing="3.4" fill="currentColor" opacity=".82">PORTO MORRINHO • CORUMBÁ-MS</text>
+    </symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-7 7 7-7 7"/></symbol>
+  </svg>
+
+  <a class="skip" href="#experiencia">Pular para o conteúdo</a>
+
+  <!-- ===== Cabeçalho fixo ===== -->
+  <header class="header" id="header">
+    <a class="brand" href="#inicio" aria-label="Pousada Pindorama — início">
+      <svg class="brand-logo" aria-hidden="true"><use href="#logo-pindorama"/></svg>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navegação principal">
+      <a href="#experiencia">Experiência</a>
+      <a href="#pacote">Pacote completo</a>
+      <a href="#estrutura">Estrutura</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#localizacao">Como chegar</a>
+      <a class="btn btn-wa btn-sm" href="https://wa.me/5567999768883?text=Ol%C3%A1!%20Quero%20reservar%20minha%20data%20na%20agenda%202027%20da%20Pousada%20Pindorama." target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-wa"/></svg> Reservar
+      </a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="inicio">
+
+    <!-- ===== 00 · Hero (foto estável, sem animação contínua) ===== -->
+    <section class="hero">
+      <img class="hero-img" src="assets/hero-pacu.jpg" alt="Pescadora segurando um pacu gigante às margens do Rio Paraguai, na Pousada Pindorama" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="badge reveal"><span class="dot" aria-hidden="true"></span> Agenda 2027 aberta</p>
+        <h1 class="reveal" style="--d:.08s">O Pantanal te espera em <em>Porto Morrinho</em></h1>
+        <p class="hero-sub reveal" style="--d:.16s">Natureza, pescaria e boa companhia</p>
+        <p class="hero-lead reveal" style="--d:.24s">Às margens do Rio Paraguai, em Corumbá-MS: pacote completo de pesca, hospedagem confortável e aquela comida que vira história.</p>
+        <div class="hero-ctas reveal" style="--d:.32s">
+          <a class="btn btn-wa" href="https://wa.me/5567999768883?text=Ol%C3%A1!%20Quero%20reservar%20minha%20data%20na%20agenda%202027%20da%20Pousada%20Pindorama." target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg> Reservar pelo WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#orcamento">Pedir orçamento do grupo</a>
+        </div>
+      </div>
+      <p class="hero-scroll" aria-hidden="true">Role e conheça</p>
+    </section>
+
+    <!-- ===== Faixa de números ===== -->
+    <section class="stats" aria-label="Resumo da pousada">
+      <div class="wrap stats-grid">
+        <p class="stat reveal"><strong>Até 47</strong><span>pescadores por grupo</span></p>
+        <p class="stat reveal" style="--d:.08s"><strong>Rio Paraguai</strong><span>pesca no coração do Pantanal</span></p>
+        <p class="stat reveal" style="--d:.16s"><strong>Pacote completo</strong><span>hospedagem, refeições, barco e guia</span></p>
+        <p class="stat reveal" style="--d:.24s"><strong>5,0 <svg class="star" aria-hidden="true"><use href="#i-star"/></svg></strong><span>avaliação no Google</span></p>
+      </div>
+    </section>
+
+    <!-- ===== 01 · Experiência ===== -->
+    <section class="section" id="experiencia">
+      <div class="wrap">
+        <div class="chapter reveal" aria-hidden="true"><span class="chapter-num">01</span><span class="chapter-line"></span><span class="chapter-ghost">Rio</span></div>
+        <div class="split">
+          <div class="split-text">
+            <p class="kicker reveal">A experiência</p>
+            <h2 class="reveal">Você só traz a vontade de pescar. O resto é com a gente.</h2>
+            <p class="lead reveal">Nada de se preocupar com barco, isca, gelo ou onde almoçar entre um ponto de pesca e outro. O pacote foi pensado para o grupo aproveitar o rio do amanhecer ao jantar — e voltar com foto, peixe e história pra contar.</p>
+            <ul class="checks reveal">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Guias que conhecem os pontos de pesca da região</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Café da manhã, almoço e jantar inclusos</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Depois da pesca: piscina, quiosque e churrasqueira</li>
+            </ul>
+            <a class="link-arrow" href="#pacote">Ver o que está incluso <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <figure class="split-media reveal">
+            <img src="assets/por-do-sol-barcos.jpg" alt="Barcos da pousada alinhados no Rio Paraguai ao pôr do sol" loading="lazy">
+            <img class="split-media-small" src="assets/pacu-grande.jpg" alt="Pacu grande erguido no barco após a pescaria" loading="lazy">
+            <figcaption>Pôr do sol no Rio Paraguai, todo dia</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02 · Pacote completo (capítulo escuro) ===== -->
+    <section class="section section-dark" id="pacote">
+      <div class="wrap">
+        <div class="chapter reveal" aria-hidden="true"><span class="chapter-num">02</span><span class="chapter-line"></span><span class="chapter-ghost">Pacote</span></div>
+        <p class="kicker reveal">Pacote completo de pesca</p>
+        <h2 class="reveal">Tudo incluso, sem surpresa no caminho</h2>
+        <p class="lead reveal">Hospedagem, alimentação e toda a operação de pesca num pacote só. Confirme as inclusões da sua data pelo WhatsApp.</p>
+
+        <ul class="included reveal">
+          <li><strong>Hospedagem</strong><span>Quartos climatizados</span></li>
+          <li><strong>Refeições</strong><span>Café, almoço e jantar</span></li>
+          <li><strong>Barco motorizado</strong><span>Equipado para o Paraguai</span></li>
+          <li><strong>Guia de pesca</strong><span>Conhece os pontos do rio</span></li>
+          <li><strong>Coletes salva-vidas</strong><span>Segurança a bordo</span></li>
+          <li><strong>Caixa térmica e gelo</strong><span>Peixe e bebida gelados</span></li>
+          <li><strong>Combustível</strong><span>Do barco, nos dias de pesca</span></li>
+          <li><strong>Isca</strong><span>Sem perder tempo de rio</span></li>
+        </ul>
+        <p class="fine reveal">Inclusões conforme divulgação da pousada. Valores e condições da sua data de 2027 são confirmados no orçamento pelo WhatsApp.</p>
+
+        <div class="plans">
+          <article class="plan reveal">
+            <img src="assets/pesca-dupla.jpg" alt="Dois pescadores no barco segurando um pacu no Rio Paraguai" loading="lazy">
+            <div class="plan-body">
+              <p class="plan-tag">Para duplas de pesca</p>
+              <h3>Pacote duplo</h3>
+              <p>Dois pescadores por barco, com guia, refeições e hospedagem. Ideal para pai e filho, casal ou aquela dupla inseparável.</p>
+              <a class="btn btn-sun" href="#orcamento" data-plan="Pacote duplo">Pedir orçamento duplo</a>
+            </div>
+          </article>
+          <article class="plan reveal" style="--d:.1s">
+            <img src="assets/tucunare.jpg" alt="Pescadora segurando um tucunaré no barco, com o Rio Paraguai ao fundo" loading="lazy">
+            <div class="plan-body">
+              <p class="plan-tag">Para trios e grupos</p>
+              <h3>Pacote triplo</h3>
+              <p>Três pescadores por barco para reunir a turma — empresas, famílias e amigos, em grupos de até 47 pescadores.</p>
+              <a class="btn btn-sun" href="#orcamento" data-plan="Pacote triplo">Pedir orçamento triplo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03 · Estrutura (vídeos em loop mudo) ===== -->
+    <section class="section" id="estrutura">
+      <div class="wrap">
+        <div class="chapter reveal" aria-hidden="true"><span class="chapter-num">03</span><span class="chapter-line"></span><span class="chapter-ghost">Pousada</span></div>
+        <p class="kicker reveal">Estrutura da pousada</p>
+        <h2 class="reveal">Conforto de pousada, clima de Pantanal</h2>
+        <p class="lead reveal">Depois de um dia inteiro no rio: piscina, quarto geladinho e jantar caprichado, com a natureza em volta.</p>
+
+        <div class="structure">
+          <figure class="structure-main reveal">
+            <video class="ambient" src="assets/video-estrutura.mp4" poster="assets/video-estrutura-poster.jpg"
+                   autoplay muted loop playsinline preload="metadata"
+                   aria-label="Vídeo da estrutura da Pousada Pindorama: quiosque, piscina e área externa ao entardecer"></video>
+            <figcaption><strong>Conheça a estrutura</strong><span>Quiosque, piscina e o verde do Pantanal em volta.</span></figcaption>
+          </figure>
+          <div class="structure-grid">
+            <article class="tile reveal">
+              <img src="assets/piscina.jpg" alt="Piscina e área de lazer da Pousada Pindorama, com espreguiçadeiras e área coberta" loading="lazy">
+              <h3>Piscina e área de lazer</h3>
+              <p>Para relaxar com família e amigos depois da pescaria — com grade de proteção para as crianças.</p>
+            </article>
+            <article class="tile reveal" style="--d:.08s">
+              <img src="assets/quarto.jpg" alt="Quarto climatizado da pousada com camas arrumadas, ar-condicionado e frigobar" loading="lazy">
+              <h3>Quartos climatizados</h3>
+              <p>Camas arrumadas, ar-condicionado, TV e frigobar para acordar pronto para o rio.</p>
+            </article>
+            <article class="tile tile-video reveal" style="--d:.16s">
+              <video class="ambient" src="assets/video-cafe.mp4" poster="assets/video-cafe-poster.jpg"
+                     autoplay muted loop playsinline preload="metadata"
+                     aria-label="Vídeo do café da manhã servido no restaurante da Pousada Pindorama"></video>
+              <h3>Restaurante e refeições</h3>
+              <p>Café da manhã completo, almoço e jantar em restaurante climatizado.</p>
+            </article>
+            <article class="tile reveal" style="--d:.24s">
+              <img src="assets/peixe-assado.jpg" alt="Peixe inteiro assado na churrasqueira da pousada" loading="lazy">
+              <h3>Quiosques e churrasqueira</h3>
+              <p>Espaços cobertos para reunir a turma — e o peixe do dia pode virar aquele assado caprichado.</p>
+            </article>
+          </div>
+        </div>
+
+        <ul class="amenities reveal" aria-label="Comodidades">
+          <li>Wi-Fi Starlink</li>
+          <li>Piscina com grade de proteção</li>
+          <li>Quartos e restaurante climatizados</li>
+          <li>Área verde e estacionamento</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 04 · Galeria ===== -->
+    <section class="section section-alt" id="galeria">
+      <div class="wrap">
+        <div class="chapter reveal" aria-hidden="true"><span class="chapter-num">04</span><span class="chapter-line"></span><span class="chapter-ghost">Histórias</span></div>
+        <p class="kicker reveal">Galeria</p>
+        <h2 class="reveal">Quem pesca aqui, volta com história</h2>
+        <p class="lead reveal">Pacu, tucunaré, pôr do sol no Paraguai e peixe assado no capricho. Toque numa foto para ampliar.</p>
+
+        <div class="gallery" id="gallery">
+          <button class="g-item g-wide reveal" type="button"><img src="assets/hero-pacu.jpg" alt="Pescadora segurando um pacu gigante" loading="lazy"></button>
+          <button class="g-item reveal" type="button"><img src="assets/piscina.jpg" alt="Piscina da Pousada Pindorama com espreguiçadeiras e área coberta" loading="lazy"></button>
+          <button class="g-item reveal" type="button"><img src="assets/pescador-tucunare.jpg" alt="Pescador segurando um tucunaré" loading="lazy"></button>
+          <button class="g-item reveal" type="button"><img src="assets/cafe-manha.jpg" alt="Buffet de café da manhã no restaurante da pousada" loading="lazy"></button>
+          <button class="g-item reveal" type="button"><img src="assets/fachada.jpg" alt="Fachada e entrada da Pousada Pindorama" loading="lazy"></button>
+          <button class="g-item g-wide reveal" type="button"><img src="assets/por-do-sol-barcos.jpg" alt="Barcos alinhados ao pôr do sol" loading="lazy"></button>
+          <button class="g-item reveal" type="button"><img src="assets/quiosque.jpg" alt="Quiosque coberto da pousada com mesas" loading="lazy"></button>
+          <button class="g-item reveal" type="button"><img src="assets/pescadora-por-do-sol.jpg" alt="Pescadora com vara de pesca ao pôr do sol" loading="lazy"></button>
+          <button class="g-item reveal" type="button"><img src="assets/pacu-grande.jpg" alt="Pacu grande erguido no barco" loading="lazy"></button>
+          <button class="g-item reveal" type="button"><img src="assets/quarto-casal.jpg" alt="Quarto de casal da pousada com cama arrumada" loading="lazy"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05 · Avaliações + como reservar ===== -->
+    <section class="section" id="reservar">
+      <div class="wrap">
+        <div class="chapter reveal" aria-hidden="true"><span class="chapter-num">05</span><span class="chapter-line"></span><span class="chapter-ghost">Reserva</span></div>
+        <div class="split split-rev">
+          <div>
+            <p class="kicker reveal">Avaliações</p>
+            <h2 class="reveal">Nota máxima de quem já se hospedou</h2>
+            <p class="rating reveal"><strong>5,0</strong>
+              <span class="stars" aria-label="5 de 5 estrelas">
+                <svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg>
+              </span>
+              <span>Média das 7 avaliações no Google</span>
+            </p>
+            <ul class="quotes">
+              <li class="reveal">Jantar e café da manhã elogiados por quem se hospedou. <span>Resumo das avaliações no Google</span></li>
+              <li class="reveal" style="--d:.08s">Hospedagem bem avaliada, com muitos pontos de pesca na região de Porto Morrinho. <span>Resumo das avaliações no Google</span></li>
+              <li class="reveal" style="--d:.16s">Atendimento pensado para você e sua família aproveitarem o Pantanal sul-mato-grossense. <span>Descrição oficial da pousada</span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="kicker reveal">Como reservar</p>
+            <h2 class="reveal">Três passos e sua data está garantida</h2>
+            <ol class="steps">
+              <li class="reveal"><strong>Escolha as datas</strong><p>Defina o período da pescaria em 2027 e quantos pescadores vão no grupo.</p></li>
+              <li class="reveal" style="--d:.08s"><strong>Peça o orçamento</strong><p>Monte o pedido no formulário abaixo ou chame direto no WhatsApp (67) 99976-8883.</p></li>
+              <li class="reveal" style="--d:.16s"><strong>Confirme e pesque</strong><p>Combine os detalhes, garanta a data e prepare a tralha: o Paraguai espera.</p></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 06 · Localização ===== -->
+    <section class="section section-alt" id="localizacao">
+      <div class="wrap">
+        <div class="chapter reveal" aria-hidden="true"><span class="chapter-num">06</span><span class="chapter-line"></span><span class="chapter-ghost">Chegar</span></div>
+        <div class="split">
+          <figure class="split-media reveal">
+            <img src="assets/rio-paraguai-por-do-sol.jpg" alt="Pôr do sol no Rio Paraguai, em Corumbá-MS, com pescadores em canoa na silhueta" loading="lazy">
+          </figure>
+          <div class="split-text">
+            <p class="kicker reveal">Localização</p>
+            <h2 class="reveal">Porto Morrinho, às margens do Rio Paraguai</h2>
+            <address class="reveal">
+              Pesqueiro Pousada Pindorama<br>
+              Porto Morrinho · BR-262, s/n · Albuquerque<br>
+              Corumbá-MS · CEP 79333-300
+            </address>
+            <p class="lead reveal">Distrito de Corumbá na BR-262, de frente para o Rio Paraguai — um dos trechos mais procurados para pesca no Pantanal. Há estacionamento no local; qualquer dúvida sobre o caminho, chama no WhatsApp.</p>
+            <a class="btn btn-navy reveal" href="https://www.google.com/maps/search/?api=1&query=-19.464312,-57.415941" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-pin"/></svg> Abrir no Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ enxuto ===== -->
+    <section class="section faq-sec" aria-labelledby="faq-title">
+      <div class="wrap narrow">
+        <p class="kicker reveal">Perguntas frequentes</p>
+        <h2 class="reveal" id="faq-title">Antes de fechar sua pescaria</h2>
+        <div class="faq reveal">
+          <details>
+            <summary>A agenda de 2027 já está aberta?</summary>
+            <p>Sim. A pousada divulgou a abertura da agenda 2027 para pacotes completos de pesca em Porto Morrinho. Chame no WhatsApp (67) 99976-8883 para consultar as datas disponíveis.</p>
+          </details>
+          <details>
+            <summary>O que está incluso no pacote completo?</summary>
+            <p>Conforme a divulgação da pousada: hospedagem, refeições (café da manhã, almoço e jantar), barco motorizado equipado, guia, coletes salva-vidas, caixa térmica com gelo, combustível e isca. Confirme as inclusões da sua data pelo WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Qual o tamanho máximo do grupo?</summary>
+            <p>A pousada recebe grupos de até 47 pescadores, com pacotes duplo e triplo por barco — empresas, famílias e turmas de amigos.</p>
+          </details>
+          <details>
+            <summary>Quais são os valores e condições de pagamento?</summary>
+            <p>Os valores variam conforme datas, tamanho do grupo e tipo de pacote (duplo ou triplo). Peça o orçamento pelo formulário ou pelo WhatsApp para receber a proposta da sua data.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 07 · Orçamento (formulário → WhatsApp) ===== -->
+    <section class="section section-dark form-sec" id="orcamento">
+      <div class="wrap">
+        <div class="chapter reveal" aria-hidden="true"><span class="chapter-num">07</span><span class="chapter-line"></span><span class="chapter-ghost">Orçamento</span></div>
+        <div class="form-layout">
+          <div>
+            <p class="kicker reveal">Orçamento 2027</p>
+            <h2 class="reveal">Monte o pedido do seu grupo</h2>
+            <p class="lead reveal">Preencha datas, número de pescadores e tipo de pacote. Ao enviar, abrimos o WhatsApp da pousada com a mensagem pronta — é só apertar enviar por lá.</p>
+            <ul class="contact-list reveal">
+              <li><a href="https://wa.me/5567999768883?text=Ol%C3%A1!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20a%20agenda%202027%20da%20Pousada%20Pindorama." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp de reservas <strong>(67) 99976-8883</strong></a></li>
+              <li><a href="https://www.instagram.com/pousadapindorama" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg> Instagram oficial <strong>@pousadapindorama</strong></a></li>
+              <li><a href="https://www.google.com/maps/search/?api=1&query=-19.464312,-57.415941" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg> Onde estamos <strong>Porto Morrinho · BR-262 · Corumbá-MS</strong></a></li>
+            </ul>
+          </div>
+
+          <form class="form reveal" id="quoteForm" novalidate>
+            <h3>Pedido de orçamento</h3>
+            <p class="form-note">Resposta pelo WhatsApp da pousada, sem compromisso.</p>
+            <label>Seu nome
+              <input name="nome" type="text" autocomplete="name" placeholder="Ex.: Carlos Silva" required>
+            </label>
+            <div class="form-row">
+              <label>Data de chegada
+                <input name="chegada" type="date" required>
+              </label>
+              <label>Data de saída
+                <input name="saida" type="date" required>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Nº de pescadores
+                <input name="pescadores" type="number" min="1" max="47" inputmode="numeric" placeholder="Ex.: 12" required>
+              </label>
+              <label>Tipo de pacote
+                <select name="pacote">
+                  <option>Pacote duplo</option>
+                  <option>Pacote triplo</option>
+                  <option>Ainda não sei — quero sugestão</option>
+                </select>
+              </label>
+            </div>
+            <label>Tipo de grupo
+              <select name="grupo">
+                <option>Grupo de amigos</option>
+                <option>Família</option>
+                <option>Empresa</option>
+                <option>Casal / dupla</option>
+                <option>Outro</option>
+              </select>
+            </label>
+            <label>Observações (opcional)
+              <textarea name="obs" rows="3" placeholder="Ex.: precisamos de quarto de casal, aniversário no grupo…"></textarea>
+            </label>
+            <p class="form-error" id="formError" role="alert" hidden></p>
+            <button class="btn btn-wa btn-block" type="submit">
+              <svg aria-hidden="true"><use href="#i-wa"/></svg> Enviar pedido no WhatsApp
+            </button>
+            <p class="fine">Você será direcionado ao WhatsApp (67) 99976-8883 com a mensagem preenchida.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Rodapé ===== -->
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <svg class="brand-logo footer-logo" aria-hidden="true"><use href="#logo-pindorama"/></svg>
+        <p class="footer-slogan">Natureza, Pescaria e Boa Companhia</p>
+        <p>Pesqueiro e pousada em Porto Morrinho, às margens do Rio Paraguai, no Pantanal de Corumbá-MS. Agenda 2027 aberta.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <h3>Navegue</h3>
+        <a href="#experiencia">A experiência</a>
+        <a href="#pacote">Pacote completo</a>
+        <a href="#estrutura">Estrutura</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#orcamento">Pedir orçamento</a>
+      </nav>
+      <div>
+        <h3>Contato</h3>
+        <a href="https://wa.me/5567999768883" target="_blank" rel="noopener">WhatsApp (67) 99976-8883</a>
+        <a href="https://www.instagram.com/pousadapindorama" target="_blank" rel="noopener">Instagram @pousadapindorama</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=-19.464312,-57.415941" target="_blank" rel="noopener">Porto Morrinho · BR-262 · Corumbá-MS</a>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p>© 2026 Pousada Pindorama · Porto Morrinho, Corumbá-MS</p>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante de WhatsApp -->
+  <a class="wa-float" href="https://wa.me/5567999768883?text=Ol%C3%A1!%20Quero%20reservar%20minha%20data%20na%20agenda%202027%20da%20Pousada%20Pindorama." target="_blank" rel="noopener" aria-label="Reservar pelo WhatsApp">
+    <svg aria-hidden="true"><use href="#i-wa"/></svg>
+  </a>
+
+  <!-- Lightbox da galeria -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+    <button class="lb-close" id="lbClose" aria-label="Fechar foto">×</button>
+    <button class="lb-prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button class="lb-next" id="lbNext" aria-label="Próxima foto">›</button>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
