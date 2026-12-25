@@ -15,11 +15,11 @@
 <title>Mateus Leite — Portfólio · Desenvolvedor Web</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* ================================================================
      Identidade: azul-marinho da logo M + grafite + off-white.
-     Playfair Display = nome display premium · Caveat = assinatura · Archivo black = pôster editorial
+     Alex Brush = script elegante da logo no nome da hero · Caveat = assinatura · Archivo black = pôster editorial
      IBM Plex Mono = etiquetas · verde restrito ao WhatsApp oficial.
      ================================================================ */
   :root{
@@ -139,29 +139,32 @@
   .hero{position:relative;padding:158px 0 84px;text-align:center;overflow:clip}
   .hero-label{color:var(--muted);animation:hero-in .9s var(--ease) both}
   .hero-label b{color:var(--navy-2);font-weight:600}
-  .kinetic{position:relative;padding:6px 0 4px;perspective:1100px;perspective-origin:50% 40%}
+  /* nome na script da logo: Alex Brush, traço fino com floreios como o "ML Photografy".
+     Sem negrito/itálico sintético (serrilha o traço) e extrusão curta para o 3D não borrar. */
+  .kinetic{position:relative;padding:14px 22px 10px;perspective:1100px;perspective-origin:50% 40%}
   .kinetic-sway{position:relative;transform-style:preserve-3d;
     animation:kin-in 1s var(--ease) both,kin-a 13s ease-in-out 1s infinite alternate}
-  .kinetic h1{position:relative;font-size:clamp(64px,12.8vw,196px);line-height:1.06;
-    font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:-.022em;white-space:nowrap;
-    text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;
+  .kinetic h1{position:relative;font-size:clamp(92px,16.5vw,252px);line-height:1.14;
+    font-family:"Alex Brush","Snell Roundhand","Apple Chancery",cursive;
+    font-weight:400;letter-spacing:0;white-space:nowrap;
+    text-rendering:optimizeLegibility;font-kerning:normal;-webkit-font-smoothing:antialiased;
     transform:rotateX(var(--rx,2deg)) rotateY(var(--ry,-3deg));
     transform-style:preserve-3d;will-change:transform}
-  .kinetic h1 .it{font-style:italic;font-weight:600}
+  .kinetic h1 .it{font-style:normal;font-weight:400}
   .kinetic .layer{display:block}
   .kinetic .shadow{position:absolute;inset:0;color:transparent;
-    text-shadow:.015em .09em .05em rgba(0,0,0,.55);transform:translateZ(-40px)}
+    text-shadow:.01em .055em .035em rgba(0,0,0,.5);transform:translateZ(-40px)}
   .kinetic .depth{position:absolute;inset:0}
-  .kinetic .d1{color:#3d6fc4;transform:translate(.005em,.007em) translateZ(-3px)}
-  .kinetic .d2{color:#3563b8;transform:translate(.010em,.014em) translateZ(-6px)}
-  .kinetic .d3{color:#2c56a6;transform:translate(.015em,.021em) translateZ(-9px)}
-  .kinetic .d4{color:#23498f;transform:translate(.020em,.028em) translateZ(-12px)}
-  .kinetic .d5{color:#1b3c78;transform:translate(.025em,.035em) translateZ(-15px)}
-  .kinetic .d6{color:#14294f;transform:translate(.030em,.042em) translateZ(-18px)}
+  .kinetic .d1{color:#4a7cd0;transform:translate(.003em,.004em) translateZ(-3px)}
+  .kinetic .d2{color:#3d6fc4;transform:translate(.006em,.008em) translateZ(-6px)}
+  .kinetic .d3{color:#3563b8;transform:translate(.009em,.012em) translateZ(-9px)}
+  .kinetic .d4{color:#2c56a6;transform:translate(.012em,.016em) translateZ(-12px)}
+  .kinetic .d5{color:#23498f;transform:translate(.015em,.020em) translateZ(-15px)}
+  .kinetic .d6{color:#1b3c78;transform:translate(.018em,.024em) translateZ(-18px)}
   .kinetic .face{position:relative;transform:translateZ(0);color:var(--paper)}
   @supports ((-webkit-background-clip:text) or (background-clip:text)){
     .kinetic .face{
-      background:linear-gradient(178deg,#ffffff 4%,#f2f6ff 34%,#c3d6f8 62%,#8fb0e8 88%,#6f97dd 100%);
+      background:linear-gradient(178deg,#ffffff 6%,#f4f8ff 40%,#cfdff9 72%,#9dbdf0 100%);
       -webkit-background-clip:text;background-clip:text;
       color:transparent;-webkit-text-fill-color:transparent;
     }
@@ -662,7 +665,8 @@
       font-weight:800;font-size:16px;padding:16px;border-radius:999px}
     body.menu-open{overflow:hidden}
     .hero{padding:122px 0 64px}
-    .kinetic h1{font-size:clamp(52px,14.6vw,110px)}
+    .kinetic{padding:8px 6px 4px}
+    .kinetic h1{font-size:clamp(46px,17.2vw,118px)}
     .hero-diamond{display:none}
     .cat-row{grid-template-columns:1fr 1fr;gap:12px;margin-top:42px}
     .cat-foot{font-size:15px}
