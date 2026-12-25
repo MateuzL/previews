@@ -382,16 +382,6 @@
   @keyframes cta-ring{
     0%,100%{box-shadow:0 0 0 0 rgba(255,90,31,.45)}
     55%{box-shadow:0 0 0 12px rgba(255,90,31,0)}}
-  /* simulador */
-  .qp-estimate{margin-top:20px;background:var(--ink);color:var(--paper);border-radius:16px;padding:18px}
-  .qp-estimate small{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--orange-2)}
-  .qp-estimate b{display:block;font-family:"Anton",sans-serif;font-weight:400;
-    font-size:clamp(26px,3vw,34px);line-height:1.15;margin-top:6px}
-  .qp-estimate p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.55}
-  .quote-preview.flash{box-shadow:0 0 0 3px var(--orange)}
-  .quote-preview{transition:box-shadow .6s var(--ease)}
-
   /* ============ sobre ============ */
   .about-sec{background:var(--dark)}
   .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:center}
@@ -422,63 +412,49 @@
   .stack span:hover{transform:translateY(-3px);border-color:var(--orange);color:var(--paper)}
 
 
-  /* ============ orçamento em passos ============ */
+  /* ============ orçamento: uma tela só, objetiva ============ */
   .quote-sec{background:var(--dark-2);position:relative;overflow:hidden}
   .quote-sec::before{content:"";position:absolute;inset:0;pointer-events:none;
     background-image:linear-gradient(90deg,rgba(244,242,236,.04) 1px,transparent 1px);
     background-size:calc(100%/6) 100%}
   .quote-in{position:relative;z-index:1}
-  .quote-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
-  .quote-form{background:var(--dark);border:1.5px solid var(--line);border-radius:24px;padding:clamp(22px,3.4vw,38px)}
-  .q-progress{height:5px;border-radius:99px;background:rgba(244,242,236,.14);overflow:hidden;margin-bottom:8px}
-  .q-progress i{display:block;height:100%;width:33.3%;background:var(--orange);
-    border-radius:99px;transition:width .7s var(--ease)}
-  .q-step-label{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-2);margin-bottom:22px}
-  .q-step{border:0}
-  .quote-form.wizard .q-step{display:none}
-  .quote-form.wizard .q-step.on{display:block;animation:q-in .55s var(--ease) both}
-  @keyframes q-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .q-step legend{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;
-    font-size:clamp(24px,3vw,34px);line-height:1.1;padding:0;margin-bottom:8px}
-  .q-hint{color:var(--muted);font-size:14.5px;margin-bottom:20px}
-  .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .q-opt{position:relative;display:block;cursor:pointer}
-  .q-opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
-  .q-opt .box{display:block;height:100%;border:1.5px solid var(--line);border-radius:16px;
-    padding:16px 18px;background:var(--dark-2);transition:border-color .35s,background .35s,transform .45s var(--ease)}
-  .q-opt b{display:block;font-size:15.5px}
-  .q-opt small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
-  .q-opt:hover .box{border-color:rgba(255,90,31,.65);transform:translateY(-2px)}
-  .q-opt input:checked + .box{border-color:var(--orange);background:rgba(255,90,31,.1)}
-  .q-opt input:focus-visible + .box{outline:2px solid var(--orange);outline-offset:3px}
-  .q-field{margin-bottom:16px}
-  .q-field label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:7px}
-  .q-field label small{color:var(--muted);font-weight:500}
-  .q-field input,.q-field textarea{width:100%;background:var(--dark-2);border:1.5px solid var(--line);
+  .quote-card{max-width:760px;margin:0 auto;background:var(--dark);
+    border:1.5px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,40px);
+    transition:box-shadow .6s var(--ease)}
+  .quote-card.flash{box-shadow:0 0 0 3px var(--orange)}
+  .q-label{display:block;font-size:13px;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--orange-2);margin-bottom:14px}
+  .q-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .q-chip{position:relative;cursor:pointer}
+  .q-chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .q-chip span{display:inline-block;border:1.5px solid var(--line);border-radius:999px;
+    padding:12px 20px;background:var(--dark-2);font-size:15px;font-weight:600;
+    transition:border-color .3s,background .3s,color .3s,transform .4s var(--ease)}
+  .q-chip:hover span{border-color:rgba(255,90,31,.65);transform:translateY(-2px)}
+  .q-chip input:checked + span{border-color:var(--orange);background:var(--orange);color:var(--ink)}
+  .q-chip input:focus-visible + span{outline:2px solid var(--orange);outline-offset:3px}
+  .q-estimate{display:none;margin-top:20px;background:var(--ink);border:1px solid var(--line);
+    border-radius:16px;padding:16px 20px}
+  .q-estimate.on{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;
+    animation:q-in .5s var(--ease) both}
+  @keyframes q-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .q-estimate small{font-size:11px;font-weight:800;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--orange-2)}
+  .q-estimate b{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(24px,3vw,32px);line-height:1.1}
+  .q-estimate p{flex-basis:100%;font-size:13px;color:var(--muted)}
+  .q-field{margin-top:26px}
+  .q-field input{width:100%;background:var(--dark-2);border:1.5px solid var(--line);
     border-radius:14px;color:var(--paper);font:inherit;font-size:15.5px;padding:14px 16px;
     transition:border-color .3s}
-  .q-field textarea{min-height:96px;resize:vertical}
-  .q-field input:focus,.q-field textarea:focus{outline:none;border-color:var(--orange)}
-  .q-field [aria-invalid="true"]{border-color:#ff5a5a}
+  .q-field input:focus{outline:none;border-color:var(--orange)}
+  .q-field input[aria-invalid="true"]{border-color:#ff5a5a}
+  .q-preview{margin-top:18px;font-size:14px;color:var(--muted);line-height:1.6;
+    border-top:1px solid var(--line);padding-top:16px}
+  .q-preview b{color:var(--paper);font-weight:600}
   .q-error{display:none;color:#ff8a7a;font-size:14px;font-weight:600;margin-top:16px}
   .q-error.on{display:block}
-  .q-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-  .q-actions [hidden]{display:none !important}
-  .q-actions .spacer{flex:1}
-  .btn{cursor:pointer;border:0;font-family:inherit}
-  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none !important}
-  .quote-preview{position:sticky;top:96px;background:var(--light);color:var(--ink);
-    border-radius:24px;padding:clamp(22px,3vw,34px)}
-  .quote-preview h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;
-    font-size:24px;line-height:1.1}
-  .quote-preview .qp-sub{color:var(--muted-d);font-size:14px;margin-top:6px}
-  .qp-msg{margin-top:20px;background:#fff;border:1.5px solid var(--line-d);border-radius:16px;
-    padding:18px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;overflow-wrap:break-word;min-height:180px}
-  .qp-msg .ph{color:#9a978d}
-  .qp-note{margin-top:16px;font-size:13.5px;color:var(--muted-d)}
-  .qp-copy{margin-top:18px}
-  .btn-outline-dark{border:1.5px solid var(--ink);color:var(--ink);background:transparent}
-  .btn-outline-dark:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+  .q-send{margin-top:22px;width:100%;justify-content:center;font-size:16.5px;padding:17px 28px}
+  .q-note{margin-top:14px;text-align:center;font-size:13px;color:var(--muted)}
 
   /* ============ contato ============ */
   .contact-sec{background:var(--dark);padding-top:10px}
@@ -537,20 +513,18 @@
     .steps.tl-init .step.on .step-card{animation:none}
     .reveal,.sc-bg img,.sc-thumb,.sc-rail,.svc-card,.svc-media img,
     .sc-content .sc-cat,.sc-content .sc-desc,.sc-content .sc-actions,.sc-title span,
-    .q-progress i,.q-opt .box,.sc-segs i,.step .dot,.step-card,.step .n,.quote-preview,
+    .q-chip span,.sc-segs i,.step .dot,.step-card,.step .n,.quote-card,
     .btn,.wa-float,.arc-card img,.stack span,.about-photo img.photo,.sec-head::after,
     .nav-links a:not(.nav-wa)::after,.skip-link{transition:none}
     .sec-head.pre::after{transform:none}
     .steps.tl-init .step:not(.on) .step-card{opacity:1;transform:none}
-    .quote-form.wizard .q-step.on{animation:none}
+    .q-estimate.on{animation:none}
     .reveal.pre{transform:none}
     .kinetic .block{transform:translateX(-50%)}
   }
 
   @media (max-width:1080px){
     .svc-grid{grid-template-columns:1fr}
-    .quote-grid{grid-template-columns:1fr}
-    .quote-preview{position:static}
   }
   @media (max-width:1020px){
     /* linha do tempo vira vertical: curva desce pela esquerda */
@@ -574,7 +548,7 @@
     .brand>span:last-child{display:none}
     .nav-links{gap:16px;font-size:13.5px}
     .nav-links a[href="#processo"],.nav-links a[href="#sobre"]{display:none}
-    .q-opts{grid-template-columns:1fr}
+    .q-chip span{padding:11px 16px;font-size:14.5px}
     .nav-wa{padding:9px 15px}
     .sec-head{gap:8px 18px;margin-bottom:34px}
     .sec-head p{margin-left:0;flex-basis:100%}
@@ -603,7 +577,7 @@
     .wa-float{padding:16px;border-radius:50%}
   }
   @media print{
-    nav,.wa-float,.wheel,.sc-rail,.sc-arrows,.hero-ctas,.q-actions{display:none !important}
+    nav,.wa-float,.wheel,.sc-rail,.sc-arrows,.hero-ctas,.q-send{display:none !important}
     section{padding:28px 0}
     .stage{height:auto;padding:16px 0}
     .avatar-card{position:static;transform:none;margin:0 auto}
@@ -872,11 +846,10 @@
     <div class="tl-cta reveal">
       <div>
         <h3>Pronto para <em>começar?</em></h3>
-        <p>Simule uma estimativa do seu projeto em menos de um minuto ou peça o orçamento direto — sem compromisso.</p>
+        <p>Escolha o tipo de projeto, veja a estimativa e envie pelo WhatsApp — sem compromisso.</p>
       </div>
       <div class="actions">
-        <a class="btn btn-orange2" href="#orcamento" data-simulate>Simular o valor do meu projeto →</a>
-        <a class="btn btn-ghost" href="#orcamento">Pedir orçamento</a>
+        <a class="btn btn-orange2" href="#orcamento" data-simulate>Pedir orçamento →</a>
       </div>
     </div>
   </div>
@@ -918,97 +891,38 @@
     <div class="sec-head reveal">
       <span class="no">05</span>
       <h2 class="sec-title">Peça um <span class="out">orçamento</span></h2>
-      <p>Três passos rápidos. Você confere a mensagem pronta e envia pelo WhatsApp — sem compromisso.</p>
+      <p>Escolha o projeto, deixe seu nome e envie. Sem compromisso.</p>
     </div>
 
-    <div class="quote-grid">
-      <form class="quote-form reveal" id="quoteForm" novalidate>
-        <div class="q-progress" aria-hidden="true"><i id="qBar"></i></div>
-        <p class="q-step-label" id="qStepLabel">Passo 1 de 3 · O projeto</p>
+    <form class="quote-card reveal" id="quoteForm" novalidate>
+      <span class="q-label" id="qTipoLabel">O que você quer criar?</span>
+      <div class="q-chips" role="radiogroup" aria-labelledby="qTipoLabel">
+        <label class="q-chip"><input type="radio" name="tipo" value="uma landing page"><span>Landing page</span></label>
+        <label class="q-chip"><input type="radio" name="tipo" value="um site institucional"><span>Site institucional</span></label>
+        <label class="q-chip"><input type="radio" name="tipo" value="um vídeo motion"><span>Vídeo motion</span></label>
+        <label class="q-chip"><input type="radio" name="tipo" value="SEO e auditoria"><span>SEO e auditoria</span></label>
+      </div>
 
-        <fieldset class="q-step on" data-step="1">
-          <legend>O que você quer criar?</legend>
-          <p class="q-hint">Escolha o tipo de projeto. Se estiver em dúvida, escolha o mais próximo — eu indico o caminho na conversa.</p>
-          <div class="q-opts" role="radiogroup" aria-label="Tipo de projeto">
-            <label class="q-opt"><input type="radio" name="tipo" value="Landing page"><span class="box"><b>Landing page</b><small>Página única que apresenta o serviço e leva ao WhatsApp.</small></span></label>
-            <label class="q-opt"><input type="radio" name="tipo" value="Site institucional"><span class="box"><b>Site institucional</b><small>Site completo: serviços, equipe, fotos e contato.</small></span></label>
-            <label class="q-opt"><input type="radio" name="tipo" value="Vídeo motion"><span class="box"><b>Vídeo motion</b><small>Reels de apresentação com fotos reais e a sua logo.</small></span></label>
-            <label class="q-opt"><input type="radio" name="tipo" value="SEO e auditoria"><span class="box"><b>SEO e auditoria</b><small>Ser encontrado no Google e abrir rápido no celular.</small></span></label>
-          </div>
-          <p class="q-hint" style="margin-top:22px">E qual é o objetivo principal?</p>
-          <div class="q-opts" role="radiogroup" aria-label="Objetivo principal">
-            <label class="q-opt"><input type="radio" name="objetivo" value="Receber pedidos e agendamentos pelo WhatsApp"><span class="box"><b>Receber pedidos</b><small>Pedidos e agendamentos pelo WhatsApp.</small></span></label>
-            <label class="q-opt"><input type="radio" name="objetivo" value="Aparecer no Google quando procurarem meu serviço"><span class="box"><b>Aparecer no Google</b><small>Ser encontrado por quem procura o serviço.</small></span></label>
-            <label class="q-opt"><input type="radio" name="objetivo" value="Apresentar minha empresa com mais confiança"><span class="box"><b>Passar confiança</b><small>Apresentar a empresa de forma profissional.</small></span></label>
-            <label class="q-opt"><input type="radio" name="objetivo" value="Divulgar um serviço, promoção ou evento"><span class="box"><b>Divulgar algo</b><small>Um serviço, promoção ou evento específico.</small></span></label>
-          </div>
-        </fieldset>
+      <div class="q-estimate" id="qEstimate" aria-live="polite">
+        <small>Estimativa</small>
+        <b>R$ 1.500 – 2.500</b>
+        <p>Valor final confirmado na conversa, conforme o projeto.</p>
+      </div>
 
-        <fieldset class="q-step" data-step="2">
-          <legend>Prazo e detalhes</legend>
-          <p class="q-hint">Para quando você precisa? Isso me ajuda a montar a proposta certa.</p>
-          <div class="q-opts" role="radiogroup" aria-label="Prazo desejado">
-            <label class="q-opt"><input type="radio" name="prazo" value="O quanto antes"><span class="box"><b>O quanto antes</b><small>Prioridade máxima para sair do papel.</small></span></label>
-            <label class="q-opt"><input type="radio" name="prazo" value="Nas próximas 2 a 4 semanas"><span class="box"><b>2 a 4 semanas</b><small>Um prazo confortável para caprichar.</small></span></label>
-            <label class="q-opt"><input type="radio" name="prazo" value="Em 1 a 2 meses"><span class="box"><b>1 a 2 meses</b><small>Planejando com calma.</small></span></label>
-            <label class="q-opt"><input type="radio" name="prazo" value="Ainda estou pesquisando"><span class="box"><b>Só pesquisando</b><small>Quero entender valores e possibilidades.</small></span></label>
-          </div>
-          <p class="q-hint" style="margin-top:22px">Quer incluir algum extra? <small style="color:var(--muted)">(opcional — entra na estimativa ao lado)</small></p>
-          <div class="q-opts" aria-label="Extras do projeto">
-            <label class="q-opt"><input type="checkbox" name="extras" value="Vídeo motion de apresentação"><span class="box"><b>+ Vídeo motion</b><small>Reels de apresentação para postar e divulgar.</small></span></label>
-            <label class="q-opt"><input type="checkbox" name="extras" value="SEO completo"><span class="box"><b>+ SEO completo</b><small>Para ser encontrado no Google desde o lançamento.</small></span></label>
-            <label class="q-opt"><input type="checkbox" name="extras" value="Manutenção mensal"><span class="box"><b>+ Manutenção mensal</b><small>Atualizações de fotos, preços e novidades todo mês.</small></span></label>
-            <label class="q-opt"><input type="checkbox" name="extras" value="Identidade visual"><span class="box"><b>+ Identidade visual</b><small>Logo e cores organizadas para o site e as redes.</small></span></label>
-          </div>
-          <div class="q-field" style="margin-top:22px">
-            <label for="qDetalhes">Conte um pouco da sua empresa <small>(opcional)</small></label>
-            <textarea id="qDetalhes" name="detalhes" maxlength="600" placeholder="Ex.: tenho uma clínica de estética, atendo com hora marcada e hoje só uso o Instagram."></textarea>
-          </div>
-        </fieldset>
+      <div class="q-field">
+        <label class="q-label" for="qNome">Seu nome</label>
+        <input id="qNome" name="nome" type="text" autocomplete="name" maxlength="80" placeholder="Como posso te chamar?">
+      </div>
 
-        <fieldset class="q-step" data-step="3">
-          <legend>Seus dados</legend>
-          <p class="q-hint">Só o essencial para eu responder com a proposta.</p>
-          <div class="q-field">
-            <label for="qNome">Seu nome *</label>
-            <input id="qNome" name="nome" type="text" autocomplete="name" maxlength="80" placeholder="Como posso te chamar?">
-          </div>
-          <div class="q-field">
-            <label for="qEmpresa">Nome da empresa <small>(opcional)</small></label>
-            <input id="qEmpresa" name="empresa" type="text" autocomplete="organization" maxlength="80" placeholder="Ex.: Clínica Vida Nova">
-          </div>
-          <div class="q-field">
-            <label for="qContato">WhatsApp ou e-mail para retorno *</label>
-            <input id="qContato" name="contato" type="text" autocomplete="tel" maxlength="80" placeholder="Ex.: (11) 99999-9999">
-          </div>
-        </fieldset>
+      <p class="q-preview" id="qPreview" aria-live="polite"></p>
+      <p class="q-error" id="qError" role="alert"></p>
 
-        <p class="q-error" id="qError" role="alert"></p>
-
-        <div class="q-actions">
-          <button class="btn btn-ghost" id="qBack" type="button" hidden>← Voltar</button>
-          <span class="spacer"></span>
-          <button class="btn btn-dark" id="qNext" type="button" style="background:var(--orange);color:var(--ink)">Continuar →</button>
-          <a class="btn btn-wa" id="qSend" href="https://wa.me/5511958161406?text=Ol%C3%A1%2C%20Mateus!%20Quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" hidden>
-            <svg class="wa-ico" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.1-1.5 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.3-5-3.7-10.5-6.6z"/></svg>
-            Enviar pelo WhatsApp
-          </a>
-        </div>
-      </form>
-
-      <aside class="quote-preview reveal" aria-label="Prévia da mensagem">
-        <h3>Sua mensagem</h3>
-        <p class="qp-sub">É exatamente isto que chega no meu WhatsApp:</p>
-        <div class="qp-msg" id="qPreview" aria-live="polite"></div>
-        <div class="qp-estimate" id="qEstimate" aria-live="polite">
-          <small>Estimativa do projeto</small>
-          <b id="qEstimateValue">R$ 1.500 – 2.500</b>
-          <p id="qEstimateNote">Faixa dos projetos que crio. Escolha o tipo e os extras para refinar — é uma estimativa, o valor final é confirmado no orçamento pelo WhatsApp, sem promessa fechada.</p>
-        </div>
-        <p class="qp-note">Atendimento online para todo o Brasil. A simulação vai junto na mensagem, para a conversa já começar do ponto certo.</p>
-        <button class="btn btn-outline-dark qp-copy" id="qCopy" type="button">Copiar mensagem</button>
-      </aside>
-    </div>
+      <a class="btn btn-wa q-send" id="qSend" href="https://wa.me/5511958161406?text=Ol%C3%A1%2C%20Mateus!%20Quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+        <svg class="wa-ico" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.1-1.5 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.3-5-3.7-10.5-6.6z"/></svg>
+        Enviar pelo WhatsApp
+      </a>
+      <p class="q-note">Atendimento online para todo o Brasil.</p>
+    </form>
   </div>
 </section>
 
@@ -1025,7 +939,7 @@
         </a>
       </div>
       <div class="contact-links" style="margin-top:16px">
-        <a class="btn btn-ghost" href="#orcamento">Pedir orçamento em 1 minuto ↑</a>
+        <a class="btn btn-ghost" href="#orcamento">Pedir orçamento ↑</a>
       </div>
       <div class="contact-alt">
         <a href="mailto:mateuzl.dev02@outlook.com">mateuzl.dev02@outlook.com</a>
@@ -1555,11 +1469,11 @@
       tlSync();
     }
   }
-  /* CTA "Simular o valor": destaca a estimativa ao chegar no orçamento */
+  /* CTA do processo: destaca o cartão de orçamento ao chegar nele */
   document.querySelectorAll('[data-simulate]').forEach(function (a) {
     a.addEventListener('click', function () {
       setTimeout(function () {
-        var prev = document.querySelector('.quote-preview');
+        var prev = document.querySelector('.quote-card');
         if (!prev) return;
         prev.classList.add('flash');
         setTimeout(function () { prev.classList.remove('flash'); }, 1800);
@@ -1567,154 +1481,62 @@
     });
   });
 
-  /* ============ orçamento em passos -> WhatsApp ============ */
+  /* ============ orçamento simples -> WhatsApp ============ */
   var qForm = document.getElementById('quoteForm');
   if (qForm) {
-    qForm.classList.add('wizard');
-    var qSteps = Array.prototype.slice.call(qForm.querySelectorAll('.q-step'));
-    var qBar = document.getElementById('qBar');
-    var qLabel = document.getElementById('qStepLabel');
-    var qBack = document.getElementById('qBack');
-    var qNext = document.getElementById('qNext');
     var qSend = document.getElementById('qSend');
     var qError = document.getElementById('qError');
     var qPreview = document.getElementById('qPreview');
-    var qCopy = document.getElementById('qCopy');
-    var qCur = 1;
-    var Q_TITLES = ['Passo 1 de 3 · O projeto', 'Passo 2 de 3 · Prazo e detalhes', 'Passo 3 de 3 · Seus dados'];
+    var qEstimate = document.getElementById('qEstimate');
+    var qNome = document.getElementById('qNome');
 
-    function qVal(name) {
-      var checked = qForm.querySelector('input[type="radio"][name="' + name + '"]:checked');
-      if (checked) return checked.value.trim();
-      var el = qForm.querySelector('[name="' + name + '"]');
-      if (!el || el.type === 'radio') return '';
-      return el.value.trim();
-    }
-    var Q_BASE = {
-      'Landing page': [1500, 1900],
-      'Site institucional': [1900, 2500],
-      'Vídeo motion': [1500, 1900],
-      'SEO e auditoria': [1500, 2000]
-    };
-    var Q_EXTRA = {
-      'Vídeo motion de apresentação': [400, 700],
-      'SEO completo': [300, 500],
-      'Identidade visual': [300, 600]
-    };
-    function qExtras() {
-      return Array.prototype.slice.call(
-        qForm.querySelectorAll('input[name="extras"]:checked')
-      ).map(function (el) { return el.value; });
-    }
-    function qEstimate() {
-      var base = Q_BASE[qVal('tipo')] || [1500, 2500];
-      var lo = base[0], hi = base[1], monthly = false;
-      qExtras().forEach(function (x) {
-        if (x === 'Manutenção mensal') monthly = true;
-        else if (Q_EXTRA[x]) { lo += Q_EXTRA[x][0]; hi += Q_EXTRA[x][1]; }
-      });
-      var fmt = function (v) { return 'R$ ' + v.toLocaleString('pt-BR'); };
-      return { text: fmt(lo) + ' – ' + fmt(hi).replace('R$ ', ''), monthly: monthly };
+    function qTipo() {
+      var checked = qForm.querySelector('input[name="tipo"]:checked');
+      return checked ? checked.value : '';
     }
     function qMessage() {
-      var lines = ['Olá, Mateus! Quero um orçamento.'];
-      if (qVal('tipo')) lines.push('• Projeto: ' + qVal('tipo'));
-      if (qVal('objetivo')) lines.push('• Objetivo: ' + qVal('objetivo'));
-      if (qVal('prazo')) lines.push('• Prazo: ' + qVal('prazo'));
-      if (qExtras().length) lines.push('• Extras: ' + qExtras().join(', '));
-      if (qVal('tipo')) {
-        var est = qEstimate();
-        lines.push('• Estimativa simulada no site: ' + est.text +
-          (est.monthly ? ' + manutenção mensal' : '') +
-          ' (valor final a confirmar)');
-      }
-      if (qVal('detalhes')) lines.push('• Sobre a empresa: ' + qVal('detalhes'));
-      if (qVal('nome')) lines.push('• Nome: ' + qVal('nome'));
-      if (qVal('empresa')) lines.push('• Empresa: ' + qVal('empresa'));
-      if (qVal('contato')) lines.push('• Retorno: ' + qVal('contato'));
-      return lines.join('\n');
+      var nome = qNome.value.trim();
+      var msg = 'Olá, Mateus!';
+      if (nome) msg += ' Sou ' + nome + '.';
+      msg += qTipo()
+        ? ' Quero um orçamento para ' + qTipo() + '.'
+        : ' Quero um orçamento.';
+      if (qTipo()) msg += ' Vi a estimativa de R$ 1.500 – 2.500 no site.';
+      return msg;
     }
     function qRender() {
-      var msg = qMessage();
-      qPreview.textContent = msg;
-      if (!qVal('tipo')) {
-        var ph = document.createElement('span');
-        ph.className = 'ph';
-        ph.textContent = '\n• Projeto: (escolha no passo 1)';
-        qPreview.appendChild(ph);
-      }
-      qSend.href = 'https://wa.me/5511958161406?text=' + encodeURIComponent(msg);
-      var est = qEstimate();
-      var estEl = document.getElementById('qEstimateValue');
-      if (estEl) estEl.textContent = est.text + (est.monthly ? ' + mensalidade' : '');
+      qEstimate.classList.toggle('on', !!qTipo());
+      qPreview.innerHTML = 'Vai chegar assim: <b></b>';
+      qPreview.querySelector('b').textContent = '“' + qMessage() + '”';
+      qSend.href = 'https://wa.me/5511958161406?text=' + encodeURIComponent(qMessage());
     }
-    function qShow(step, focus) {
-      qCur = step;
-      qSteps.forEach(function (fs) {
-        fs.classList.toggle('on', parseInt(fs.getAttribute('data-step'), 10) === step);
-      });
-      qBar.style.width = (step / 3 * 100) + '%';
-      qLabel.textContent = Q_TITLES[step - 1];
-      qBack.hidden = step === 1;
-      qNext.hidden = step === 3;
-      qSend.hidden = step !== 3;
-      qError.classList.remove('on');
-      if (focus) {
-        var first = qSteps[step - 1].querySelector('input,textarea');
-        if (first) first.focus({ preventScroll: true });
-      }
-      qRender();
-    }
-    function qFail(text, el) {
-      qError.textContent = text;
-      qError.classList.add('on');
-      if (el) el.focus({ preventScroll: false });
-      return false;
-    }
-    function qValid(step) {
-      if (step === 1) {
-        if (!qVal('tipo')) return qFail('Escolha o tipo de projeto para continuar.', qForm.querySelector('[name="tipo"]'));
-        if (!qVal('objetivo')) return qFail('Escolha o objetivo principal para continuar.', qForm.querySelector('[name="objetivo"]'));
-      }
-      if (step === 2 && !qVal('prazo')) {
-        return qFail('Escolha um prazo para continuar.', qForm.querySelector('[name="prazo"]'));
-      }
-      if (step === 3) {
-        var nome = document.getElementById('qNome');
-        var contato = document.getElementById('qContato');
-        nome.removeAttribute('aria-invalid'); contato.removeAttribute('aria-invalid');
-        if (qVal('nome').length < 2) { nome.setAttribute('aria-invalid', 'true'); return qFail('Me conta seu nome para eu saber com quem falo.', nome); }
-        var c = qVal('contato');
-        var digits = c.replace(/\D/g, '');
-        if (!(digits.length >= 10 || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c))) {
-          contato.setAttribute('aria-invalid', 'true');
-          return qFail('Confira o WhatsApp (com DDD) ou e-mail para retorno.', contato);
-        }
-      }
-      qError.classList.remove('on');
-      return true;
-    }
-    qNext.addEventListener('click', function () { if (qValid(qCur)) qShow(qCur + 1, true); });
-    qBack.addEventListener('click', function () { qShow(qCur - 1, true); });
     qSend.addEventListener('click', function (e) {
-      if (!qValid(3)) { e.preventDefault(); return; }
+      qNome.removeAttribute('aria-invalid');
+      if (!qTipo()) {
+        e.preventDefault();
+        qError.textContent = 'Escolha o tipo de projeto para enviar.';
+        qError.classList.add('on');
+        qForm.querySelector('[name="tipo"]').focus();
+        return;
+      }
+      if (qNome.value.trim().length < 2) {
+        e.preventDefault();
+        qNome.setAttribute('aria-invalid', 'true');
+        qError.textContent = 'Me conta seu nome para eu saber com quem falo.';
+        qError.classList.add('on');
+        qNome.focus();
+        return;
+      }
+      qError.classList.remove('on');
       qRender();
-      qError.textContent = 'Abrindo o WhatsApp com a mensagem pronta — é só apertar enviar por lá.';
-      qError.style.color = 'var(--wa)';
-      qError.classList.add('on');
     });
-    qForm.addEventListener('input', qRender);
+    qForm.addEventListener('input', function () {
+      qError.classList.remove('on');
+      qRender();
+    });
     qForm.addEventListener('change', qRender);
     qForm.addEventListener('submit', function (e) { e.preventDefault(); });
-    if (qCopy && navigator.clipboard) {
-      qCopy.addEventListener('click', function () {
-        navigator.clipboard.writeText(qMessage()).then(function () {
-          qCopy.textContent = 'Mensagem copiada ✓';
-          setTimeout(function () { qCopy.textContent = 'Copiar mensagem'; }, 2600);
-        });
-      });
-    } else if (qCopy) { qCopy.hidden = true; }
-    qShow(1, false);
+    qRender();
   }
 
 })();
