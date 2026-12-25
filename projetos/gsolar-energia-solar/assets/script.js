@@ -7,6 +7,8 @@
    3. Contador do hero (+300 instalações)
    4. Simulador de orçamento → WhatsApp
    5. Galeria (lightbox com teclado e swipe)
+   6. Menu mobile (hambúrguer das seções)
+   7. Barra inferior mobile (só após os botões do hero)
    Sem JavaScript, todo o conteúdo continua visível e os
    links de WhatsApp funcionam normalmente.
    ============================================================ */
@@ -224,5 +226,70 @@
       if (Math.abs(dx) > 48) show(idx + (dx < 0 ? 1 : -1));
       touchX = null;
     }, { passive: true });
+  }
+
+  /* ---------- 6. Menu mobile ----------
+     Hambúrguer acessível: aria-expanded/controls, fecha ao tocar
+     num link, fora do menu ou com Esc (devolvendo o foco). */
+  var menuBtn = document.getElementById("menuBtn");
+  var mobileMenu = document.getElementById("mobileMenu");
+  if (menuBtn && mobileMenu) {
+    var setMenu = function (open) {
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+      mobileMenu.hidden = !open;
+      header.classList.toggle("menu-open", open);
+    };
+    var menuIsOpen = function () {
+      return menuBtn.getAttribute("aria-expanded") === "true";
+    };
+
+    menuBtn.addEventListener("click", function () { setMenu(!menuIsOpen()); });
+    Array.prototype.forEach.call(mobileMenu.querySelectorAll("a"), function (link) {
+      link.addEventListener("click", function () { setMenu(false); });
+    });
+    document.addEventListener("click", function (e) {
+      if (menuIsOpen() && !header.contains(e.target)) setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menuIsOpen()) {
+        setMenu(false);
+        menuBtn.focus();
+      }
+    });
+    /* Ao virar desktop, o menu mobile sai de cena fechado. */
+    window.addEventListener("resize", function () {
+      if (window.innerWidth >= 1080 && menuIsOpen()) setMenu(false);
+    });
+  }
+
+  /* ---------- 7. Barra inferior mobile ----------
+     No início fica só o botão de orçamento do hero. A barra
+     (Simular / Orçamento no WhatsApp) aparece quando os botões
+     do hero já saíram por cima da tela — e some ao voltar. */
+  var bottomBar = document.getElementById("bottomBar");
+  var heroCtas = document.getElementById("heroCtas");
+  if (bottomBar && heroCtas) {
+    var syncBottomBar = function () {
+      /* "Passou do hero" = botões acima da área visível. Se ainda
+         estão abaixo da dobra (tela baixa), a barra não aparece. */
+      var past = heroCtas.getBoundingClientRect().bottom < 72;
+      bottomBar.classList.toggle("show", past);
+    };
+    if ("IntersectionObserver" in window) {
+      var ctaIo = new IntersectionObserver(syncBottomBar, { threshold: 0 });
+      ctaIo.observe(heroCtas);
+    }
+    /* Reserva no scroll cobre também o retorno ao topo. */
+    var barTicking = false;
+    window.addEventListener("scroll", function () {
+      if (barTicking) return;
+      barTicking = true;
+      requestAnimationFrame(function () {
+        barTicking = false;
+        syncBottomBar();
+      });
+    }, { passive: true });
+    syncBottomBar();
   }
 })();
