@@ -92,8 +92,13 @@
     transition:transform .5s var(--ease)}
   .brand:hover .brand-sticker{transform:rotate(3deg) scale(1.06)}
   .brand-sticker img{width:32px;height:auto}
-  .brand b{display:block;font-family:"Caveat",cursive;font-weight:700;font-size:27px;line-height:.9}
-  .brand small{display:block;font-size:10.5px;color:var(--muted);margin-top:3px;letter-spacing:.06em}
+  /* nome ao lado da logo na mesma script da hero (Ms Madi), grande o bastante p/ ler */
+  .brand b{display:block;font-family:"Ms Madi","Snell Roundhand","Apple Chancery",cursive;
+    font-weight:400;font-size:36px;line-height:.82;white-space:nowrap;
+    transform:translateY(2px)}
+  .brand small{display:block;font-size:10.5px;color:var(--muted);margin-top:5px;letter-spacing:.06em}
+  /* âncoras param abaixo do menu fixo, sem o título ficar escondido atrás dele */
+  section[id],.process-outer[id]{scroll-margin-top:88px}
   .nav-links{margin:0 auto;display:flex;align-items:center;gap:30px;font-size:14.5px;font-weight:500}
   .nav-links a{position:relative;text-decoration:none;color:var(--muted);padding:8px 2px;transition:color .3s}
   .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;
@@ -627,14 +632,19 @@
   }
   @media (max-width:760px){
     section{padding:68px 0}
+    section[id],.process-outer[id]{scroll-margin-top:74px}
     .wrap{padding:0 20px}
-    .nav-in{gap:14px;padding-top:11px;padding-bottom:11px}
-    .nav-in{gap:10px}
-    .brand{gap:10px;min-width:0}
+    /* menu superior fixo no mobile: acompanha a rolagem o tempo todo,
+       compacto e translúcido com blur p/ ler sobre qualquer seção */
+    nav,nav.scrolled{background:rgba(11,14,20,.78);backdrop-filter:blur(16px) saturate(1.3);
+      -webkit-backdrop-filter:blur(16px) saturate(1.3);border-bottom-color:var(--line)}
+    nav.hidden{transform:none}
+    .nav-in{gap:9px;padding-top:9px;padding-bottom:9px}
+    .brand{gap:9px;min-width:0}
     .brand small{display:none}
-    .brand b{font-size:22px;white-space:nowrap}
-    .brand-sticker{width:40px;height:40px;border-radius:12px}
-    .brand-sticker img{width:28px}
+    .brand b{font-size:31px}
+    .brand-sticker{width:39px;height:39px;border-radius:12px}
+    .brand-sticker img{width:27px}
     .nav-links{display:none}
     .nav-cta{margin-left:auto;padding:10px 14px;font-size:13.5px;white-space:nowrap}
     .cta-full{display:none}
@@ -689,11 +699,24 @@
     .wa-float span{display:none}
     .wa-float{padding:16px;border-radius:50%}
   }
+  /* telas estreitas: o nome continua ao lado da logo, só encolhe p/ caber
+     junto do botão de orçamento e do hambúrguer, sem apertar nem quebrar */
   @media (max-width:480px){
-    .brand>span:last-child{display:none}
+    .nav-in{gap:8px;padding-left:16px;padding-right:16px}
+    .brand{gap:8px}
+    .brand b{font-size:28px}
+    .brand-sticker{width:37px;height:37px}
+    .brand-sticker img{width:26px}
+    .nav-cta{padding:10px 13px;font-size:13px}
+    .menu-btn{width:44px;height:44px}
   }
   @media (max-width:400px){
-    .nav-cta{padding:10px 13px}
+    .brand b{font-size:25px}
+    .brand-sticker{width:35px;height:35px;border-radius:11px}
+    .brand-sticker img{width:24px}
+    .nav-cta{padding:9px 12px}
+    .nav-cta .arr{display:none}
+    .menu-btn{width:42px;height:42px}
     .cat-row{grid-template-columns:1fr 1fr}
   }
   @media print{
@@ -1161,19 +1184,24 @@
   'use strict';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ============ header: some ao descer, volta ao subir ============ */
+  /* ============ header: no mobile fica fixo acompanhando a rolagem;
+     no desktop some ao descer e volta ao subir ============ */
   var nav = document.getElementById('topnav');
+  var navMobile = window.matchMedia('(max-width: 760px)');
   var lastY = window.scrollY || 0, navTick = false;
   function navSync() {
     navTick = false;
     var y = window.scrollY || 0;
     nav.classList.toggle('scrolled', y > 24);
-    if (!reduced && !document.body.classList.contains('menu-open')) {
+    if (navMobile.matches) {
+      nav.classList.remove('hidden');
+    } else if (!reduced && !document.body.classList.contains('menu-open')) {
       if (y > 160 && y > lastY + 6) nav.classList.add('hidden');
       else if (y < lastY - 4 || y <= 160) nav.classList.remove('hidden');
     }
     lastY = y;
   }
+  if (navMobile.addEventListener) navMobile.addEventListener('change', navSync);
   window.addEventListener('scroll', function () {
     if (!navTick) { navTick = true; requestAnimationFrame(navSync); }
   }, { passive: true });
