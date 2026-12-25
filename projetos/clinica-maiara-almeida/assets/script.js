@@ -2,6 +2,7 @@
    assets/script.js — comportamento da página, módulos pequenos:
    1 menu mobile · 2 cabeçalho/progresso · 3 foto dos procedimentos
    4 formulário → WhatsApp · 5 vídeos · 6 reveal no scroll · 7 parallax
+   8 barra mobile (agendar/WhatsApp só após os botões do hero)
    Sem JS a página continua legível e o formulário abre o WhatsApp
    com mensagem genérica.
    ================================================================ */
@@ -289,8 +290,40 @@
     if (!parallaxFrame) parallaxFrame = requestAnimationFrame(parallaxStep);
   }
 
+  /* ---------- 8 · Barra mobile: sem duplicar o agendar ----------
+     A barra fixa (Agendar/WhatsApp) fica oculta enquanto os botões do
+     hero estão na tela — no início, só eles aparecem. Quando os botões
+     do hero saem por cima (rolagem), a barra sobe suave; ao voltar ao
+     topo, some de novo. Oculta, sai também do teclado/leitor de tela
+     (inert + aria-hidden). Sem IntersectionObserver, fica visível. */
+  function initMobileBar() {
+    var bar = $('.mobile-bar');
+    var heroCta = $('.hero-cta');
+    if (!bar || !heroCta) return;
+
+    function setVisible(visible) {
+      bar.classList.toggle('show', visible);
+      bar.inert = !visible;
+      bar.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    }
+
+    if (!('IntersectionObserver' in window)) { setVisible(true); return; }
+    setVisible(false);
+
+    // rootMargin de -64px no topo: os botões contam como "saídos" quando
+    // passam sob o cabeçalho fixo. Só mostra se saíram por cima
+    // (bottom <= 64); se ainda estão abaixo da dobra, segue oculta.
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        setVisible(!entry.isIntersecting && entry.boundingClientRect.bottom <= 64);
+      });
+    }, { threshold: 0, rootMargin: '-64px 0px 0px 0px' });
+    observer.observe(heroCta);
+  }
+
   /* ---------- Liga tudo ---------- */
   initMenu();
+  initMobileBar();
   initProcedures();
   initBookingForm();
   initVideos();

@@ -2629,6 +2629,26 @@ body.px .clinic-photo img, body.px .award-photo .ph video {
     padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
   }
 
+  /* Com JS, a barra nasce oculta para não duplicar os botões do hero:
+     ela só sobe (classe .show, via IntersectionObserver no script.js)
+     quando os botões do hero saem da tela, e some ao voltar ao topo.
+     Sem JS, continua visível como antes. */
+  .js .mobile-bar {
+    transform: translateY(calc(100% + 2px));
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform .45s var(--ease), opacity .35s var(--ease), visibility 0s linear .45s;
+  }
+
+  .js .mobile-bar.show {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform .45s var(--ease), opacity .35s var(--ease), visibility 0s;
+  }
+
   .mobile-bar a:first-child {
     background: var(--petrol);
     color: var(--paper);
