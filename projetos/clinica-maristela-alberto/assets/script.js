@@ -11,6 +11,7 @@
      7. Reveal ao rolar (cascata) + sombra do cabeçalho
      8. Parallax sutil (hero, divisões, foto do Sobre) sem tremor
      9. Vídeos: tocam mudos em loop só quando visíveis
+    10. Barra mobile: aparece só quando os botões do hero saem da tela
    ================================================================ */
 (function () {
   "use strict";
@@ -332,5 +333,55 @@
     videos.forEach(function (v) { vio.observe(v); });
   } else {
     videos.forEach(function (v) { v.autoplay = true; });
+  }
+
+  /* ---------- 10. Barra mobile sem duplicar o hero ----------
+     Na abertura, quem chama para agendar são os botões do hero; a
+     barra inferior só desliza para dentro quando eles saem da tela
+     (passam por baixo do cabeçalho fixo) e some de novo ao voltar
+     ao topo. Oculta, ela fica fora do teclado e do leitor de tela
+     (inert + aria-hidden, além do visibility no CSS). Se o foco
+     estiver dentro dela, ela espera o foco sair para sumir. */
+  var mobileBar = document.getElementById("mobileBar");
+  var heroCtas = document.getElementById("heroCtas");
+  if (mobileBar && heroCtas) {
+    var heroAbove = false; /* botões do hero já passaram do topo? */
+
+    function syncMobileBar() {
+      var show = heroAbove || mobileBar.contains(document.activeElement);
+      mobileBar.classList.toggle("is-visible", show);
+      if (show) mobileBar.removeAttribute("inert");
+      else mobileBar.setAttribute("inert", "");
+      mobileBar.setAttribute("aria-hidden", show ? "false" : "true");
+    }
+
+    if ("IntersectionObserver" in window) {
+      /* rootMargin desconta o cabeçalho fixo: "saiu da tela" é
+         quando os botões somem por baixo dele. */
+      var headerH = header ? header.offsetHeight : 76;
+      var mbarIo = new IntersectionObserver(function (entries) {
+        var entry = entries[0];
+        heroAbove = !entry.isIntersecting &&
+          entry.boundingClientRect.bottom <= headerH + 1;
+        syncMobileBar();
+      }, { rootMargin: "-" + headerH + "px 0px 0px 0px", threshold: 0 });
+      mbarIo.observe(heroCtas);
+    } else {
+      /* Navegador antigo sem IntersectionObserver: mesma regra,
+         conferida na rolagem. */
+      var checkHero = function () {
+        var limit = header ? header.offsetHeight : 76;
+        heroAbove = heroCtas.getBoundingClientRect().bottom <= limit;
+        syncMobileBar();
+      };
+      window.addEventListener("scroll", checkHero, { passive: true });
+      window.addEventListener("resize", checkHero);
+      checkHero();
+    }
+
+    mobileBar.addEventListener("focusout", function () {
+      setTimeout(syncMobileBar, 0);
+    });
+    syncMobileBar();
   }
 })();

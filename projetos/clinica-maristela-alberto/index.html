@@ -74,7 +74,7 @@
           <h1>Realce sua beleza<br>com <em>ciência</em> e<br>sofisticação.</h1>
           <p class="hero-sub">Estética facial, corporal e embelezamento com avaliação
             individual e naturalidade como padrão.</p>
-          <div class="hero-ctas">
+          <div class="hero-ctas" id="heroCtas">
             <a class="btn btn-primary" href="https://online.maapp.com.br/clinicamaristelaalberto" target="_blank" rel="noopener">Agendar horário</a>
             <a class="btn btn-ghost" href="https://wa.me/5567996129849?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20cl%C3%ADnica%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
           </div>
@@ -484,8 +484,10 @@
     </div>
   </footer>
 
-  <!-- Barra de ação fixa no mobile -->
-  <div class="mobile-bar">
+  <!-- Barra de ação fixa no mobile: nasce oculta e só aparece (via
+       script.js) quando os botões do hero saem da tela, para não
+       duplicar o "Agendar" na abertura da página. -->
+  <div class="mobile-bar" id="mobileBar">
     <a class="btn btn-primary" href="https://online.maapp.com.br/clinicamaristelaalberto" target="_blank" rel="noopener">Agendar online</a>
     <a class="btn btn-ghost" href="https://wa.me/5567996129849" target="_blank" rel="noopener">WhatsApp</a>
   </div>

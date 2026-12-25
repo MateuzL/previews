@@ -421,6 +421,20 @@ h2 { margin: 0 0 18px; font-family: var(--font-display); font-weight: 600; font-
   background: rgba(250, 246, 242, .94); backdrop-filter: blur(12px);
   border-top: 1px solid var(--line);
 }
+/* Com JS, a barra nasce oculta (sem duplicar o "Agendar" do hero na
+   abertura) e desliza para dentro só quando os botões do hero saem
+   da tela — quem liga/desliga é o script.js (.is-visible). Oculta,
+   ela sai também da navegação por teclado (visibility + inert).
+   Sem JS, ela continua visível como antes. */
+.js .mobile-bar {
+  transform: translateY(110%); opacity: 0; visibility: hidden; pointer-events: none;
+  transition: transform .55s var(--ease), opacity .45s ease, visibility 0s linear .55s;
+  will-change: transform;
+}
+.js .mobile-bar.is-visible {
+  transform: none; opacity: 1; visibility: visible; pointer-events: auto;
+  transition: transform .55s var(--ease), opacity .45s ease, visibility 0s;
+}
 .mobile-bar .btn { flex: 1; min-height: 52px; padding-inline: 10px; font-size: .94rem; white-space: nowrap; }
 
 /* ---------- 14. Motion e acessibilidade ---------- */
@@ -488,7 +502,7 @@ h2 { margin: 0 0 18px; font-family: var(--font-display); font-weight: 600; font-
   .areas { grid-template-columns: 1fr 1fr 1fr; }
 }
 @media (max-width: 820px) {
-  body { font-size: 16px; padding-bottom: 84px; } /* espaço p/ barra mobile */
+  body { font-size: 16px; padding-bottom: calc(88px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); } /* espaço p/ barra mobile não cobrir o rodapé */
   .hero-grid, .about-grid, .booking-grid, .faq-grid, .reviews-head { grid-template-columns: 1fr; }
   .hero { padding-top: 34px; }
   .hero-media { width: min(400px, 92%); }
