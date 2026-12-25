@@ -228,8 +228,8 @@ h1 em, h2 em { font-family: var(--fonte-italico); font-style: italic; font-weigh
 .foto-aba img { aspect-ratio: 1200 / 1290; object-position: center; }
 .foto-tcc img { aspect-ratio: 1100 / 1733; object-position: center; }
 .foto-casais img { aspect-ratio: 1824 / 1360; object-position: center; }
-.foto-empresas img { aspect-ratio: 4 / 2.7; object-position: 70% center; } /* tela da videochamada legivel, sem panoramica fina */
-.foto-avaliacao img { aspect-ratio: 800 / 957; object-position: center; }
+.foto-empresas img { aspect-ratio: 1600 / 1040; object-position: center 30%; } /* tela da videochamada legivel, sem panoramica fina */
+.foto-avaliacao img { aspect-ratio: 1440 / 1117; object-position: center; }
 .capitulo-numero {
   font-size: 0.82rem; font-weight: 700; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--vinho); margin-bottom: 12px;
@@ -400,7 +400,7 @@ h1 em, h2 em { font-family: var(--fonte-italico); font-style: italic; font-weigh
   .capitulo { grid-template-columns: 1fr; }
   .capitulo-invertido .capitulo-foto { order: 0; }
   .capitulo-foto { max-width: 420px; margin-inline: auto; width: 100%; }
-  .foto-empresas img { aspect-ratio: 4 / 3.2; object-position: 76% center; }
+  .foto-empresas img { aspect-ratio: 4 / 3.2; object-position: center 22%; }
   .capitulo-foto-larga { max-width: 100%; }
 
   .passos { grid-template-columns: 1fr; gap: 30px; }
