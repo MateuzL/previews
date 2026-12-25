@@ -42,31 +42,62 @@
   window.addEventListener("scroll", aoRolar, { passive: true });
   aoRolar();
 
-  /* ---------- 3. Reveal suave ao rolar ---------- */
-  var elementos = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var observadorReveal = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (entrada) {
-        if (entrada.isIntersecting) {
-          entrada.target.classList.add("visivel");
-          observadorReveal.unobserve(entrada.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    elementos.forEach(function (el) { observadorReveal.observe(el); });
-  } else {
-    elementos.forEach(function (el) { el.classList.add("visivel"); });
+  /* ---------- 3. Reveal suave ao rolar (à prova de falha) ----------
+     O conteúdo nasce visível no CSS. Aqui, só escondemos o que está
+     abaixo da dobra E com o observador funcionando. Hero nunca é
+     escondido. Timeouts de segurança revelam tudo mesmo se o
+     IntersectionObserver nunca disparar (ex.: mobile/cache). */
+  var elementos = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+
+  function revelar(el) {
+    el.classList.remove("reveal-oculto");
+    el.classList.add("visivel");
   }
-  // Fallback de segurança: se algo já passou pela tela sem revelar, revela.
-  function revelarPassados() {
+  function revelarNaTela() {
     elementos.forEach(function (el) {
-      if (!el.classList.contains("visivel") && el.getBoundingClientRect().top < window.innerHeight * 0.94) {
-        el.classList.add("visivel");
-      }
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.96) revelar(el);
     });
   }
-  window.addEventListener("scroll", revelarPassados, { passive: true });
-  window.addEventListener("load", revelarPassados);
+  function revelarTodos() { elementos.forEach(revelar); }
+
+  var observadorReveal = null;
+  if ("IntersectionObserver" in window) {
+    try {
+      observadorReveal = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (entrada) {
+          if (entrada.isIntersecting) {
+            revelar(entrada.target);
+            observadorReveal.unobserve(entrada.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+    } catch (e) { observadorReveal = null; }
+  }
+
+  if (observadorReveal) {
+    elementos.forEach(function (el) {
+      var naTela = el.getBoundingClientRect().top < window.innerHeight * 0.96;
+      var noHero = el.closest && el.closest(".hero");
+      if (naTela || noHero) {
+        revelar(el); // hero e o que já está na tela: visível de imediato
+      } else {
+        el.classList.add("reveal-oculto"); // só abaixo da dobra anima ao rolar
+        observadorReveal.observe(el);
+      }
+    });
+  } else {
+    revelarTodos(); // sem IO: nada fica escondido
+  }
+
+  // Redes de segurança: scroll/resize/load/pageshow + timeouts.
+  window.addEventListener("scroll", revelarNaTela, { passive: true });
+  window.addEventListener("resize", revelarNaTela, { passive: true });
+  window.addEventListener("load", revelarNaTela);
+  window.addEventListener("pageshow", revelarNaTela);
+  revelarNaTela();
+  setTimeout(revelarNaTela, 600);
+  setTimeout(revelarNaTela, 1500);
+  setTimeout(revelarTodos, 8000); // teto absoluto: nada permanece invisível
 
   /* ---------- 4. Barra inferior mobile ----------
      Só aparece quando os botões do hero saem da tela e some

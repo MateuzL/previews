@@ -72,9 +72,21 @@ h1 em, h2 em { font-family: var(--fonte-italico); font-style: italic; font-weigh
 }
 .link-cta:hover { gap: 14px; border-color: var(--vinho); }
 
-/* Reveal suave ao rolar (só com JS; sem JS o conteúdo fica visível) */
-.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s ease, transform 0.8s ease; }
-.js .reveal.visivel { opacity: 1; transform: none; }
+/* Reveal suave ao rolar — o conteúdo é VISÍVEL por padrão.
+   Só fica oculto o elemento que o JS marcar como .reveal-oculto
+   (abaixo da dobra, com observador ativo e timeout de segurança).
+   Sem JS, com JS quebrado ou sem IntersectionObserver: tudo aparece. */
+.reveal { transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal-oculto { opacity: 0; transform: translateY(26px); }
+.reveal.visivel { opacity: 1; transform: none; }
+/* Hero entra com animação de carregamento (nunca depende de scroll/IO) */
+.hero .reveal { animation: hero-entrar 0.9s ease both; }
+.hero .hero-texto .reveal:nth-child(2) { animation-delay: 0.08s; }
+.hero .hero-texto .reveal:nth-child(3) { animation-delay: 0.16s; }
+.hero .hero-texto .reveal:nth-child(4) { animation-delay: 0.24s; }
+.hero .hero-texto .reveal:nth-child(5) { animation-delay: 0.32s; }
+.hero .hero-foto.reveal { animation-delay: 0.2s; }
+@keyframes hero-entrar { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 
 /* ---------- 2. Cabeçalho compacto ---------- */
 .topo {
@@ -129,9 +141,8 @@ h1 em, h2 em { font-family: var(--fonte-italico); font-style: italic; font-weigh
   position: absolute; right: -6%; top: 8%; width: min(560px, 70vw);
   opacity: 0.16; pointer-events: none;
 }
-.linha-infinito { stroke: var(--marinho); stroke-dasharray: 320; stroke-dashoffset: 320; }
-.js .linha-infinito { animation: desenhar 2.6s ease 0.3s forwards; }
-@keyframes desenhar { to { stroke-dashoffset: 0; } }
+.linha-infinito { stroke: var(--marinho); stroke-dasharray: 320; stroke-dashoffset: 0; animation: desenhar 2.6s ease 0.3s both; }
+@keyframes desenhar { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
 
 .hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.3rem); margin-bottom: 22px; }
 .hero-sub { font-size: 1.14rem; color: var(--texto-suave); max-width: 34rem; margin-bottom: 32px; }
@@ -397,8 +408,8 @@ h1 em, h2 em { font-family: var(--fonte-italico); font-style: italic; font-weigh
 /* ---------- 13. Movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
-  .js .linha-infinito { animation: none; stroke-dashoffset: 0; }
+  .reveal, .reveal-oculto { opacity: 1; transform: none; transition: none; animation: none; }
+  .linha-infinito { animation: none; stroke-dashoffset: 0; }
   .botao, .link-cta, .profissional, .barra-mobile { transition: none; }
 }
 
