@@ -94,15 +94,21 @@ h3 { font-size: 1.35rem; }
   .btn, .link-arrow svg { transition: none; }
 }
 
-/* ---------- 03 · Cabeçalho ---------- */
+/* ---------- 03 · Cabeçalho (compacto, padrão dos outros projetos) ---------- */
 .header {
   position: fixed; inset: 0 0 auto; z-index: 100;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: .8rem clamp(1rem, 4vw, 2.5rem);
+  min-height: 68px;
+  padding: .45rem clamp(1rem, 4vw, 2.5rem);
   color: #fff; transition: background .35s ease, box-shadow .35s ease, padding .35s ease;
 }
-.header.scrolled { background: rgba(5, 28, 51, .94); box-shadow: 0 10px 30px -12px rgba(0,0,0,.5); padding-block: .45rem; }
-.brand-logo { width: 168px; height: auto; }
+.header.scrolled { background: rgba(5, 28, 51, .94); box-shadow: 0 10px 30px -12px rgba(0,0,0,.5); padding-block: .35rem; }
+.brand { display: flex; align-items: center; flex: none; line-height: 0; }
+/* Altura explícita: sem ela o SVG inline assume altura padrão e infla a barra */
+.brand-logo { display: block; width: 134px; height: 52px; }
+.footer-logo { width: 168px; height: 65px; }
+/* Âncoras param abaixo do cabeçalho fixo, sem cobrir o título da seção */
+section[id], main[id] { scroll-margin-top: 84px; }
 .nav { display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 2rem); }
 .nav > a:not(.btn) { color: #fff; text-decoration: none; font-weight: 700; font-size: .95rem; position: relative; padding-block: .3rem; }
 .nav > a:not(.btn)::after {
@@ -121,7 +127,7 @@ h3 { font-size: 1.35rem; }
   background: linear-gradient(90deg, rgba(5,28,51,.82) 0%, rgba(5,28,51,.45) 46%, rgba(5,28,51,.05) 78%),
               linear-gradient(0deg, rgba(5,28,51,.75), transparent 45%);
 }
-.hero-inner { position: relative; padding: 9rem 0 6.5rem; }
+.hero-inner { position: relative; padding: 7rem 0 6.5rem; }
 .badge {
   display: inline-flex; align-items: center; gap: .5rem;
   border: 1px solid rgba(245,185,33,.7); color: var(--sun-2);
@@ -295,7 +301,7 @@ address { font-style: normal; font-weight: 700; margin-top: 1.2rem; line-height:
 /* ---------- 09 · Rodapé + WhatsApp flutuante ---------- */
 .footer { background: var(--deep); color: #bcd4e6; padding: 4rem 0 0; }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr; gap: 2.5rem; }
-.footer-logo { color: #fff; width: 190px; }
+.footer-logo { color: #fff; }
 .footer-slogan { font-family: var(--font-display); color: var(--sky); font-size: 1.15rem; margin: .9rem 0 .5rem; }
 .footer h3 { color: #fff; font-size: 1.05rem; margin-bottom: 1rem; }
 .footer nav a, .footer-grid > div > a { display: block; color: #bcd4e6; text-decoration: none; padding-block: .32rem; font-weight: 600; }
@@ -332,9 +338,12 @@ address { font-style: normal; font-weight: 700; margin-top: 1.2rem; line-height:
   .header.menu-open .menu-btn span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
   .header.menu-open .menu-btn span:nth-child(2) { opacity: 0; }
   .header.menu-open .menu-btn span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-  .brand-logo { width: 138px; }
+  .header { min-height: 60px; padding: .4rem 1rem; }
+  .header.scrolled { padding-block: .3rem; }
+  .brand-logo { width: 113px; height: 44px; }
+  section[id], main[id] { scroll-margin-top: 72px; }
   .hero-img { object-position: 68% 30%; }
-  .hero-inner { padding: 8rem 0 5rem; }
+  .hero-inner { padding: 6rem 0 5rem; }
   .hero-scroll { display: none; }
   .hero-ctas .btn { width: 100%; justify-content: center; }
   .stats-grid { grid-template-columns: 1fr 1fr; }
