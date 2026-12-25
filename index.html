@@ -15,10 +15,10 @@
 <title>Mateus Leite — Portfólio · Desenvolvedor Web</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@600;700&family=Caveat+Brush&display=swap" rel="stylesheet">
 <style>
   /* ============ identidade da logo: azul-marinho do M + grafite do losango + off-white;
-     Caveat (manuscrita) só como acento; verde restrito ao WhatsApp oficial ============ */
+     Caveat Brush no nome da hero, Caveat (manuscrita) como acento; verde restrito ao WhatsApp oficial ============ */
   :root{
     color-scheme:dark;
     --dark:#0f1218; --dark-2:#161a22; --dark-3:#1f2531;
@@ -81,53 +81,51 @@
   .hero-in{padding-top:38px;position:relative}
   .hero-brand{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:4px;animation:hero-in .9s var(--ease) both}
   .hero-logo{width:56px;height:auto}
-  .hero-sign{font-family:"Caveat",cursive;font-weight:700;font-size:44px;line-height:1;color:var(--navy);transform:rotate(-2deg)}
-  /* PORTFÓLIO 3D: face grafite + extrusão em camadas (translateZ) +
-     sombra projetada; tilt sutil via --rx/--ry (JS com lerp, sem tremer) */
-  .kinetic{position:relative;text-align:center;padding:14px 0 16px;
+  .hero-label{font-family:"Anton",sans-serif;font-size:15px;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--muted-d);margin-right:-.34em}
+  /* nome 3D em Caveat Brush (fonte parecida com a da logo): face azul-marinho
+     + extrusão em camadas (translateZ) + sombra projetada; tilt sutil via
+     --rx/--ry (JS com lerp, sem tremer) */
+  .kinetic{position:relative;text-align:center;padding:8px 0 10px;
     perspective:1100px;perspective-origin:50% 40%}
-  .kinetic .block{
-    position:absolute;left:50%;top:0;bottom:0;width:clamp(96px,15vw,200px);
-    transform:translateX(calc(-50% + var(--kx,0px))) translateY(var(--ky,0px));
-    will-change:transform;background:var(--navy);
-    box-shadow:inset 0 0 0 1px rgba(19,23,34,.1),0 24px 38px -22px rgba(23,52,99,.6);
-  }
   /* sway cinético fica no invólucro; o h1 cuida só do tilt 3D */
   .kinetic-sway{position:relative;transform-style:preserve-3d;
     animation:kin-in 1s var(--ease) both,kin-a 13s ease-in-out 1s infinite alternate}
-  .kinetic h1{position:relative;font-size:clamp(54px,13vw,190px);line-height:.98;
-    font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;white-space:nowrap;
-    transform:rotateX(var(--rx,5deg)) rotateY(var(--ry,-6deg)) skewX(-3deg);
+  .kinetic h1{position:relative;font-size:clamp(60px,15vw,205px);line-height:1.04;
+    font-family:"Caveat Brush",cursive;font-weight:400;letter-spacing:.01em;white-space:nowrap;
+    transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-5deg)) rotate(-1.5deg);
     transform-style:preserve-3d;will-change:transform}
   .kinetic .layer{display:block}
   /* sombra projetada no fundo, bem atrás das camadas */
   .kinetic .shadow{position:absolute;inset:0;color:transparent;
-    text-shadow:.02em .17em .09em rgba(20,20,22,.34);
+    text-shadow:.03em .16em .08em rgba(23,52,99,.35);
     transform:translateZ(-38px)}
-  /* extrusão: cada camada desce um degrau e recua em Z; a última é a
-     lateral azul-marinho da logo, como a borda de uma placa */
+  /* extrusão azul-marinho: cada camada desce um degrau e recua em Z,
+     escurecendo até a lateral grafite-azulada, como a borda de uma placa */
   .kinetic .depth{position:absolute;inset:0}
-  .kinetic .d1{color:#2c3547;transform:translate(.012em,.016em) translateZ(-4px)}
-  .kinetic .d2{color:#222b3d;transform:translate(.024em,.032em) translateZ(-8px)}
-  .kinetic .d3{color:#192233;transform:translate(.036em,.048em) translateZ(-12px)}
-  .kinetic .d4{color:#111827;transform:translate(.048em,.064em) translateZ(-16px)}
-  .kinetic .d5{color:var(--navy);transform:translate(.06em,.08em) translateZ(-20px)}
-  /* face: gradiente grafite com luz vindo de cima */
-  .kinetic .face{position:relative;transform:translateZ(0);color:var(--ink)}
+  .kinetic .d1{color:#1d3d78;transform:translate(.014em,.018em) translateZ(-4px)}
+  .kinetic .d2{color:#183263;transform:translate(.028em,.036em) translateZ(-8px)}
+  .kinetic .d3{color:#14294f;transform:translate(.042em,.054em) translateZ(-12px)}
+  .kinetic .d4{color:#101f3d;transform:translate(.056em,.072em) translateZ(-16px)}
+  .kinetic .d5{color:#131722;transform:translate(.07em,.09em) translateZ(-20px)}
+  /* face: gradiente azul-marinho da logo, luz vindo de cima */
+  .kinetic .face{position:relative;transform:translateZ(0);color:var(--navy)}
   @supports ((-webkit-background-clip:text) or (background-clip:text)){
     .kinetic .face{
-      background:linear-gradient(178deg,#3d4659 0%,#232b3a 38%,#121722 74%,#070a10 100%);
+      background:linear-gradient(178deg,#4a7cc9 0%,#2a55a3 36%,#21488f 62%,#173463 100%);
       -webkit-background-clip:text;background-clip:text;
       color:transparent;-webkit-text-fill-color:transparent;
     }
   }
   @keyframes kin-in{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:translateY(0)}}
   @keyframes kin-a{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
-  .hero-lede,.hero-ctas{animation:hero-in .9s var(--ease) both}
+  .hero-sub,.hero-lede,.hero-ctas{animation:hero-in .9s var(--ease) both}
+  .hero-sub{text-align:center;margin-top:4px;font-size:13.5px;font-weight:600;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--muted-d);animation-delay:.12s}
   .hero-lede{animation-delay:.2s}.hero-ctas{animation-delay:.32s}
   @keyframes hero-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
-  .hero-lede{text-wrap:balance;max-width:56ch;margin:30px auto 0;text-align:center;font-size:clamp(16px,2.1vw,19px);line-height:1.5;color:#333a47}
+  .hero-lede{text-wrap:balance;max-width:56ch;margin:24px auto 0;text-align:center;font-size:clamp(16px,2.1vw,19px);line-height:1.5;color:#333a47}
   .hero-lede strong{color:var(--ink)}
   .hero-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:28px;position:relative;z-index:5}
   .btn{
@@ -457,7 +455,8 @@
     text-transform:uppercase;color:var(--navy-2)}
   .q-estimate b{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(24px,3vw,32px);line-height:1.1}
   .q-estimate p{flex-basis:100%;font-size:13px;color:var(--muted)}
-  .q-field{margin-top:26px}
+  .q-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+  @media (max-width:560px){.q-fields{grid-template-columns:1fr}}
   .q-field input{width:100%;background:var(--dark-2);border:1.5px solid var(--line);
     border-radius:14px;color:var(--paper);font:inherit;font-size:15.5px;padding:14px 16px;
     transition:border-color .3s}
@@ -528,7 +527,7 @@
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .kinetic-sway,.hero-brand,.hero-lede,.hero-ctas,
+    .kinetic-sway,.hero-brand,.hero-sub,.hero-lede,.hero-ctas,
     .sc-thumb,.btn-cta-navy,.step.on .dot,
     .steps.tl-init .step.on .step-card{animation:none}
     .reveal,.sc-bg img,.sc-thumb,.sc-rail,.svc-card,.svc-media img,
@@ -540,7 +539,6 @@
     .steps.tl-init .step:not(.on) .step-card{opacity:1;transform:none}
     .q-estimate.on{animation:none}
     .reveal.pre{transform:none}
-    .kinetic .block{transform:translateX(-50%)}
   }
 
   @media (max-width:1080px){
@@ -574,8 +572,9 @@
     .sec-head p{margin-left:0;flex-basis:100%}
     .hero-in{padding-top:28px}
     .hero-logo{width:46px}
-    .hero-sign{font-size:36px}
-    .kinetic h1{font-size:clamp(46px,13.4vw,84px)}
+    .hero-label{font-size:13px}
+    .kinetic h1{font-size:clamp(52px,15.8vw,108px)}
+    .hero-sub{font-size:11.5px;letter-spacing:.16em}
     .hero-lede{margin-top:24px}
     .hero-ctas .btn{padding:14px 24px}
     .stage{height:clamp(250px,72vw,330px);margin-top:10px}
@@ -630,22 +629,23 @@
   <div class="wrap hero-in">
     <div class="hero-brand">
       <img class="hero-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NTcgNDczIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxvZ28gZGUgTWF0ZXVzIExlaXRlIj48cGF0aCBmaWxsPSIjNWI1YzVlIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0zMzAuMCAzNjQuMEwzMzUuMCAzNjEuMEwzNDIuMCAzNTQuMEwzNDIuMCAzNTIuMEwzNDUuMCAzNTEuMEwzNjIuMCAzMzQuMEwzNjMuMCAzMzEuMEwzNjguMCAzMjkuMEwzNzEuMCAzMjMuMEw0MTkuMCAyNzUuMEw0MjEuMCAyNzUuMEw0MjcuMCAyNjguMEw0MzEuMCAyNjYuMEw0MzMuMCAyNjAuMEw0MzkuMCAyNTcuMEw0NDcuMCAyNDguMEw0NDYuMCAyNDMuMEw0MzYuMCAyNDYuMEw0MzIuMCAyNTEuMEw0MjYuMCAyNTQuMEw0MTUuMCAyNjcuMEw0MTMuMCAyNjcuMEwzODcuMCAyOTIuMEwzODcuMCAyOTQuMEwzNzMuMCAzMDguMEwzNjcuMCAzMTIuMEwzNjYuMCAzMTUuMEwzNjQuMCAzMTUuMEwzNjIuMCAzMTguMEwzNTkuMCAzMTguMEwzNTUuMCAzMjIuMEwzNTUuMCAzMjQuMEwzMjcuMCAzNTIuMEwzMjMuMCAzNTkuMEwzMjAuMCAzNjAuMEwzMDkuMCAzNzMuMEwzMDUuMCAzNzQuMEwzMDAuMCAzNzkuMEwyOTcuMCAzODYuMEwyOTEuMCAzOTIuMEwyODcuMCAzOTIuMEwyODAuMCAzOTkuMEwyODAuMCA0MDEuMEwyNzUuMCA0MDYuMEwyNzMuMCA0MDYuMEwyNzMuMCA0MTAuMEwyNzEuMCA0MTIuMEwyNjMuMCA0MTYuMEwyMzYuMCA0NDQuMEwyMjkuMCA0NDYuMEwyMjcuMCA0NDEuMEwyMjMuMCA0MzkuMEwyMTcuMCA0MzEuMEwyMTAuMCA0MjguMEwyMDkuMCA0MjUuMEwyMDEuMCA0MTkuMEwyMDEuMCA0MTYuMEwxNzQuMCAzOTEuMEwxNjguMCAzODEuMEwxNTMuMCAzNjcuMEwxNTEuMCAzNjcuMEwxMzQuMCAzNDcuMEwxMjguMCAzNDUuMEwxMjguMCAzNDIuMEwxMjEuMCAzMzcuMEwxMTcuMCAzMzAuMEwxMDguMCAzMjEuMEwxMDQuMCAzMjAuMEwxMDEuMCAzMTUuMEw5NC4wIDMxMi4wTDkzLjAgMzA5LjBMNzkuMCAyOTUuMEw3Ni4wIDI5NC4wTDc2LjAgMjkxLjBMNzAuMCAyODYuMEw2Ni4wIDI3OC4wTDYxLjAgMjc3LjBMNDQuMCAyNTguMEw0MC4wIDI1Ny4wTDM5LjAgMjU0LjBMMjkuMCAyNDcuMEwyNi4wIDI0Mi4wTDIxLjAgMjQwLjBMMjEuMCAyMzYuMEwzMC4wIDIyOS4wTDMwLjAgMjI3LjBMNDAuMCAyMTUuMEw0NC4wIDIxNC4wTDQ4LjAgMjA5LjBMNTAuMCAyMDkuMEw1OC4wIDIwMS4wTDU5LjAgMTk3LjBMNjUuMCAxOTQuMEw2Ny4wIDE5MC4wTDc2LjAgMTgzLjBMNzcuMCAxNzkuMEw5MS4wIDE2NS4wTDkzLjAgMTY1LjBMMTE0LjAgMTQyLjBMMTE4LjAgMTQxLjBMMTIxLjAgMTM2LjBMMTI0LjAgMTM2LjBMMTI3LjAgMTI5LjBMMTMwLjAgMTI4LjBMMTM5LjAgMTE3LjBMMTQzLjAgMTE2LjBMMTUwLjAgMTA5LjBMMTUxLjAgMTA1LjBMMTU4LjAgMTA0LjBMMTU4LjAgMTAwLjBMMTU2LjAgMTAwLjBMMTU2LjAgOTguMEwxNjAuMCA5OC4wTDE2NC4wIDkxLjBMMTcyLjAgOTAuMEwxNzkuMCA4My4wTDE4MS4wIDc0LjBMMTg2LjAgNzMuMEwxOTUuMCA2Mi4wTDIwMi4wIDU4LjBMMTk4LjAgNTEuMEwyMDMuMCA0Ny4wTDIwNi4wIDQ3LjBMMjA3LjAgNDkuMEwyMTAuMCA0OC4wTDIyMS4wIDM2LjBMMjIzLjAgMjkuMEwyMjkuMCAyMy4wTDIzMy4wIDIzLjBMMjUwLjAgNDQuMEwyNTkuMCA0NS4wTDI2Mi4wIDUwLjBMMjcwLjAgNTYuMEwyNzAuMCA2MS4wTDI5MS4wIDgyLjBMMjk3LjAgODMuMEwzMDEuMCA4OC4wTDMwNC4wIDg5LjBMMzA4LjAgOTYuMEwzMTMuMCA5OC4wTDMxNC4wIDEwMS4wTDMyMC4wIDEwMS4wTDMyMC4wIDk5LjBMMzA5LjAgODkuMEwzMDYuMCA4My4wTDMwMS4wIDc5LjBMMjk4LjAgNzkuMEwyOTQuMCA3NS4wTDI5My4wIDcxLjBMMjg5LjAgNzAuMEwyODYuMCA2My4wTDI3NS4wIDUyLjBMMjY4LjAgNDguMEwyNjcuMCA0NS4wTDI2My4wIDQzLjBMMjUwLjAgMzAuMEwyNTAuMCAyOC4wTDIzOC4wIDE4LjBMMjMzLjAgMTAuMEwyMzAuMCAxMC4wTDIwNS4wIDMzLjBMMjA1LjAgMzUuMEwxOTEuMCA0OS4wTDE4Ny4wIDU3LjBMMTc3LjAgNjQuMEwxNjMuMCA3OC4wTDE2My4wIDgwLjBMMTU0LjAgODcuMEwxNTEuMCA5Mi4wTDE0NC4wIDk2LjBMMTQ0LjAgOTkuMEwxMzIuMCAxMTAuMEwxMjguMCAxMTcuMEwxMDkuMCAxMzQuMEwxMDMuMCAxNDMuMEwxMDAuMCAxNDQuMEw5My4wIDE1Mi4wTDkxLjAgMTUyLjBMNjkuMCAxNzUuMEw2Ny4wIDE3NS4wTDU5LjAgMTg0LjBMNTcuMCAxODQuMEw0Ny4wIDE5NS4wTDQyLjAgMTk4LjBMNDAuMCAyMDUuMEwzNS4wIDIxMC4wTDMzLjAgMjEwLjBMMTAuMCAyMzQuMEwxMC4wIDI0MC4wTDM5LjAgMjY5LjBMNDMuMCAyNzkuMEw0OC4wIDI4Mi4wTDU1LjAgMjkxLjBMNjcuMCAyOTkuMEw4MS4wIDMxNS4wTDg5LjAgMzIwLjBMOTIuMCAzMjUuMEw5OS4wIDMzMi4wTDEwMS4wIDMzMi4wTDExNy4wIDM0OS4wTDExNy4wIDM1MS4wTDEyMS4wIDM1My4wTDEzNi4wIDM2OS4wTDEzOC4wIDM2OS4wTDE0NS4wIDM3Ni4wTDE0NS4wIDM3OC4wTDE1My4wIDM4NS4wTDE1My4wIDM4Ny4wTDE1OS4wIDM5MS4wTDE1OS4wIDM5My4wTDE4MC4wIDQxNS4wTDE4Ni4wIDQxNy4wTDE4Ny4wIDQxOS4wTDE5MS4wIDQxOS4wTDE5OC4wIDQzMC4wTDIzMC4wIDQ2My4wTDIzMy4wIDQ2My4wTDI1MC4wIDQ0Ni4wTDI1MC4wIDQ0NC4wTDI2Mi4wIDQzNC4wTDI2Ni4wIDQyOC4wTDI3Mi4wIDQyNS4wTDI3Ni4wIDQxNy4wTDI4MS4wIDQxNC4wTDI4My4wIDQxMC4wTDI4OC4wIDQwNy4wTDI5OC4wIDM5NS4wTDMwMi4wIDM5My4wTDMwMi4wIDM5MS4wTDMxMS4wIDM4My4wTDMxNC4wIDM3OC4wTDMyNC4wIDM3Mi4wWk0zMzcuMCAxMTguMEwzMzguMCAxMTYuMEwzMzMuMCAxMTEuMEwzMTkuMCAxMDcuMEwzMTkuMCAxMTAuMEwzMjUuMCAxMTQuMEwzMjkuMCAxMjAuMFoiLz48cGF0aCBmaWxsPSIjMjE0ODhmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yNDAuMCAyMzguMEwyNDIuMCAyMzcuMEwyNDMuMCAyMzEuMEwyNDUuMCAyMjkuMEwyNDUuMCAyMjQuMEwyNTEuMCAyMTguMEwyNTEuMCAyMDguMEwyNTguMCAyMDQuMEwyNTguMCAxOTkuMEwyNjMuMCAxOTMuMEwyNjQuMCAxNzkuMEwyNzAuMCAxNzQuMEwyNjcuMCAyMDEuMEwyNjUuMCAyMDMuMEwyNjAuMCAyNTkuMEwyNTUuMCAyODcuMEwyNTUuMCAzMjQuMEwyNTguMCAzMzQuMEwyNjMuMCAzMzkuMEwyNzguMCAzNDAuMEwyODYuMCAzMzMuMEwyODYuMCAzMzAuMEwyODQuMCAzMjguMEwyNzkuMCAzMjguMEwyNzguMCAzMjQuMEwyODAuMCAzMjIuMEwyNzkuMCAzMTUuMEwyODQuMCAzMTAuMEwyODQuMCAzMDMuMEwyODcuMCAyOTUuMEwyODcuMCAyODUuMEwyODkuMCAyODMuMEwyOTAuMCAyNTIuMEwyOTIuMCAyNDYuMEwyOTIuMCAyMzQuMEwyOTQuMCAyMzIuMEwyOTQuMCAyMjYuMEwyOTYuMCAyMjIuMEwyOTUuMCAyMTcuMEwyOTcuMCAyMTIuMEwyOTkuMCAxNzMuMEwzMDEuMCAxNjMuMEwzMDQuMCAxNjAuMEwzMDQuMCAxNTAuMEwzMDAuMCAxNDAuMEwyODkuMCAxMzMuMEwyNzYuMCAxMzQuMEwyNjkuMCAxMzkuMEwyNjguMCAxNDMuMEwyNjQuMCAxNDYuMEwyNTguMCAxNTYuMEwyNTYuMCAxNjYuMEwyNDkuMCAxNzQuMEwyNDkuMCAxODEuMEwyMzguMCAxOTguMEwyMzguMCAyMDQuMEwyMzIuMCAyMTIuMEwyMzIuMCAyMTYuMEwyMjUuMCAyMzIuMEwyMjMuMCAyMzIuMEwyMjEuMCAyMjguMEwyMjEuMCAyMjQuMEwyMTcuMCAyMTguMEwyMTcuMCAyMTAuMEwyMTMuMCAyMDQuMEwyMTQuMCAxOTkuMEwyMTIuMCAxOTcuMEwyMTIuMCAxOTAuMEwyMTAuMCAxODguMEwyMDguMCAxNzMuMEwyMDUuMCAxNjguMEwyMDUuMCAxNTguMEwyMDIuMCAxNDkuMEwxOTQuMCAxNDIuMEwxNzIuMCAxNDIuMEwxNjYuMCAxNDguMEwxNjQuMCAxNTMuMEwxNjAuMCAxOTMuMEwxNjAuMCAyNDQuMEwxNjcuMCAzMjguMEwxNzAuMCAzMzEuMEwxODkuMCAzMzEuMEwxOTIuMCAzMjcuMEwxOTEuMCAzMTUuMEwxOTQuMCAzMTEuMEwxOTQuMCAzMDguMEwxOTIuMCAyOTcuMEwxOTMuMCAyOTMuMEwxOTEuMCAyOTAuMEwxOTMuMCAyNzQuMEwxOTEuMCAyNjkuMEwxOTEuMCAyNTEuMEwxODkuMCAyNDkuMEwxOTAuMCAyMzIuMEwxOTMuMCAyMzQuMEwxOTMuMCAyMzguMEwxOTkuMCAyNTAuMEwyMDAuMCAyNTYuMEwyMDUuMCAyNjEuMEwyMTEuMCAyNjMuMEwyMjkuMCAyNjMuMEwyMzguMCAyNTMuMEwyNDAuMCAyNDguMFpNMjY4LjAgMjc1LjBMMjY2LjAgMjcxLjBMMjY4LjAgMjY5LjBMMjY5LjAgMjQ2LjBMMjcyLjAgMjQ1LjBMMjcyLjAgMjUwLjBMMjc2LjAgMjU2LjBMMjcxLjAgMjYwLjBMMjcwLjAgMjY5LjBMMjcyLjAgMjczLjBMMjcxLjAgMjc1LjBaTTI3Mi4wIDIzNi4wTDI3NC4wIDIzMy4wTDI3Ni4wIDIzNC4wTDI3NC4wIDI0MC4wTDI3Mi4wIDIzOS4wWk0yNzcuMCAyMDUuMEwyNzcuMCAyMDEuMEwyNzkuMCAyMDEuMEwyODAuMCAyMDQuMFoiLz48L3N2Zz4K" alt="" width="457" height="473">
-      <span class="hero-sign">Mateus Leite</span>
+      <span class="hero-label">Portfólio</span>
     </div>
     <div class="kinetic">
-      <span class="block" aria-hidden="true"></span>
       <div class="kinetic-sway">
-        <h1 aria-label="Portfólio">
-          <span class="layer shadow" aria-hidden="true">Portfólio</span>
-          <span class="layer depth d5" aria-hidden="true">Portfólio</span>
-          <span class="layer depth d4" aria-hidden="true">Portfólio</span>
-          <span class="layer depth d3" aria-hidden="true">Portfólio</span>
-          <span class="layer depth d2" aria-hidden="true">Portfólio</span>
-          <span class="layer depth d1" aria-hidden="true">Portfólio</span>
-          <span class="layer face" aria-hidden="true">Portfólio</span>
+        <h1 aria-label="Mateus Leite">
+          <span class="layer shadow" aria-hidden="true">Mateus Leite</span>
+          <span class="layer depth d5" aria-hidden="true">Mateus Leite</span>
+          <span class="layer depth d4" aria-hidden="true">Mateus Leite</span>
+          <span class="layer depth d3" aria-hidden="true">Mateus Leite</span>
+          <span class="layer depth d2" aria-hidden="true">Mateus Leite</span>
+          <span class="layer depth d1" aria-hidden="true">Mateus Leite</span>
+          <span class="layer face" aria-hidden="true">Mateus Leite</span>
         </h1>
       </div>
     </div>
+
+    <p class="hero-sub">Desenvolvedor · Atendimento Online</p>
 
     <p class="hero-lede">Crio <strong>landing pages, sites e vídeos</strong> para sua empresa ser encontrada no Google e receber pedidos pelo WhatsApp.</p>
 
@@ -913,7 +913,7 @@
     <div class="sec-head reveal">
       <span class="no">05</span>
       <h2 class="sec-title">Peça um <span class="out">orçamento</span></h2>
-      <p>Escolha o projeto, deixe seu nome e envie. Sem compromisso.</p>
+      <p>Escolha o projeto, deixe seu nome e sua cidade e envie. Sem compromisso.</p>
     </div>
 
     <form class="quote-card reveal" id="quoteForm" novalidate>
@@ -931,9 +931,15 @@
         <p>Valor final confirmado na conversa, conforme o projeto.</p>
       </div>
 
-      <div class="q-field">
-        <label class="q-label" for="qNome">Seu nome</label>
-        <input id="qNome" name="nome" type="text" autocomplete="name" maxlength="80" placeholder="Como posso te chamar?">
+      <div class="q-fields">
+        <div class="q-field">
+          <label class="q-label" for="qNome">Seu nome</label>
+          <input id="qNome" name="nome" type="text" autocomplete="name" maxlength="80" placeholder="Como posso te chamar?">
+        </div>
+        <div class="q-field">
+          <label class="q-label" for="qCidade">Sua cidade</label>
+          <input id="qCidade" name="cidade" type="text" autocomplete="address-level2" maxlength="80" placeholder="Cidade – UF">
+        </div>
       </div>
 
       <p class="q-preview" id="qPreview" aria-live="polite"></p>
@@ -996,28 +1002,11 @@
   'use strict';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* parallax do bloco do título cinético: segue o scroll com lerp */
-  var kineticBlock = document.querySelector('.kinetic .block');
-  if (kineticBlock && !reduced) {
-    var ky = 0, kyTarget = 0, kyRaf = null;
-    function kyStep() {
-      ky += (kyTarget - ky) * 0.08;
-      kineticBlock.style.setProperty('--ky', ky.toFixed(2) + 'px');
-      if (Math.abs(kyTarget - ky) > 0.1) kyRaf = requestAnimationFrame(kyStep);
-      else kyRaf = null;
-    }
-    window.addEventListener('scroll', function () {
-      kyTarget = Math.min(window.scrollY, 700) * 0.14;
-      if (!kyRaf) kyRaf = requestAnimationFrame(kyStep);
-    }, { passive: true });
-  }
-
-  /* tilt 3D do PORTFÓLIO: segue mouse/toque com lerp lento (sem tremer),
-     bloco azul-marinho desliza um pouco no sentido contrário (parallax) */
+  /* tilt 3D do nome: segue mouse/toque com lerp lento (sem tremer) */
   var kinetic = document.querySelector('.kinetic');
   var heroSection = document.querySelector('.hero');
   if (kinetic && heroSection && !reduced) {
-    var REST_RX = 5, REST_RY = -6;
+    var REST_RX = 4, REST_RY = -5;
     var rx = REST_RX, ry = REST_RY, rxTarget = REST_RX, ryTarget = REST_RY;
     var tiltRaf = null;
     function tiltStep() {
@@ -1025,7 +1014,6 @@
       ry += (ryTarget - ry) * 0.055;
       kinetic.style.setProperty('--rx', rx.toFixed(3) + 'deg');
       kinetic.style.setProperty('--ry', ry.toFixed(3) + 'deg');
-      kinetic.style.setProperty('--kx', ((ry - REST_RY) * -0.9).toFixed(2) + 'px');
       if (Math.abs(rxTarget - rx) > 0.01 || Math.abs(ryTarget - ry) > 0.01) {
         tiltRaf = requestAnimationFrame(tiltStep);
       } else { tiltRaf = null; }
@@ -1035,8 +1023,8 @@
       var r = heroSection.getBoundingClientRect();
       var nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
       var ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
-      ryTarget = nx * 8;            /* -8deg .. 8deg */
-      rxTarget = 4 - ny * 5;        /* -1deg .. 9deg */
+      ryTarget = nx * 7;            /* -7deg .. 7deg */
+      rxTarget = 3 - ny * 4;        /* -1deg .. 7deg */
       tiltWake();
     }, { passive: true });
     function tiltRest() { rxTarget = REST_RX; ryTarget = REST_RY; tiltWake(); }
@@ -1545,6 +1533,7 @@
     var qPreview = document.getElementById('qPreview');
     var qEstimate = document.getElementById('qEstimate');
     var qNome = document.getElementById('qNome');
+    var qCidade = document.getElementById('qCidade');
 
     function qTipo() {
       var checked = qForm.querySelector('input[name="tipo"]:checked');
@@ -1552,8 +1541,11 @@
     }
     function qMessage() {
       var nome = qNome.value.trim();
+      var cidade = qCidade.value.trim();
       var msg = 'Olá, Mateus!';
-      if (nome) msg += ' Sou ' + nome + '.';
+      if (nome && cidade) msg += ' Sou ' + nome + ', de ' + cidade + '.';
+      else if (nome) msg += ' Sou ' + nome + '.';
+      else if (cidade) msg += ' Sou de ' + cidade + '.';
       msg += qTipo()
         ? ' Quero um orçamento para ' + qTipo() + '.'
         : ' Quero um orçamento.';
@@ -1568,6 +1560,7 @@
     }
     qSend.addEventListener('click', function (e) {
       qNome.removeAttribute('aria-invalid');
+      qCidade.removeAttribute('aria-invalid');
       if (!qTipo()) {
         e.preventDefault();
         qError.textContent = 'Escolha o tipo de projeto para enviar.';
@@ -1581,6 +1574,14 @@
         qError.textContent = 'Me conta seu nome para eu saber com quem falo.';
         qError.classList.add('on');
         qNome.focus();
+        return;
+      }
+      if (qCidade.value.trim().length < 2) {
+        e.preventDefault();
+        qCidade.setAttribute('aria-invalid', 'true');
+        qError.textContent = 'Me conta sua cidade para eu saber de onde você é.';
+        qError.classList.add('on');
+        qCidade.focus();
         return;
       }
       qError.classList.remove('on');
