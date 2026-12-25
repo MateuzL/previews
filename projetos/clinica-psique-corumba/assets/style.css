@@ -1,0 +1,237 @@
+/* ==========================================================
+   Clínica de Psicologia Psiquê — "A casa da escuta"
+   1. Variáveis e base   2. Cabeçalho   3. Hero   4. Divisores
+   5. Seções   6. Equipe   7. História   8. Formulário
+   9. Rodapé/barra mobile   10. Motion e responsivo
+   ========================================================== */
+
+/* ---------- 1. Variáveis e base ---------- */
+:root{
+  --ameixa:#4A2545;        /* cor profunda da marca */
+  --roxo:#6B3A63;          /* roxo Psiquê (logo) */
+  --lavanda:#E9DFEC;       /* lavanda suave */
+  --lavanda-clara:#F3EDF5;
+  --papel:#FAF6F0;         /* papel quente */
+  --salvia:#7E927F;        /* apoio discreto */
+  --tinta:#2E2230;
+  --tinta-suave:#5C4B5E;
+  --fio:rgba(107,58,99,.22);
+  --serifa:"Fraunces",Georgia,serif;
+  --sans:"Public Sans",system-ui,sans-serif;
+  --script:"Great Vibes",cursive;
+  --largura:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--tinta);font-family:var(--sans);font-weight:300;line-height:1.65;font-size:17px}
+img{max-width:100%;display:block}
+a{color:var(--roxo)}
+h1,h2,h3{font-family:var(--serifa);font-weight:400;line-height:1.12;color:var(--ameixa)}
+h1{font-size:clamp(2.5rem,6vw,4.3rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,4vw,2.9rem)}
+h1 em,h2 em{font-style:italic;color:var(--roxo)}
+.olho{text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:600;color:var(--roxo);margin-bottom:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--ameixa);color:var(--papel);
+  text-decoration:none;font-weight:500;font-size:.98rem;padding:.85rem 1.7rem;border-radius:999px;border:1px solid var(--ameixa);
+  cursor:pointer;transition:background .3s,transform .3s;min-height:48px}
+.btn:hover{background:var(--roxo);transform:translateY(-1px)}
+.btn-grande{padding:1rem 2.1rem;font-size:1.02rem}
+.btn-pequeno{padding:.5rem 1.25rem;min-height:40px;font-size:.9rem}
+.btn-contorno{background:transparent;color:var(--ameixa)}
+.btn-contorno:hover{background:var(--lavanda);color:var(--ameixa)}
+.btn-bloco{width:100%}
+.link-seta{font-weight:500;text-decoration:none;border-bottom:1px solid var(--fio);padding:.6rem 0}
+.link-seta:hover{border-color:var(--roxo)}
+
+/* motivo arco: máscara das fotos */
+.arco{border-radius:999px 999px 18px 18px;overflow:hidden;border:1px solid var(--fio)}
+.arco img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
+.arco:hover img{transform:scale(1.035)}
+figcaption{font-size:.85rem;color:var(--tinta-suave);margin-top:.7rem;text-align:center;font-style:italic;font-family:var(--serifa)}
+
+/* ---------- 2. Cabeçalho compacto ---------- */
+.topo{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.55rem clamp(1rem,4vw,2.5rem);background:rgba(250,246,240,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--fio)}
+.logo{text-decoration:none;line-height:0;display:flex;align-items:center}
+.logo img{height:78px;width:auto}
+.nav{display:flex;gap:1.8rem}
+.nav a{text-decoration:none;color:var(--tinta);font-size:.92rem;font-weight:400;padding:.5rem 0}
+.nav a:hover{color:var(--roxo)}
+.topo-acoes{display:flex;align-items:center;gap:.6rem}
+.menu-btn{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.menu-btn span{display:block;width:24px;height:2px;background:var(--ameixa);transition:transform .3s,opacity .3s}
+
+/* ---------- 3. Hero ---------- */
+.hero{max-width:var(--largura);margin:0 auto;padding:9.8rem clamp(1.2rem,4vw,2.5rem) 4.5rem;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero-lead{font-size:1.13rem;color:var(--tinta-suave);max-width:32rem;margin:1.4rem 0 2rem}
+.hero-ctas{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
+.hero-notas{list-style:none;display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--fio);
+  font-size:.85rem;color:var(--tinta-suave)}
+.hero-notas li::before{content:"✦";color:var(--salvia);margin-right:.45rem;font-size:.7rem}
+.hero-foto .arco{aspect-ratio:4/4.15}
+.hero-foto img{object-position:center 38%}
+
+/* ---------- 4. Divisores cinematográficos ---------- */
+.divisor{position:relative;max-width:var(--largura);margin:0 auto;padding:1rem clamp(1.2rem,4vw,2.5rem);overflow:hidden}
+.divisor-palavra{font-family:var(--script);font-size:clamp(3.2rem,8vw,5.5rem);color:var(--lavanda);line-height:1;display:block}
+.divisor-fio{display:block;height:1px;background:var(--fio);margin-top:-.6rem;transform-origin:left}
+
+/* ---------- 5. Seções ---------- */
+.secao{max-width:var(--largura);margin:0 auto;padding:4.5rem clamp(1.2rem,4vw,2.5rem)}
+.secao-lavanda{background:var(--lavanda-clara);max-width:none}
+.secao-lavanda>*{max-width:var(--largura);margin:0 auto}
+.secao-cab{max-width:42rem;margin-bottom:2.8rem}
+.secao-cab p{color:var(--tinta-suave);margin-top:.9rem}
+
+.publicos{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--fio);border:1px solid var(--fio);border-radius:18px;overflow:hidden}
+.publico{background:var(--papel);padding:2rem 1.8rem;transition:background .35s}
+.publico:hover{background:var(--lavanda-clara)}
+.publico-num{font-family:var(--serifa);font-style:italic;color:var(--salvia);font-size:.95rem}
+.publico h3{font-size:1.45rem;margin:.5rem 0 .5rem}
+.publico p{color:var(--tinta-suave);font-size:.96rem}
+.publico-destaque{background:var(--lavanda)}
+.publico-destaque:hover{background:var(--lavanda)}
+
+.como-grade,.locacao-grade{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.arco-menor{aspect-ratio:4/4.4}
+.como-foto img{object-position:center 58%}
+.locacao-foto .arco{aspect-ratio:4/3.1}
+.locacao-foto img{object-position:center 42%}
+.passos{list-style:none;counter-reset:passo;margin:1.6rem 0 2rem}
+.passos li{counter-increment:passo;position:relative;padding:1.1rem 0 1.1rem 3.4rem;border-top:1px solid var(--fio)}
+.passos li::before{content:counter(passo);position:absolute;left:0;top:1rem;width:2.2rem;height:2.2rem;border:1px solid var(--roxo);
+  border-radius:999px 999px 8px 8px;display:grid;place-items:center;font-family:var(--serifa);color:var(--roxo)}
+.passos strong{font-family:var(--serifa);font-weight:500;font-size:1.15rem;color:var(--ameixa)}
+.passos p{color:var(--tinta-suave);font-size:.97rem}
+
+/* ---------- 6. Equipe ---------- */
+.equipe-grade{display:grid;grid-template-columns:repeat(12,1fr);gap:2.6rem 1.6rem}
+.prof{text-align:center;grid-column:span 3}
+.prof-fundadora{grid-column:span 6}
+.prof-fundadora .arco-prof{aspect-ratio:4/3.6}
+.prof-fundadora h3{font-size:1.55rem}
+.selo-fundadora{display:inline-block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+  color:var(--papel);background:var(--roxo);border-radius:999px;padding:.32rem .85rem;margin-bottom:.7rem}
+.arco-prof{aspect-ratio:4/4.3;margin-bottom:1.1rem}
+.arco-prof img{object-position:center 18%}
+.foto-jeanne{object-position:center 24%}
+.foto-maria-rita{object-position:center 16%}
+.foto-caroline{object-position:center 14%}
+.foto-claudia{object-position:center 14%}
+.foto-jamylle{object-position:center 30%}
+.foto-nataly{object-position:center 12%}
+.prof h3{font-size:1.3rem}
+.crp{font-size:.8rem;letter-spacing:.08em;color:var(--salvia);font-weight:600;margin:.25rem 0 .55rem}
+.prof p{color:var(--tinta-suave);font-size:.94rem;max-width:19rem;margin:0 auto}
+.prof-cta{margin-top:1rem;background:none;border:1px solid var(--fio);border-radius:999px;padding:.55rem 1.3rem;
+  font-family:var(--sans);font-size:.88rem;font-weight:500;color:var(--roxo);cursor:pointer;min-height:42px;transition:all .3s}
+.prof-cta:hover{background:var(--ameixa);color:var(--papel);border-color:var(--ameixa)}
+.equipe-foto{margin:3.5rem auto 0;max-width:880px}
+.equipe-foto img{width:100%;aspect-ratio:1.14;object-fit:cover;object-position:center 16%;border-radius:18px}
+
+/* ---------- 7. História / espaço ---------- */
+.secao-ameixa{background:var(--ameixa);color:var(--lavanda);max-width:none}
+.secao-ameixa>*{max-width:var(--largura);margin:0 auto}
+.secao-ameixa h2{color:var(--papel)}
+.secao-ameixa h2 em{color:#C9A8C4}
+.secao-ameixa figcaption{color:#C9A8C4}
+.historia-grade,.espaco-grade{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.historia-foto .arco,.espaco-foto .arco{aspect-ratio:4/4.7}
+.historia-foto img{object-position:center 26%}
+.espaco-foto img{object-position:36% center}
+.linha-tempo{margin-top:2.2rem}
+.tempo{display:grid;grid-template-columns:5.5rem 1fr;gap:1.2rem;padding:1.1rem 0;border-top:1px solid rgba(233,223,236,.25)}
+.tempo span{font-family:var(--serifa);font-style:italic;font-size:1.35rem;color:#C9A8C4}
+.tempo p{color:var(--lavanda);font-size:.98rem}
+
+.espaco-texto p{color:var(--tinta-suave);margin:1rem 0 1.6rem;max-width:30rem}
+.info-lista{margin-bottom:1.8rem}
+.info-lista div{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:.8rem 0;border-top:1px solid var(--fio)}
+.info-lista dt{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--roxo);padding-top:.2rem}
+.info-lista dd{font-size:.98rem}
+
+.locacao-texto p{color:var(--tinta-suave);margin:1rem 0 1.8rem;max-width:28rem}
+.locacao-ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+
+/* FAQ */
+.faq{max-width:46rem}
+.faq details{border-top:1px solid var(--fio);padding:1.15rem 0}
+.faq details:last-child{border-bottom:1px solid var(--fio)}
+.faq summary{font-family:var(--serifa);font-size:1.18rem;color:var(--ameixa);cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--roxo);font-size:1.4rem;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--tinta-suave);padding-top:.6rem;max-width:40rem}
+
+/* ---------- 8. Agendamento ---------- */
+.secao-agendar{background:var(--lavanda-clara);max-width:none}
+.secao-agendar>*{max-width:var(--largura);margin:0 auto}
+.agendar-grade{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.logo-agendar{height:190px;width:auto;margin-bottom:1.2rem}
+.agendar-texto p{color:var(--tinta-suave);margin-top:1rem;max-width:26rem}
+.agendar-fone a{font-family:var(--serifa);font-size:1.5rem;text-decoration:none;color:var(--ameixa)}
+.form{background:var(--papel);border:1px solid var(--fio);border-radius:20px;padding:1.8rem;display:grid;gap:1.1rem}
+.form label{display:grid;gap:.4rem;font-size:.85rem;font-weight:500;color:var(--ameixa)}
+.form input,.form select,.form textarea{font-family:var(--sans);font-size:1rem;font-weight:300;color:var(--tinta);
+  background:#fff;border:1px solid var(--fio);border-radius:12px;padding:.8rem 1rem;min-height:48px;width:100%}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--roxo);outline-offset:1px}
+.form-dupla{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-previa{background:var(--lavanda-clara);border-radius:12px;padding:1rem 1.1rem}
+.form-previa span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--roxo)}
+.form-previa p{font-size:.93rem;color:var(--tinta-suave);margin-top:.35rem;white-space:pre-line}
+
+/* ---------- 9. Rodapé e barra mobile ---------- */
+.rodape{background:var(--ameixa);color:var(--lavanda);text-align:center;padding:3.5rem 1.5rem 6.5rem}
+.logo-rodape{height:200px;width:auto;margin:0 auto}
+.rodape p{font-size:.93rem;margin-top:.8rem}
+.rodape a{color:var(--papel)}
+.rodape-nota{max-width:38rem;margin:1.4rem auto 0;font-size:.82rem;color:#C9A8C4}
+.barra-mobile{display:none}
+
+/* ---------- 10. Motion e responsivo ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.6,.2,1)}
+.reveal.visivel{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .arco img,.btn{transition:none}
+}
+@media (max-width:900px){
+  .publicos{grid-template-columns:repeat(2,1fr)}
+  .equipe-grade{grid-template-columns:repeat(2,1fr)}
+  .prof,.prof-fundadora{grid-column:span 1}
+  .prof-fundadora .arco-prof{aspect-ratio:4/4.3}
+  .hero{grid-template-columns:1fr;padding-top:8.2rem}
+  .hero-foto{max-width:26rem}
+  .como-grade,.locacao-grade,.historia-grade,.espaco-grade,.agendar-grade{grid-template-columns:1fr}
+  .como-foto,.locacao-foto{max-width:22rem}
+  .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--papel);
+    border-bottom:1px solid var(--fio);padding:.5rem 1.2rem 1rem;display:none}
+  .nav.aberto{display:flex}
+  .nav a{padding:.85rem 0;border-top:1px solid var(--fio);font-size:1rem}
+  .menu-btn{display:flex}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .publicos,.equipe-grade{grid-template-columns:1fr}
+  .equipe-foto img{aspect-ratio:1.02}
+  .equipe-grade{gap:2.2rem}
+  .prof{max-width:20rem;margin:0 auto;width:100%}
+  .prof-fundadora{max-width:22rem}
+  .form-dupla{grid-template-columns:1fr}
+  .info-lista div{grid-template-columns:1fr;gap:.15rem}
+  .tempo{grid-template-columns:4.2rem 1fr}
+  .topo .btn-pequeno{display:none}
+  .logo img{height:64px}
+  .logo-agendar{height:160px}
+  .logo-rodape{height:170px}
+    .hero-ctas .btn{width:100%}
+  .barra-mobile{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    padding:.7rem 1rem calc(.7rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:rgba(250,246,240,.92);backdrop-filter:blur(12px);border-top:1px solid var(--fio);
+    transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.6,.2,1)}
+  .barra-mobile.mostrar{transform:none}
+}
+

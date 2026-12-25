@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ressignificar — Psicologia Clínica e Recursos Humanos | Corumbá-MS</title>
+  <meta name="description" content="Psicologia para cada fase da vida em Corumbá-MS: Terapia ABA, psicopedagogia, psicoterapia TCC, casais e famílias, avaliações psicológica e neuropsicológica e recursos humanos.">
+  <!-- Fontes: Marcellus (títulos), Cormorant Garamond (itálicos), Source Sans 3 (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- ===================== 1. CABEÇALHO COMPACTO ===================== -->
+  <header class="topo" id="topo">
+    <a class="marca" href="#inicio" aria-label="Ressignificar — início">
+      <!-- Logo recriada em vetor fiel: infinito marinho + vinho -->
+      <svg class="marca-simbolo" viewBox="0 0 100 64" aria-hidden="true">
+        <path d="M50 32 C38 6 8 8 8 32 C8 56 38 58 50 32" fill="none" stroke="#722f37" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 32 C62 58 92 56 92 32 C92 8 62 6 50 32" fill="none" stroke="#14304e" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <span class="marca-texto">
+        <strong>Ressignificar</strong>
+        <small>Psicologia Clínica e Recursos Humanos</small>
+      </span>
+    </a>
+
+    <nav class="menu" id="menu" aria-label="Navegação principal">
+      <a href="#areas">Áreas de cuidado</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <a class="botao botao-pequeno topo-cta" href="https://wa.me/5567996982226?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ressignificar%20e%20quero%20agendar%20um%20atendimento." target="_blank" rel="noopener">Agendar no WhatsApp</a>
+
+    <button class="menu-botao" id="menuBotao" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="inicio">
+
+    <!-- ===================== 2. HERO ===================== -->
+    <section class="hero">
+      <svg class="hero-infinito" viewBox="0 0 100 64" aria-hidden="true">
+        <path class="linha-infinito" d="M50 32 C38 6 8 8 8 32 C8 56 38 58 50 32 C62 58 92 56 92 32 C92 8 62 6 50 32" fill="none" stroke-width="1.1" stroke-linecap="round"/>
+      </svg>
+
+      <div class="hero-texto">
+        <p class="rotulo reveal">Psicologia clínica e recursos humanos · Corumbá-MS</p>
+        <h1 class="reveal">Psicologia para cada <em>fase</em> da vida.</h1>
+        <p class="hero-sub reveal">Infância, adolescência, vida adulta, casais, famílias e empresas. Uma equipe multidisciplinar para acolher cada etapa — presencialmente em Corumbá e on-line, conforme o atendimento.</p>
+        <div class="hero-acoes reveal" id="heroAcoes">
+          <a class="botao" href="https://wa.me/5567996982226?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ressignificar%20e%20quero%20agendar%20um%20atendimento." target="_blank" rel="noopener">Agendar no WhatsApp</a>
+          <a class="botao botao-contorno" href="#areas">Conhecer as áreas</a>
+        </div>
+        <ul class="hero-provas reveal">
+          <li>Equipe multidisciplinar</li>
+          <li>Presencial e on-line</li>
+          <li>Rua Barão de Melgaço, 35 — Universitário</li>
+        </ul>
+      </div>
+
+      <figure class="hero-foto reveal">
+        <img src="assets/img/hero-sara.jpg" alt="Psicóloga Sara Casado sentada em poltrona verde na clínica, com prancheta e almofada amarela no colo" width="900" height="1140" fetchpriority="high">
+        <figcaption>Sara Casado · Psicóloga — CRP 14/04695-9</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===================== 3. CONVÊNIOS ===================== -->
+    <section class="convenios" aria-label="Convênios">
+      <p class="convenios-titulo">Atendimento particular e por convênios</p>
+      <ul class="convenios-lista">
+        <li>Unimed</li>
+        <li>Nipocard</li>
+        <li>Fusex</li>
+        <li>NAS</li>
+        <li>Unisaúde</li>
+      </ul>
+      <p class="convenios-nota">A cobertura varia conforme o serviço e o profissional. Confirme pelo WhatsApp antes de agendar.</p>
+    </section>
+
+    <!-- ===================== 4. ÁREAS DE CUIDADO (CAPÍTULOS POR PÚBLICO) ===================== -->
+    <section class="areas" id="areas">
+      <div class="secao-cabeca reveal">
+        <p class="rotulo">Áreas de cuidado</p>
+        <h2>Um cuidado para cada <em>momento</em></h2>
+        <p>Escolha pela fase da vida ou pela necessidade. Se não souber por onde começar, chame no WhatsApp que a equipe orienta o melhor caminho.</p>
+      </div>
+
+      <!-- Capítulo 01 · Infância & ABA -->
+      <article class="capitulo reveal">
+        <span class="capitulo-fantasma" aria-hidden="true">Infância</span>
+        <figure class="capitulo-foto capitulo-foto-larga foto-aba">
+          <img src="assets/img/infancia-aba.jpg" alt="Sala de Terapia ABA da clínica, com prancha de comunicação alternativa e materiais lúdicos" width="880" height="690" loading="lazy">
+        </figure>
+        <div class="capitulo-texto">
+          <p class="capitulo-numero">01 · Infância &amp; ABA</p>
+          <h3>Infância, aprendizagem e desenvolvimento</h3>
+          <p>Terapia ABA com equipe própria e capacitação contínua, ao lado da psicopedagogia e da neuropsicopedagogia para crianças e adolescentes — com atenção especial à educação especial e inclusiva.</p>
+          <ul class="lista">
+            <li>Terapia ABA com equipe própria</li>
+            <li>Psicopedagogia clínica e institucional</li>
+            <li>Neuropsicopedagogia — crianças e adolescentes, presencial</li>
+          </ul>
+          <p class="capitulo-meta">Joicely Robles · Neuropsicopedagoga e psicopedagoga<br>Particular · Nipocard · Fusex · Unimed · NAS</p>
+          <a class="link-cta" href="https://wa.me/5567996982226?text=Ol%C3%A1!%20Quero%20saber%20sobre%20Terapia%20ABA%20%2F%20psicopedagogia%20para%20crian%C3%A7a%20ou%20adolescente." target="_blank" rel="noopener">Consultar pelo WhatsApp <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <!-- Capítulo 02 · TCC -->
+      <article class="capitulo capitulo-invertido reveal">
+        <span class="capitulo-fantasma" aria-hidden="true">TCC</span>
+        <figure class="capitulo-foto">
+          <img src="assets/img/tcc-atendimento.jpg" alt="Profissional da Ressignificar em sala de atendimento da clínica, em Corumbá" width="1320" height="1456" loading="lazy">
+        </figure>
+        <div class="capitulo-texto">
+          <p class="capitulo-numero">02 · Adolescentes &amp; adultos</p>
+          <h3>Psicoterapia na abordagem TCC</h3>
+          <p>Um espaço de escuta sem julgamentos para compreender pensamentos, emoções e comportamentos — e construir, no seu ritmo, novas formas de lidar com o que pesa.</p>
+          <ul class="lista">
+            <li>Psicoterapia para adolescentes e adultos</li>
+            <li>Abordagem cognitivo-comportamental (TCC)</li>
+            <li>Objetivos combinados com você, sessão a sessão</li>
+          </ul>
+          <p class="capitulo-meta">Atendimento presencial em Corumbá · consulte a disponibilidade on-line</p>
+          <a class="link-cta" href="https://wa.me/5567996982226?text=Ol%C3%A1!%20Quero%20saber%20sobre%20psicoterapia%20TCC." target="_blank" rel="noopener">Consultar pelo WhatsApp <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <!-- Capítulo 03 · Casais & famílias -->
+      <article class="capitulo reveal">
+        <span class="capitulo-fantasma" aria-hidden="true">Casais</span>
+        <figure class="capitulo-foto capitulo-foto-larga foto-casais">
+          <img src="assets/img/casais.jpg" alt="Casal dançando ao ar livre, em fotografia desfocada e luminosa" width="1088" height="790" loading="lazy">
+        </figure>
+        <div class="capitulo-texto">
+          <p class="capitulo-numero">03 · Casais &amp; famílias</p>
+          <h3>Relacionamentos também precisam de cuidado</h3>
+          <p>Psicoterapia para casais, família e individual na abordagem sistêmica familiar: olhar para os vínculos, para a comunicação e para o lugar de cada um na relação.</p>
+          <ul class="lista">
+            <li>Psicoterapia de casal e familiar</li>
+            <li>Abordagem sistêmica familiar</li>
+            <li>Presencial e on-line</li>
+          </ul>
+          <p class="capitulo-meta">Sara Casado · Psicóloga — CRP 14/04695-9<br>Particular · Nipocard</p>
+          <a class="link-cta" href="https://wa.me/5567996982226?text=Ol%C3%A1!%20Quero%20saber%20sobre%20psicoterapia%20para%20casal%20ou%20fam%C3%ADlia." target="_blank" rel="noopener">Consultar pelo WhatsApp <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <!-- Capítulo 04 · Avaliações -->
+      <article class="capitulo capitulo-invertido reveal">
+        <span class="capitulo-fantasma" aria-hidden="true">Avaliações</span>
+        <figure class="capitulo-foto foto-avaliacao">
+          <img src="assets/img/avaliacao-gabriela.jpg" alt="Psicóloga Gabriela Brenda sorrindo em sua mesa de atendimento, ao lado do notebook" width="800" height="1067" loading="lazy">
+        </figure>
+        <div class="capitulo-texto">
+          <p class="capitulo-numero">04 · Avaliações</p>
+          <h3>Avaliações psicológica e neuropsicológica</h3>
+          <p>Processos de avaliação conduzidos com critério técnico, para compreender funcionamento cognitivo, emocional e comportamental — e orientar os próximos passos.</p>
+          <ul class="lista">
+            <li><strong>Neuropsicológica</strong> — crianças a partir de 6 anos, adolescentes e adultos, presencial</li>
+            <li><strong>Psicológica</strong> — inclusive para concursos</li>
+          </ul>
+          <p class="capitulo-meta">Gabriela Brenda · Psicóloga — CRP 14/09826 (neuropsicológica)<br>Particular · Unimed · Nipocard · Unisaúde<br>Carla Rejane Cezário · Psicóloga — CRP 14/06736-3 (avaliação para concurso)</p>
+          <a class="link-cta" href="https://wa.me/5567996982226?text=Ol%C3%A1!%20Quero%20saber%20sobre%20avalia%C3%A7%C3%A3o%20psicol%C3%B3gica%20ou%20neuropsicol%C3%B3gica." target="_blank" rel="noopener">Consultar pelo WhatsApp <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <!-- Capítulo 05 · Empresas & RH -->
+      <article class="capitulo reveal">
+        <span class="capitulo-fantasma" aria-hidden="true">Empresas</span>
+        <figure class="capitulo-foto capitulo-foto-larga foto-empresas">
+          <img src="assets/img/empresas-capacitacao.jpg" alt="Capacitação continuada da equipe Ressignificar em videochamada no notebook" width="1050" height="866" loading="lazy">
+        </figure>
+        <div class="capitulo-texto">
+          <p class="capitulo-numero">05 · Empresas &amp; RH</p>
+          <h3>Recursos humanos e formação continuada</h3>
+          <p>A Ressignificar também é Recursos Humanos: formação continuada e apoio às empresas que querem cuidar de pessoas e desenvolver suas equipes.</p>
+          <ul class="lista">
+            <li>Formação continuada de equipes</li>
+            <li>Apoio em recursos humanos</li>
+            <li>Formato desenhado conforme a necessidade da empresa</li>
+          </ul>
+          <p class="capitulo-meta">Conte a necessidade da sua empresa e a equipe indica o melhor formato.</p>
+          <a class="link-cta" href="https://wa.me/5567996982226?text=Ol%C3%A1!%20Represento%20uma%20empresa%20e%20quero%20saber%20sobre%20recursos%20humanos%20%2F%20forma%C3%A7%C3%A3o%20continuada." target="_blank" rel="noopener">Falar sobre a sua empresa <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================== 5. EQUIPE ===================== -->
+    <section class="equipe" id="equipe">
+      <div class="secao-cabeca reveal">
+        <p class="rotulo">Equipe</p>
+        <h2>Quem <em>acolhe</em> você</h2>
+      </div>
+
+      <div class="equipe-grade">
+        <article class="profissional reveal">
+          <img src="assets/img/equipe-sara.jpg" alt="Retrato da psicóloga Sara Casado" width="840" height="950" loading="lazy" style="object-position: center 10%;">
+          <h3>Sara Casado</h3>
+          <p>Psicóloga · CRP 14/04695-9</p>
+          <p class="profissional-area">Adultos, casais e família — abordagem sistêmica. Presencial e on-line.</p>
+        </article>
+
+        <article class="profissional reveal">
+          <img src="assets/img/equipe-gabriela.jpg" alt="Retrato da psicóloga Gabriela Brenda" width="690" height="860" loading="lazy" style="object-position: center 10%;">
+          <h3>Gabriela Brenda</h3>
+          <p>Psicóloga · CRP 14/09826</p>
+          <p class="profissional-area">Avaliação neuropsicológica — a partir de 6 anos, presencial.</p>
+        </article>
+
+        <article class="profissional reveal">
+          <img src="assets/img/equipe-joicely.jpg" alt="Retrato da neuropsicopedagoga Joicely Robles em sua mesa, com modelo de cérebro" width="784" height="977" loading="lazy" style="object-position: center 10%;">
+          <h3>Joicely Robles</h3>
+          <p>Neuropsicopedagoga · Psicopedagoga</p>
+          <p class="profissional-area">Psicopedagogia clínica e institucional — crianças e adolescentes.</p>
+        </article>
+
+        <article class="profissional reveal">
+          <div class="profissional-monograma" aria-hidden="true">
+            <svg viewBox="0 0 100 64">
+              <path d="M50 32 C38 6 8 8 8 32 C8 56 38 58 50 32" fill="none" stroke="#722f37" stroke-width="4" stroke-linecap="round"/>
+              <path d="M50 32 C62 58 92 56 92 32 C92 8 62 6 50 32" fill="none" stroke="#14304e" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Carla Rejane Cezário</h3>
+          <p>Psicóloga · CRP 14/06736-3</p>
+          <p class="profissional-area">Avaliação psicológica, inclusive para concursos.</p>
+        </article>
+      </div>
+
+      <p class="equipe-nota reveal">E uma equipe de Terapia ABA em capacitação contínua.</p>
+    </section>
+
+    <!-- ===================== 6. COMO FUNCIONA ===================== -->
+    <section class="como" id="como-funciona">
+      <div class="secao-cabeca reveal">
+        <p class="rotulo">Como funciona</p>
+        <h2>Começar é <em>simples</em></h2>
+      </div>
+
+      <ol class="passos">
+        <li class="reveal">
+          <span class="passo-numero">1</span>
+          <h3>Primeiro contato</h3>
+          <p>Chame no WhatsApp e conte, com suas palavras, o que você procura. Sem compromisso.</p>
+        </li>
+        <li class="reveal">
+          <span class="passo-numero">2</span>
+          <h3>Orientação e agendamento</h3>
+          <p>A equipe indica a área e o profissional mais adequados, confirma convênio e valores e combina o melhor horário.</p>
+        </li>
+        <li class="reveal">
+          <span class="passo-numero">3</span>
+          <h3>Atendimento</h3>
+          <p>Presencial na clínica, no bairro Universitário, ou on-line conforme o atendimento — sempre com sigilo e acolhimento.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===================== 7. DÚVIDAS FREQUENTES ===================== -->
+    <section class="duvidas" id="duvidas">
+      <div class="secao-cabeca reveal">
+        <p class="rotulo">Dúvidas frequentes</p>
+        <h2>Antes de <em>agendar</em></h2>
+      </div>
+
+      <div class="faq reveal">
+        <details>
+          <summary>Quais são os valores dos atendimentos?</summary>
+          <p>Os valores variam conforme o serviço, o profissional e o convênio. Consulte pelo WhatsApp <a href="https://wa.me/5567996982226" target="_blank" rel="noopener">(67) 99698-2226</a> — a equipe informa tudo antes do agendamento, sem compromisso.</p>
+        </details>
+        <details>
+          <summary>A clínica atende por convênio?</summary>
+          <p>Sim, conforme o serviço: Unimed, Nipocard, Fusex, NAS e Unisaúde aparecem nos atendimentos da equipe, além do particular. Como a cobertura varia por profissional, confirme a sua pelo WhatsApp.</p>
+        </details>
+        <details>
+          <summary>Há atendimento on-line?</summary>
+          <p>Há, conforme o atendimento — a psicoterapia para adultos, casais e família com a psicóloga Sara Casado, por exemplo, acontece presencial e on-line. Avaliações e psicopedagogia são presenciais.</p>
+        </details>
+        <details>
+          <summary>A partir de que idade é a avaliação neuropsicológica?</summary>
+          <p>A partir de 6 anos, para crianças, adolescentes e adultos, de forma presencial, com a psicóloga Gabriela Brenda (CRP 14/09826).</p>
+        </details>
+        <details>
+          <summary>Vocês fazem avaliação psicológica para concurso?</summary>
+          <p>Sim. A avaliação psicológica, inclusive para concursos, é conduzida pela psicóloga Carla Rejane Cezário (CRP 14/06736-3). Chame no WhatsApp para saber prazos e o que levar.</p>
+        </details>
+        <details>
+          <summary>Onde fica a clínica?</summary>
+          <p>Na Rua Barão de Melgaço, nº 35, bairro Universitário, em Corumbá-MS. O agendamento é feito pelo WhatsApp.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== 8. CONTATO / FORMULÁRIO WHATSAPP ===================== -->
+    <section class="contato" id="contato">
+      <div class="contato-grade">
+        <div class="contato-info reveal">
+          <p class="rotulo rotulo-claro">Contato</p>
+          <h2>Vamos <em>conversar?</em></h2>
+          <p>Preencha ao lado e a mensagem chega pronta no WhatsApp da clínica. Se preferir, fale direto:</p>
+          <ul class="contato-lista">
+            <li><span>WhatsApp</span><a href="https://wa.me/5567996982226" target="_blank" rel="noopener">(67) 99698-2226</a></li>
+            <li><span>Endereço</span>Rua Barão de Melgaço, nº 35 — Universitário, Corumbá-MS · CEP 79304-070</li>
+            <li><span>Instagram</span><a href="https://www.instagram.com/ressignificarpsicorumba/" target="_blank" rel="noopener">@ressignificarpsicorumba</a></li>
+            <li><span>E-mail</span><a href="mailto:ressignificarpsicogiacorumba@gmail.com">ressignificarpsicogiacorumba@gmail.com</a></li>
+          </ul>
+        </div>
+
+        <form class="formulario reveal" id="formulario">
+          <label>
+            Seu nome
+            <input type="text" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required>
+          </label>
+
+          <label>
+            O que você procura?
+            <select name="area" required>
+              <option value="" disabled selected>Selecione uma área</option>
+              <option>Terapia ABA</option>
+              <option>Psicopedagogia / Neuropsicopedagogia</option>
+              <option>Psicoterapia TCC (adolescente ou adulto)</option>
+              <option>Psicoterapia para casal ou família</option>
+              <option>Avaliação neuropsicológica</option>
+              <option>Avaliação psicológica / concurso</option>
+              <option>Empresas e recursos humanos</option>
+              <option>Ainda não sei — quero orientação</option>
+            </select>
+          </label>
+
+          <fieldset>
+            <legend>Preferência de atendimento</legend>
+            <div class="opcoes">
+              <label><input type="radio" name="preferencia" value="Presencial" checked> Presencial</label>
+              <label><input type="radio" name="preferencia" value="On-line"> On-line</label>
+              <label><input type="radio" name="preferencia" value="Tanto faz"> Tanto faz</label>
+            </div>
+          </fieldset>
+
+          <label>
+            Mensagem <small>(opcional)</small>
+            <textarea name="mensagem" rows="3" placeholder="Conte um pouco do que você procura…"></textarea>
+          </label>
+
+          <button class="botao botao-largo" type="submit">Enviar pelo WhatsApp</button>
+          <p class="formulario-nota">Você confere a mensagem antes de enviar. Sigilo garantido.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 9. RODAPÉ ===================== -->
+  <footer class="rodape">
+    <a class="marca marca-clara" href="#inicio" aria-label="Ressignificar — voltar ao início">
+      <svg class="marca-simbolo" viewBox="0 0 100 64" aria-hidden="true">
+        <path d="M50 32 C38 6 8 8 8 32 C8 56 38 58 50 32" fill="none" stroke="#c98a92" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 32 C62 58 92 56 92 32 C92 8 62 6 50 32" fill="none" stroke="#f2e9dd" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <span class="marca-texto">
+        <strong>Ressignificar</strong>
+        <small>Psicologia Clínica e Recursos Humanos</small>
+      </span>
+    </a>
+    <p>Rua Barão de Melgaço, nº 35 — Universitário · Corumbá-MS</p>
+    <p class="rodape-etica">Conteúdo informativo. Este site não substitui avaliação profissional, e nenhum atendimento promete resultados: cada processo é único e conduzido com ética e sigilo.</p>
+    <p class="rodape-ano">© <span id="ano">2026</span> Ressignificar Psicologia Clínica e Recursos Humanos</p>
+  </footer>
+
+  <!-- Barra inferior mobile: só aparece depois que o hero sai da tela -->
+  <div class="barra-mobile" id="barraMobile">
+    <a class="botao botao-largo" href="https://wa.me/5567996982226?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ressignificar%20e%20quero%20agendar%20um%20atendimento." target="_blank" rel="noopener">Agendar no WhatsApp</a>
+  </div>
+
+  <script src="assets/img/script.js"></script>
+</body>
+</html>
