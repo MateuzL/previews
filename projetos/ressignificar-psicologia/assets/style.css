@@ -180,9 +180,18 @@ h1 em, h2 em { font-family: var(--fonte-italico); font-style: italic; font-weigh
 .convenios-titulo { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #d9a7ad; margin-bottom: 16px; }
 .convenios-lista {
   list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
-  gap: 10px clamp(22px, 4vw, 48px);
-  font-family: var(--fonte-titulo); font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+  gap: 14px; max-width: 980px; margin: 0 auto;
 }
+.convenios-lista li {
+  background: #fff; border-radius: 16px; padding: 14px 20px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  min-width: 148px; min-height: 96px; flex: 1 1 148px; max-width: 180px;
+  box-shadow: 0 14px 28px -18px rgba(0,0,0,0.55);
+}
+.convenios-lista img { max-width: 132px; max-height: 52px; width: auto; height: auto; object-fit: contain; }
+.convenios-lista .convenio-alto img { max-height: 60px; }
+.convenios-lista span { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; color: var(--marinho); }
+.convenio-particular svg { width: 44px; height: 44px; }
 .convenios-nota { margin-top: 16px; font-size: 0.92rem; color: rgba(242, 233, 221, 0.75); }
 
 /* ---------- 5. Seções e capítulos ---------- */
@@ -216,8 +225,8 @@ h1 em, h2 em { font-family: var(--fonte-italico); font-style: italic; font-weigh
 }
 .capitulo-foto-larga img { aspect-ratio: 4 / 3.1; border-radius: var(--raio); object-position: center 38%; }
 /* Proporções reais de cada foto (sem cortar rosto nem esticar) */
-.foto-aba img { aspect-ratio: 1069 / 762; object-position: center; border-radius: var(--raio); }
-.foto-tcc img { aspect-ratio: 1320 / 1456; object-position: center; }
+.foto-aba img { aspect-ratio: 1200 / 1290; object-position: center; }
+.foto-tcc img { aspect-ratio: 1100 / 1733; object-position: center; }
 .foto-casais img { aspect-ratio: 1824 / 1360; object-position: center; }
 .foto-empresas img { aspect-ratio: 4 / 2.7; object-position: 70% center; } /* tela da videochamada legivel, sem panoramica fina */
 .foto-avaliacao img { aspect-ratio: 800 / 957; object-position: center; }
