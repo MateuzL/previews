@@ -48,6 +48,15 @@
   if (reduceMotion || !("IntersectionObserver" in window)) {
     revealEls.forEach(function (el) { el.classList.add("in"); });
   } else {
+    /* Visível por padrão: só quem está abaixo da tela começa oculto
+       para animar ao entrar; nada na tela depende de rolagem p/ aparecer. */
+    revealEls.forEach(function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+        el.classList.add("pending");
+      } else {
+        el.classList.add("in");
+      }
+    });
     var revealIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -57,31 +66,48 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     revealEls.forEach(function (el) { revealIO.observe(el); });
+    /* Rede de segurança: nada dentro da tela fica invisível. */
+    setTimeout(function () {
+      revealEls.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("in");
+      });
+    }, 1800);
   }
 
   /* ---------- 03 · Vídeos ambientes ---------- */
   /* Loop mudo sem controles; pausa fora da tela e com reduced-motion. */
+  /* Só baixa o arquivo quando o vídeo se aproxima da tela (poster
+     segura o visual até lá); toca mudo em loop só enquanto visível. */
   var videos = document.querySelectorAll("video.ambient");
+  function loadVideo(v) {
+    if (!v.getAttribute("src") && v.getAttribute("data-src")) {
+      v.src = v.getAttribute("data-src");
+    }
+  }
   videos.forEach(function (v) {
     v.muted = true;
-    if (reduceMotion) {
-      v.removeAttribute("autoplay");
-      v.pause();
-    }
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
   });
-  if (!reduceMotion && "IntersectionObserver" in window) {
+  if (reduceMotion) {
+    /* Sem movimento: fica só o poster, nenhum download de vídeo. */
+  } else if ("IntersectionObserver" in window) {
     var videoIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var v = entry.target;
         if (entry.isIntersecting) {
+          loadVideo(v);
           var p = v.play();
           if (p && p.catch) p.catch(function () { /* autoplay bloqueado: poster fica */ });
         } else {
           v.pause();
         }
       });
-    }, { threshold: 0.25 });
+    }, { threshold: 0.2, rootMargin: "300px 0px" });
     videos.forEach(function (v) { videoIO.observe(v); });
+  } else {
+    videos.forEach(function (v) { loadVideo(v); v.play().catch(function () {}); });
   }
 
   /* ---------- 04 · Galeria / lightbox ---------- */

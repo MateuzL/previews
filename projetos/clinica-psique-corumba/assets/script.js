@@ -27,6 +27,7 @@
 
   /* ---------- 2. Reveal ao rolar (calmo, uma vez) ---------- */
   var itens = document.querySelectorAll(".reveal");
+  window.__psiqueReveal = true;
   if ("IntersectionObserver" in window) {
     var obs = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (en) {
@@ -35,11 +36,15 @@
           obs.unobserve(en.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0, rootMargin: "0px 0px -40px 0px" });
     itens.forEach(function (el) { obs.observe(el); });
   } else {
     itens.forEach(function (el) { el.classList.add("visivel"); });
   }
+  /* Failsafe: nada fica invisível se o observer não disparar */
+  setTimeout(function () {
+    itens.forEach(function (el) { el.classList.add("visivel"); });
+  }, 3500);
 
   /* ---------- 3. Barra inferior: só depois que o hero sai ---------- */
   var barra = document.getElementById("barraMobile");

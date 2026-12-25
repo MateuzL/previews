@@ -188,29 +188,29 @@ section[id] {
   color:#fff;
 }
 
-/* reveal on scroll — once, smooth, no shake */ .rv {
+/* reveal on scroll — once, smooth, no shake; sem JS, visível por padrão */ html.js .rv {
   transform:translateY(42px) scale(.992);
   transition:transform 1s cubic-bezier(.22,1,.36,1);
 }
-.rv.in {
+html.js .rv.in {
   transform:none;
 }
-.rv-l {
+html.js .rv-l {
   transform:translate(-40px,18px);
 }
-.rv-r {
+html.js .rv-r {
   transform:translate(40px,18px);
 }
 @media(max-width:900px) {
-  .rv-l,.rv-r {
+  html.js .rv-l,html.js .rv-r {
     transform:translateY(42px) scale(.992);
   }
 }
-.rv-l.in,.rv-r.in {
+html.js .rv-l.in,html.js .rv-r.in {
   transform:none;
 }
 @media (prefers-reduced-motion:reduce) {
-  .rv {
+  html.js .rv,html.js .rv-l,html.js .rv-r {
     transform:none;
     transition:none;
   }

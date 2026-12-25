@@ -182,34 +182,59 @@
     });
   }
 
-  /* ---------- 5 · Vídeos: tocam só quando visíveis ----------
-     O vídeo da premiação tem versão 4K (data-hires) servida apenas em
-     tela grande e conexão rápida; no mobile fica a versão leve. */
+  /* ---------- 5 · Vídeos: baixam e tocam só perto da tela ----------
+     No HTML o <source> usa data-src e preload="none": nada baixa no
+     carregamento da página (nem a cópia oculta mobile/desktop), o
+     poster segura o visual. Ao chegar a ~300px da tela o arquivo é
+     ligado; toca mudo em loop só enquanto visível e pausa fora dela.
+     Premiação: 4K (data-hires) só em tela grande + conexão rápida,
+     decidido na hora de baixar; no mobile fica a versão leve.
+     Movimento reduzido ou economia de dados: fica o poster. */
+  function ensureLoaded(video) {
+    if (video.dataset.loaded) return;
+    var source = video.querySelector('source[data-src]');
+    if (!source) return;
+    var conn = navigator.connection || {};
+    if (conn.saveData) return;
+    var hires = video.getAttribute('data-hires');
+    var fast = !conn.effectiveType || conn.effectiveType === '4g';
+    source.src = (hires && fast && window.matchMedia('(min-width: 1024px)').matches)
+      ? hires : source.getAttribute('data-src');
+    video.dataset.loaded = '1';
+    video.load();
+  }
+
   function playSafe(video) {
+    ensureLoaded(video);
+    if (!video.dataset.loaded) return;
     var promise = video.play();
     if (promise) promise.catch(function () {});
   }
 
   function initVideos() {
-    $$('video[data-hires]').forEach(function (video) {
-      var conn = navigator.connection || {};
-      var fast = !conn.saveData && (!conn.effectiveType || conn.effectiveType === '4g');
-      if (window.matchMedia('(min-width: 1024px)').matches && fast) {
-        var source = video.querySelector('source');
-        if (source) { source.src = video.getAttribute('data-hires'); video.load(); }
-      }
-    });
-
     if (reducedMotion || !('IntersectionObserver' in window)) return;
-    var observer = new IntersectionObserver(function (entries) {
+    var videos = $$('video[data-loop]');
+    // Pré-carrega um pouco antes de entrar, para não piscar o poster
+    var loadObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          ensureLoaded(entry.target);
+          loadObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '300px 0px' });
+    var playObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var video = entry.target;
         var inProcPhoto = video.closest('.proc-photo');
         if (entry.isIntersecting && (!inProcPhoto || video.classList.contains('on'))) playSafe(video);
         else video.pause();
       });
-    }, { threshold: 0.25 });
-    $$('video[data-loop]').forEach(function (video) { observer.observe(video); });
+    }, { threshold: 0.2 });
+    videos.forEach(function (video) {
+      loadObserver.observe(video);
+      playObserver.observe(video);
+    });
   }
 
   /* ---------- 6 · Reveal no scroll ----------
@@ -221,15 +246,34 @@
       targets.forEach(function (el) { el.classList.add('in'); });
       return;
     }
+    // Conteúdo nasce visível: o estado inicial do reveal só existe
+    // depois desta classe, posta pelo próprio JS que vai observar.
+    // Se o script/observer falhar, nada fica escondido.
+    document.documentElement.classList.add('reveal-armed');
+    var pending = targets.slice();
+    function reveal(el) {
+      el.classList.add('in');
+      observer.unobserve(el);
+      var i = pending.indexOf(el);
+      if (i > -1) pending.splice(i, 1);
+    }
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          observer.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) reveal(entry.target);
       });
     }, { threshold: 0, rootMargin: '0px 0px 8% 0px' });
     targets.forEach(function (el) { observer.observe(el); });
+    // Rede de segurança: se o observer não disparar (salto por âncora,
+    // captura de página inteira), revela o que já passou pela tela.
+    function sweep() {
+      var limit = window.innerHeight * 1.08;
+      pending.slice().forEach(function (el) {
+        if (el.getBoundingClientRect().top < limit) reveal(el);
+      });
+    }
+    window.addEventListener('scroll', sweep, { passive: true });
+    window.addEventListener('resize', sweep);
+    setTimeout(sweep, 1200);
   }
 
   /* ---------- 7 · Parallax sutil ----------
@@ -328,6 +372,7 @@
   initBookingForm();
   initVideos();
   initReveal();
+  window.__maiaraReady = true; // desarma o watchdog do index.html
   initParallax();
   updateChrome();
 

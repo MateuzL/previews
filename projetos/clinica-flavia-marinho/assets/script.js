@@ -9,30 +9,61 @@
   var WHATS = "5567984665430";
 
   /* ---------- 01 · Reveal de scroll (desktop e mobile) ---------- */
-  /* Checagem por posição: dispara ao rolar e também serve de fallback
-     para capturas de página inteira, onde o observador não recalcula. */
-  var alvos = Array.prototype.slice.call(
-    document.querySelectorAll(".reveal, .reveal-img"));
-  function revelarVisiveis() {
-    var limite = window.innerHeight * 0.94;
-    alvos = alvos.filter(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.top < limite && r.bottom > 0) {
-        el.classList.add("dentro");
-        return false;
-      }
-      return true;
+  /* Conteúdo visível por padrão: nenhum elemento nasce escondido.
+     Ao entrar na tela, cada alvo ganha só a animação de entrada
+     (Web Animations). Sem JS, sem observador ou com movimento
+     reduzido, a página aparece inteira do mesmo jeito. */
+  var semMovimento = window.matchMedia(
+    "(prefers-reduced-motion: reduce)").matches;
+  if (!semMovimento && "IntersectionObserver" in window &&
+      document.body.animate) {
+    var observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (!entrada.isIntersecting) return;
+        var el = entrada.target;
+        observador.unobserve(el);
+        var atraso = parseFloat(
+          getComputedStyle(el).getPropertyValue("--d")) * 1000 || 0;
+        /* Só transform: o conteúdo fica visível durante toda a
+           animação (sem fase de opacity/clip escondendo foto/texto). */
+        if (el.classList.contains("reveal-img")) {
+          el.animate(
+            [{ transform: "translateY(26px)" },
+             { transform: "translateY(0)" }],
+            { duration: 1000, delay: atraso, easing: "cubic-bezier(.2,.65,.2,1)", fill: "backwards" });
+          var foto = el.querySelector("img");
+          if (foto) foto.animate(
+            [{ transform: "scale(1.06)" }, { transform: "scale(1)" }],
+            { duration: 1300, delay: atraso, easing: "cubic-bezier(.2,.65,.2,1)", fill: "backwards" });
+        } else {
+          el.animate(
+            [{ transform: "translateY(30px)" },
+             { transform: "translateY(0)" }],
+            { duration: 850, delay: atraso, easing: "cubic-bezier(.2,.65,.2,1)", fill: "backwards" });
+        }
+      });
+    }, { rootMargin: "0px 0px 12% 0px" }); /* dispara um pouco antes de entrar */
+    document.querySelectorAll(".reveal, .reveal-img").forEach(function (el) {
+      observador.observe(el);
     });
-    if (!alvos.length) {
-      window.removeEventListener("scroll", revelarVisiveis);
-      window.removeEventListener("resize", revelarVisiveis);
-      clearInterval(relogio);
-    }
   }
-  window.addEventListener("scroll", revelarVisiveis, { passive: true });
-  window.addEventListener("resize", revelarVisiveis);
-  var relogio = setInterval(revelarVisiveis, 450);
-  revelarVisiveis();
+
+  /* Pré-carga antecipada das fotos lazy: começa a baixar ~900px antes
+     de entrar na tela, para a foto já estar pronta ao rolar (o lazy
+     nativo varia por navegador e pode deixar caixa vazia no mobile). */
+  if ("IntersectionObserver" in window) {
+    var vigiaFotos = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (!entrada.isIntersecting) return;
+        var img = entrada.target;
+        vigiaFotos.unobserve(img);
+        if (!img.complete) { var pre = new Image(); pre.src = img.src; }
+      });
+    }, { rootMargin: "900px 0px" });
+    document.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
+      vigiaFotos.observe(img);
+    });
+  }
 
   /* ---------- 02 · Menu mobile ---------- */
   var menuBtn = document.getElementById("menuBtn");
@@ -56,6 +87,24 @@
   });
 
   /* ---------- 03 · Índice clínico (acordeão de especialidades) ---------- */
+  /* As fotos dos itens fechados são lazy e ficam em contêiner oculto:
+     pré-carrega quando a seção se aproxima, para abrir já com a foto
+     na tela (sem caixa vazia esperando a rede no mobile). */
+  var secaoEsp = document.getElementById("especialidades");
+  function precarregarEspecialidades() {
+    secaoEsp.querySelectorAll(".indice-corpo img").forEach(function (img) {
+      if (!img.complete) { var pre = new Image(); pre.src = img.src; }
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    var vigiaEsp = new IntersectionObserver(function (entradas) {
+      if (entradas[0].isIntersecting) {
+        precarregarEspecialidades();
+        vigiaEsp.disconnect();
+      }
+    }, { rootMargin: "700px 0px" });
+    vigiaEsp.observe(secaoEsp);
+  }
   document.querySelectorAll(".indice-item").forEach(function (item) {
     var cab = item.querySelector(".indice-cab");
     var corpo = item.querySelector(".indice-corpo");

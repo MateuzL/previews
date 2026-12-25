@@ -456,40 +456,35 @@ h2 { margin: 0 0 18px; font-family: var(--font-display); font-weight: 600; font-
   50% { box-shadow: 0 0 0 9px rgba(47, 93, 87, .05); }
 }
 
-/* Reveal ao rolar: o JS adiciona .in quando o elemento entra na tela,
-   com cascata (--rd) entre irmãos. Sem JS tudo nasce visível. */
-.js .rv {
-  opacity: 0; transform: translateY(36px);
-  transition: opacity .95s var(--ease), transform .95s var(--ease);
-  transition-delay: var(--rd, 0s);
-}
-.js .rv.in { opacity: 1; transform: none; }
-.js .rv-img { clip-path: inset(0 0 100% 0 round 24px); transition: clip-path 1.25s var(--ease); transition-delay: var(--rd, 0s); }
-.js .rv-img.in { clip-path: inset(0 0 0 0 round 24px); }
+/* Reveal ao rolar, aprimoramento progressivo: o conteúdo nasce
+   VISÍVEL e continua visível sem JS, com JS quebrado, na impressão
+   e em captura de página inteira. Quando o JS vê o elemento entrar
+   na tela, adiciona .in e a animação de entrada toca uma vez, com
+   cascata (--rd) entre irmãos. Nada depende do reveal para existir. */
+@keyframes rv-in { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+.rv.in { animation: rv-in .95s var(--ease) both; animation-delay: var(--rd, 0s); }
+@keyframes rv-img-in { from { clip-path: inset(0 0 100% 0 round 24px); } to { clip-path: inset(0 0 0 0 round 24px); } }
+.rv-img.in { animation: rv-img-in 1.25s var(--ease) both; animation-delay: var(--rd, 0s); }
 
 /* Divisões de capítulo: palavra desliza, régua se desenha, número surge.
    O parallax horizontal sutil (--px) é aplicado pelo JS no contêiner. */
 .chapter { transform: translateX(var(--px, 0px)); will-change: transform; }
-.js .chapter-word { opacity: 0; transform: translateX(-38px); transition: opacity 1.05s var(--ease), transform 1.05s var(--ease); }
-.js .chapter.in .chapter-word { opacity: 1; transform: none; }
-.js .chapter-line { transform: scaleX(0); transition: transform 1.45s var(--ease) .18s; }
-.js .chapter.in .chapter-line { transform: scaleX(1); }
-.js .chapter-num { opacity: 0; transform: translateY(10px); transition: opacity .8s var(--ease) .55s, transform .8s var(--ease) .55s; }
-.js .chapter.in .chapter-num { opacity: 1; transform: none; }
+@keyframes chapter-word-in { from { opacity: 0; transform: translateX(-38px); } to { opacity: 1; transform: none; } }
+@keyframes chapter-line-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes chapter-num-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.chapter.in .chapter-word { animation: chapter-word-in 1.05s var(--ease) both; }
+.chapter.in .chapter-line { animation: chapter-line-in 1.45s var(--ease) .18s both; transform-origin: left; }
+.chapter.in .chapter-num { animation: chapter-num-in .8s var(--ease) .55s both; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-  .js .rv, .js .chapter-word, .js .chapter-num { opacity: 1; transform: none; }
-  .js .rv-img, .hero-arch { clip-path: none; }
-  .js .chapter-line { transform: none; }
+  .hero-arch { clip-path: none; }
   .chapter, .hero-arch img, .about-side { transform: none; }
 }
 
 @media print {
-  .js .rv, .js .chapter-word, .js .chapter-num { opacity: 1 !important; transform: none !important; }
-  .js .rv-img, .hero-arch { clip-path: none !important; }
-  .js .chapter-line { transform: none !important; }
+  .rv, .rv-img, .chapter-word, .chapter-line, .chapter-num, .hero-arch { animation: none !important; clip-path: none !important; }
   .mobile-bar, .menu-btn { display: none !important; }
 }
 

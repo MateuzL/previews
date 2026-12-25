@@ -276,13 +276,12 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.6vw,3.9rem)
 .barra-ligar{flex:0 0 96px;border:1px solid var(--grafite)}
 .barra-whats{flex:1;background:var(--grafite);color:var(--osso)}
 
-/* ---------- 07 · Reveal de scroll (desktop e mobile) ---------- */
-.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.65,.2,1) var(--d,0s)}
-.js .reveal-img{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.65,0,.25,1) var(--d,0s)}
-.js .reveal-img img{transform:scale(1.08);transition:transform 1.4s cubic-bezier(.2,.65,.2,1)}
-.js .reveal.dentro{opacity:1;transform:none}
-.js .reveal-img.dentro{clip-path:inset(0 0 0 0)}
-.js .reveal-img.dentro img{transform:scale(1)}
+/* ---------- 07 · Reveal de scroll (desktop e mobile) ----------
+   Conteúdo visível por padrão: nada nasce escondido esperando JS.
+   A animação de entrada é melhoria progressiva via Web Animations
+   (script.js), disparada quando o elemento entra na tela. Se o JS
+   falhar, não carregar ou o observador não disparar, texto e fotos
+   continuam aparecendo normalmente ao rolar. */
 
 /* ---------- 08 · Responsivo ---------- */
 @media (max-width:1020px){
@@ -296,6 +295,8 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.6vw,3.9rem)
   .hero-texto{display:contents}
   .hero .rotulo{order:1}.hero h1{order:2}.hero-sub{order:4;margin:0 0 30px}
   .hero-foto{order:3;justify-self:start;width:min(100%,440px);margin:30px 0 34px}
+  .hero-foto::before{inset:-14px 14px 62px -14px} /* legenda em 2 linhas não cruza a moldura */
+  .rotulo{letter-spacing:.18em}
   .hero-acoes{order:5}.hero-meta{order:6;margin-top:30px}
   .marca-texto{font-size:.95rem}
   .topo{padding:0 16px;gap:10px}
@@ -324,13 +325,11 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.6vw,3.9rem)
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
-  .js .reveal,.js .reveal-img{opacity:1;transform:none;clip-path:none}
-  .js .reveal-img img{transform:none}
 }
 
 /* Molduras proporcionais: altura travada na proporção do recorte,
    para o object-fit nunca cortar rosto nem esticar a foto */
-.foto-caixa{position:relative;height:0;overflow:hidden}
+.foto-caixa{position:relative;height:0;overflow:hidden;background:var(--osso-2)}
 .foto-caixa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .caixa-hero{padding-top:100.3%}
 .caixa-43{padding-top:75%}
@@ -339,4 +338,8 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.6vw,3.9rem)
 .caixa-manifesto{padding-top:111.9%}
 .caixa-equipe{padding-top:46.8%}
 .caixa-galeria{padding-top:128.4%}
+.caixa-tec{padding-top:93%}   /* 540×502, sem o texto parcial do topo */
+.caixa-dra{padding-top:130.7%} /* 785×1026, sem a marca parcial da borda */
+.escura .foto-caixa{background:#3A352F}
+.caixa-derm{padding-top:77.6%} /* 696×540, sem resíduo na borda esquerda */
 @media (max-width:860px){.manifesto-grade .caixa-manifesto{padding-top:111.9%}}

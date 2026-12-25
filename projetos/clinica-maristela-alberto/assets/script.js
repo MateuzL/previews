@@ -71,7 +71,7 @@
       var price = p[3] ? "<small>" + p[3] + "</small>" + p[2] : p[2];
       var chip = AREA_LABEL[area] + (p[7] ? " · Foto ilustrativa" : "");
       li.innerHTML =
-        '<div class="pimg"><img src="' + p[4] + '" alt="' + p[6] + '" style="object-position:' + p[5] + '">' +
+        '<div class="pimg"><img src="' + p[4] + '" alt="' + p[6] + '" loading="' + (area === "facial" ? "eager" : "lazy") + '" decoding="async" style="object-position:' + p[5] + '">' +
         '<span class="pchip">' + chip + "</span></div>" +
         '<div class="pbody"><span class="pname">' + p[0] + '</span>' +
         '<span class="pnote">' + p[1] + "</span>" +
@@ -234,9 +234,7 @@
     var idx = sibs.indexOf(el);
     if (idx > 0) el.style.setProperty("--rd", Math.min(idx, 5) * 0.11 + "s");
   });
-  if (reducedMotion || !("IntersectionObserver" in window)) {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
-  } else {
+  if ("IntersectionObserver" in window) {
     var pending = Array.prototype.slice.call(revealEls);
     function reveal(el) {
       el.classList.add("in");
@@ -247,7 +245,7 @@
       entries.forEach(function (entry) {
         if (entry.isIntersecting) { reveal(entry.target); io.unobserve(entry.target); }
       });
-    }, { threshold: 0.1, rootMargin: "0px 0px -7% 0px" });
+    }, { threshold: 0.08, rootMargin: "0px 0px 12% 0px" });
     pending.slice().forEach(function (el) { io.observe(el); });
     /* Rede de segurança por posição (não por tempo): revela o que já
        passou da tela — salto por âncora, rolagem rápida ou falha do
@@ -267,6 +265,12 @@
     window.addEventListener("resize", queueCheck);
     window.addEventListener("hashchange", function () { setTimeout(queueCheck, 60); });
     queueCheck();
+    /* Vigia: se algo que já está na tela não revelou em ~1,2s
+       (observador falhou, aba em segundo plano etc.), revela na
+       marra. Quem ainda está abaixo da dobra segue esperando a
+       rolagem, para a animação acontecer ao rolar. */
+    setTimeout(revealCheck, 1200);
+    setTimeout(revealCheck, 3000);
   }
 
   var header = document.getElementById("siteHeader");
@@ -314,25 +318,45 @@
     pxKick();
   }
 
-  /* ---------- 9. Vídeos mudos em loop, só quando visíveis ---------- */
+  /* ---------- 9. Vídeos mudos em loop, só quando visíveis ----------
+     O HTML traz preload="none" + data-src: nenhum byte de vídeo
+     baixa até o card chegar perto da tela. Aí o arquivo entra,
+     toca mudo em loop enquanto estiver visível e pausa ao sair
+     da tela ou trocar de aba. Os controls do HTML são só reserva
+     para navegador sem JS; aqui eles saem. */
   var videos = document.querySelectorAll(".video-frame video");
-  if (reducedMotion) {
-    videos.forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
-  } else if ("IntersectionObserver" in window) {
+  videos.forEach(function (v) {
+    v.muted = true; /* propriedade, não só atributo: Safari exige */
+    v.removeAttribute("controls");
+  });
+  if (!reducedMotion && "IntersectionObserver" in window) {
     var vio = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var v = entry.target;
         if (entry.isIntersecting) {
+          if (!v.src && v.getAttribute("data-src")) {
+            v.src = v.getAttribute("data-src");
+            v.load();
+          }
           var play = v.play();
           if (play && play.catch) play.catch(function () { /* poster permanece */ });
         } else {
           v.pause();
         }
       });
-    }, { threshold: 0.25 });
+    }, { threshold: 0.25, rootMargin: "240px 0px" });
     videos.forEach(function (v) { vio.observe(v); });
-  } else {
-    videos.forEach(function (v) { v.autoplay = true; });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) videos.forEach(function (v) { v.pause(); });
+    });
+  }
+  /* Movimento reduzido ou sem IntersectionObserver: fica o poster,
+     e a pessoa toca se quiser (controls de volta). */
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    videos.forEach(function (v) {
+      if (!v.src && v.getAttribute("data-src")) v.src = v.getAttribute("data-src");
+      v.setAttribute("controls", "");
+    });
   }
 
   /* ---------- 10. Barra mobile sem duplicar o hero ----------

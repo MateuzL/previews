@@ -163,6 +163,12 @@
       idx = (i + items.length) % items.length;
       var item = items[idx];
       var thumb = item.querySelector("img");
+      /* Se a foto cheia falhar, mostra a miniatura já carregada
+         em vez de deixar o lightbox vazio. */
+      img.onerror = function () {
+        img.onerror = null;
+        if (thumb && thumb.src) img.src = thumb.src;
+      };
       img.src = item.getAttribute("data-full");
       img.alt = thumb ? thumb.alt : "";
       title.textContent = item.getAttribute("data-title") || "";

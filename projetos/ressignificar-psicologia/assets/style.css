@@ -78,6 +78,9 @@ h1 em, h2 em { font-family: var(--fonte-italico); font-style: italic; font-weigh
    Sem JS, com JS quebrado ou sem IntersectionObserver: tudo aparece. */
 .reveal { transition: opacity 0.8s ease, transform 0.8s ease; }
 .reveal-oculto { opacity: 0; transform: translateY(26px); }
+/* Fotos nunca somem: capitulos e equipe so deslizam (sem opacity 0),
+   para nenhuma imagem ficar invisivel se o reveal atrasar. */
+.capitulo.reveal-oculto, .profissional.reveal-oculto { opacity: 1; }
 .reveal.visivel { opacity: 1; transform: none; }
 /* Hero entra com animação de carregamento (nunca depende de scroll/IO) */
 .hero .reveal { animation: hero-entrar 0.9s ease both; }
@@ -158,7 +161,7 @@ h1 em, h2 em { font-family: var(--fonte-italico); font-style: italic; font-weigh
   border-radius: 999px 999px var(--raio) var(--raio);
 }
 .hero-foto img {
-  position: relative; width: 100%; height: auto; aspect-ratio: 900 / 1140; object-fit: cover; object-position: center 12%;
+  position: relative; width: 100%; height: auto; aspect-ratio: 900 / 1088; object-fit: cover; object-position: center 12%;
   border-radius: 999px 999px var(--raio) var(--raio);
   box-shadow: var(--sombra);
 }
@@ -206,17 +209,18 @@ h1 em, h2 em { font-family: var(--fonte-italico); font-style: italic; font-weigh
   line-height: 1; pointer-events: none; user-select: none; white-space: nowrap;
 }
 .capitulo-foto img {
+  background: var(--areia-2);
   width: 100%; height: auto; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: center 22%;
   border-radius: 999px 999px var(--raio) var(--raio);
   box-shadow: var(--sombra);
 }
 .capitulo-foto-larga img { aspect-ratio: 4 / 3.1; border-radius: var(--raio); object-position: center 38%; }
 /* Proporções reais de cada foto (sem cortar rosto nem esticar) */
-.foto-aba img { aspect-ratio: 1069 / 1002; object-position: center; }
+.foto-aba img { aspect-ratio: 1069 / 762; object-position: center; border-radius: var(--raio); }
 .foto-tcc img { aspect-ratio: 1320 / 1456; object-position: center; }
 .foto-casais img { aspect-ratio: 1824 / 1360; object-position: center; }
-.foto-empresas img { aspect-ratio: 1458 / 459; object-position: center; }
-.foto-avaliacao img { aspect-ratio: 800 / 1067; object-position: center; }
+.foto-empresas img { aspect-ratio: 4 / 2.7; object-position: 70% center; } /* tela da videochamada legivel, sem panoramica fina */
+.foto-avaliacao img { aspect-ratio: 800 / 957; object-position: center; }
 .capitulo-numero {
   font-size: 0.82rem; font-weight: 700; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--vinho); margin-bottom: 12px;
@@ -386,7 +390,8 @@ h1 em, h2 em { font-family: var(--fonte-italico); font-style: italic; font-weigh
 
   .capitulo { grid-template-columns: 1fr; }
   .capitulo-invertido .capitulo-foto { order: 0; }
-  .capitulo-foto { max-width: 420px; }
+  .capitulo-foto { max-width: 420px; margin-inline: auto; width: 100%; }
+  .foto-empresas img { aspect-ratio: 4 / 3.2; object-position: 76% center; }
   .capitulo-foto-larga { max-width: 100%; }
 
   .passos { grid-template-columns: 1fr; gap: 30px; }

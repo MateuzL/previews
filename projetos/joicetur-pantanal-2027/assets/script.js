@@ -67,37 +67,86 @@
     });
   }
 
-  /* 04 · Vídeos ambientes: loop mudo, sem player, pausam fora da tela.
-     Com prefers-reduced-motion, ficam parados no poster. */
+  /* 04 · Vídeos ambientes: loop mudo, sem player, sem tremor.
+     - Hero: versão leve no mobile, alta no desktop; poster aparece na hora.
+     - Demais vídeos: só baixam quando chegam perto da tela (data-src).
+     - Tocam só enquanto visíveis; fora da tela, pausam.
+     - prefers-reduced-motion, economia de dados ou conexão lenta: fica o poster. */
+  var connection = navigator.connection || {};
+  var saveData =
+    connection.saveData ||
+    /(^|-)2g$/.test(connection.effectiveType || "");
   var videos = document.querySelectorAll("video");
+
   function tryPlay(video) {
     video.muted = true;
     var promise = video.play();
     if (promise) promise.catch(function () {});
   }
+  function loadVideo(video) {
+    if (video.dataset.loaded) return;
+    var src =
+      video.getAttribute(
+        window.matchMedia("(max-width: 820px)").matches
+          ? "data-src-mobile"
+          : "data-src-desktop"
+      ) || video.getAttribute("data-src");
+    if (!src) return;
+    video.dataset.loaded = "1";
+    video.src = src;
+    video.load();
+  }
+
   videos.forEach(function (video) {
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;
     video.playsInline = true;
-    if (reducedMotion) {
-      video.removeAttribute("autoplay");
-      video.pause();
-    }
   });
-  if (!reducedMotion && "IntersectionObserver" in window) {
-    var videoObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) tryPlay(entry.target);
-          else entry.target.pause();
-        });
-      },
-      { threshold: 0.12 }
-    );
-    videos.forEach(function (video) {
-      videoObserver.observe(video);
-    });
+
+  if (!reducedMotion && !saveData) {
+    /* Hero está no topo: carrega já, na versão certa para a tela. */
+    var heroVideo = document.getElementById("hero-video");
+    if (heroVideo) {
+      loadVideo(heroVideo);
+      tryPlay(heroVideo);
+    }
+    if ("IntersectionObserver" in window) {
+      /* Pré-carrega um pouco antes de entrar; toca só visível. */
+      var loadObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              loadVideo(entry.target);
+              loadObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: "600px 0px" }
+      );
+      var playObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              loadVideo(entry.target);
+              tryPlay(entry.target);
+            } else {
+              entry.target.pause();
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      videos.forEach(function (video) {
+        loadObserver.observe(video);
+        playObserver.observe(video);
+      });
+    } else {
+      videos.forEach(function (video) {
+        loadVideo(video);
+        tryPlay(video);
+      });
+    }
   }
 
   /* 05 · Carrossel estilo Instagram: arrastar, setas, bolinhas e teclado */
