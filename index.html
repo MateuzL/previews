@@ -569,14 +569,35 @@
   .foot-in{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center}
   .foot-brand{display:flex;align-items:center;gap:13px}
   .foot-logo{width:42px;height:auto;flex:none}
-  footer b{color:var(--paper);font-family:"Caveat",cursive;font-weight:700;font-size:31px;line-height:1}
+  footer b{color:var(--paper);font-family:"Ms Madi","Snell Roundhand","Apple Chancery",cursive;
+    font-weight:400;font-size:38px;line-height:1}
   footer .note{margin-left:auto;text-align:right}
   footer a{text-decoration:none}
   footer a:hover{color:var(--paper)}
-  .foot-giant{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-style:italic;
-    font-size:clamp(64px,13.5vw,208px);letter-spacing:-.02em;line-height:1.02;text-align:center;white-space:nowrap;margin-top:36px;
-    color:transparent;-webkit-text-stroke:1.5px rgba(126,166,230,.4);
-    transform:translateY(.14em);user-select:none}
+  /* nome gigante na mesma script da hero (Ms Madi), com o mesmo degradê e extrusão 3D sutil */
+  .foot-giant{position:relative;font-family:"Ms Madi","Snell Roundhand","Apple Chancery",cursive;
+    font-weight:400;font-size:clamp(72px,14.5vw,224px);letter-spacing:0;line-height:1.14;
+    text-align:center;white-space:nowrap;margin-top:26px;padding:0 18px;
+    text-rendering:optimizeLegibility;font-kerning:normal;-webkit-font-smoothing:antialiased;
+    transform:translateY(.12em);user-select:none}
+  .foot-giant .layer{display:block}
+  .foot-giant .shadow{position:absolute;inset:0;color:transparent;
+    text-shadow:.01em .055em .035em rgba(0,0,0,.5)}
+  .foot-giant .depth{position:absolute;inset:0}
+  .foot-giant .d1{color:#4a7cd0;transform:translate(.003em,.004em)}
+  .foot-giant .d2{color:#3d6fc4;transform:translate(.006em,.008em)}
+  .foot-giant .d3{color:#3563b8;transform:translate(.009em,.012em)}
+  .foot-giant .d4{color:#2c56a6;transform:translate(.012em,.016em)}
+  .foot-giant .d5{color:#23498f;transform:translate(.015em,.020em)}
+  .foot-giant .d6{color:#1b3c78;transform:translate(.018em,.024em)}
+  .foot-giant .face{position:relative;color:var(--paper)}
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .foot-giant .face{
+      background:linear-gradient(178deg,#ffffff 6%,#f4f8ff 40%,#cfdff9 72%,#9dbdf0 100%);
+      -webkit-background-clip:text;background-clip:text;
+      color:transparent;-webkit-text-fill-color:transparent;
+    }
+  }
 
   /* WhatsApp flutuante */
   .wa-float{position:fixed;right:18px;z-index:95;
@@ -1187,7 +1208,16 @@
     <span>Sites e vídeos para empresas de todo o Brasil</span>
     <span class="note"><a href="https://wa.me/5511958161406" target="_blank" rel="noopener"><svg class="wa-ico wa-ico-sm" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg> WhatsApp (11) 95816-1406</a></span>
   </div>
-  <div class="foot-giant" aria-hidden="true">Mateus Leite</div>
+  <div class="foot-giant" aria-hidden="true">
+    <span class="layer shadow">Mateus Leite</span>
+    <span class="layer depth d6">Mateus Leite</span>
+    <span class="layer depth d5">Mateus Leite</span>
+    <span class="layer depth d4">Mateus Leite</span>
+    <span class="layer depth d3">Mateus Leite</span>
+    <span class="layer depth d2">Mateus Leite</span>
+    <span class="layer depth d1">Mateus Leite</span>
+    <span class="layer face">Mateus Leite</span>
+  </div>
 </footer>
 
 <a class="wa-float" tabindex="-1" aria-hidden="true" href="https://wa.me/5511958161406?text=Ol%C3%A1%2C%20Mateus!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20minha%20empresa." target="_blank" rel="noopener" aria-label="Chamar Mateus no WhatsApp">
