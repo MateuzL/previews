@@ -1162,8 +1162,8 @@
 
       <div class="q-estimate" id="qEstimate" aria-live="polite">
         <small>Estimativa</small>
-        <b>R$ 1.500 – 2.500</b>
-        <p>Valor final confirmado na conversa, conforme o projeto.</p>
+        <b id="qEstimateValue">R$ 1.500 – 2.500</b>
+        <p id="qEstimateNote">Valor final confirmado na conversa, conforme o projeto.</p>
       </div>
 
       <div class="q-fields">
@@ -1893,12 +1893,29 @@
     var qError = document.getElementById('qError');
     var qPreview = document.getElementById('qPreview');
     var qEstimate = document.getElementById('qEstimate');
+    var qEstimateValue = document.getElementById('qEstimateValue');
+    var qEstimateNote = document.getElementById('qEstimateNote');
     var qNome = document.getElementById('qNome');
     var qCidade = document.getElementById('qCidade');
 
     function qTipo() {
       var checked = qForm.querySelector('input[name="tipo"]:checked');
       return checked ? checked.value : '';
+    }
+    /* vídeo motion tem preço próprio, separado de site/landing page */
+    function qPreco() {
+      if (qTipo() === 'um vídeo motion') {
+        return {
+          valor: 'a partir de R$ 349',
+          nota: 'Vídeo motion curto; valor final confirmado na conversa, conforme duração e formato.',
+          mensagem: ' Vi que o vídeo motion é a partir de R$ 349 no site.'
+        };
+      }
+      return {
+        valor: 'R$ 1.500 – 2.500',
+        nota: 'Valor final confirmado na conversa, conforme o projeto.',
+        mensagem: ' Vi a estimativa de R$ 1.500 – 2.500 no site.'
+      };
     }
     function qMessage() {
       var nome = qNome.value.trim();
@@ -1910,10 +1927,13 @@
       msg += qTipo()
         ? ' Quero um orçamento para ' + qTipo() + '.'
         : ' Quero um orçamento.';
-      if (qTipo()) msg += ' Vi a estimativa de R$ 1.500 – 2.500 no site.';
+      if (qTipo()) msg += qPreco().mensagem;
       return msg;
     }
     function qRender() {
+      var preco = qPreco();
+      qEstimateValue.textContent = preco.valor;
+      qEstimateNote.textContent = preco.nota;
       qEstimate.classList.toggle('on', !!qTipo());
       qPreview.innerHTML = 'Vai chegar assim: <b></b>';
       qPreview.querySelector('b').textContent = '“' + qMessage() + '”';
