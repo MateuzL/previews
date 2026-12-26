@@ -16,6 +16,7 @@ Prévias de landing pages e sites criados por Mateus Leite, publicadas no GitHub
 - Clínica Flávia Marinho: https://mateuzl.github.io/previews/projetos/clinica-flavia-marinho/
 - Ressignificar Psicologia: https://mateuzl.github.io/previews/projetos/ressignificar-psicologia/
 - Clínica Psiquê Corumbá: https://mateuzl.github.io/previews/projetos/clinica-psique-corumba/
+- Balneário Iracema: https://mateuzl.github.io/previews/projetos/balneario-iracema/
 
 ## Atenção
 
