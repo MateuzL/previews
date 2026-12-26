@@ -96,7 +96,9 @@
   .brand b{display:block;font-family:"Ms Madi","Snell Roundhand","Apple Chancery",cursive;
     font-weight:400;font-size:36px;line-height:.82;white-space:nowrap;
     transform:translateY(2px)}
-  .brand small{display:block;font-size:10.5px;color:var(--muted);margin-top:5px;letter-spacing:.06em}
+  /* subtítulo suave sob o nome: cinza claro legível, em uma linha só */
+  .brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);
+    margin-top:5px;letter-spacing:.045em;white-space:nowrap}
   /* âncoras param abaixo do menu fixo, sem o título ficar escondido atrás dele */
   section[id],.process-outer[id]{scroll-margin-top:88px}
   .nav-links{margin:0 auto;display:flex;align-items:center;gap:30px;font-size:14.5px;font-weight:500}
@@ -641,7 +643,8 @@
     nav.hidden{transform:none}
     .nav-in{gap:9px;padding-top:9px;padding-bottom:9px}
     .brand{gap:9px;min-width:0}
-    .brand small{display:none}
+    /* subtítulo continua visível no mobile, menor p/ caber com CTA + hambúrguer */
+    .brand small{font-size:9.5px;margin-top:3px;letter-spacing:.02em}
     .brand b{font-size:31px}
     .brand-sticker{width:39px;height:39px;border-radius:12px}
     .brand-sticker img{width:27px}
@@ -705,6 +708,7 @@
     .nav-in{gap:8px;padding-left:16px;padding-right:16px}
     .brand{gap:8px}
     .brand b{font-size:28px}
+    .brand small{font-size:9px;letter-spacing:.01em}
     .brand-sticker{width:37px;height:37px}
     .brand-sticker img{width:26px}
     .nav-cta{padding:10px 13px;font-size:13px}
@@ -712,12 +716,24 @@
   }
   @media (max-width:400px){
     .brand b{font-size:25px}
+    .brand small{font-size:8.5px;letter-spacing:0}
     .brand-sticker{width:35px;height:35px;border-radius:11px}
     .brand-sticker img{width:24px}
     .nav-cta{padding:9px 12px}
     .nav-cta .arr{display:none}
     .menu-btn{width:42px;height:42px}
     .cat-row{grid-template-columns:1fr 1fr}
+  }
+  /* telas bem estreitas: tudo encolhe um pouco, sem esconder o subtítulo */
+  @media (max-width:360px){
+    .nav-in{gap:6px;padding-left:12px;padding-right:12px}
+    .brand{gap:6px}
+    .brand b{font-size:23px}
+    .brand small{font-size:8px}
+    .brand-sticker{width:32px;height:32px;border-radius:10px}
+    .brand-sticker img{width:22px}
+    .nav-cta{padding:8px 10px;font-size:12px}
+    .menu-btn{width:40px;height:40px}
   }
   @media print{
     nav,.wa-float,.sc-rail,.sc-controls,.hero-ctas,.q-send,.grain,.bg-fx,.ticker{display:none !important}
@@ -748,7 +764,7 @@
   <div class="wrap nav-in">
     <a class="brand" href="#topo" aria-label="Mateus Leite — voltar ao topo">
       <span class="brand-sticker"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NTcgNDczIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxvZ28gZGUgTWF0ZXVzIExlaXRlIj48cGF0aCBmaWxsPSIjNWI1YzVlIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0zMzAuMCAzNjQuMEwzMzUuMCAzNjEuMEwzNDIuMCAzNTQuMEwzNDIuMCAzNTIuMEwzNDUuMCAzNTEuMEwzNjIuMCAzMzQuMEwzNjMuMCAzMzEuMEwzNjguMCAzMjkuMEwzNzEuMCAzMjMuMEw0MTkuMCAyNzUuMEw0MjEuMCAyNzUuMEw0MjcuMCAyNjguMEw0MzEuMCAyNjYuMEw0MzMuMCAyNjAuMEw0MzkuMCAyNTcuMEw0NDcuMCAyNDguMEw0NDYuMCAyNDMuMEw0MzYuMCAyNDYuMEw0MzIuMCAyNTEuMEw0MjYuMCAyNTQuMEw0MTUuMCAyNjcuMEw0MTMuMCAyNjcuMEwzODcuMCAyOTIuMEwzODcuMCAyOTQuMEwzNzMuMCAzMDguMEwzNjcuMCAzMTIuMEwzNjYuMCAzMTUuMEwzNjQuMCAzMTUuMEwzNjIuMCAzMTguMEwzNTkuMCAzMTguMEwzNTUuMCAzMjIuMEwzNTUuMCAzMjQuMEwzMjcuMCAzNTIuMEwzMjMuMCAzNTkuMEwzMjAuMCAzNjAuMEwzMDkuMCAzNzMuMEwzMDUuMCAzNzQuMEwzMDAuMCAzNzkuMEwyOTcuMCAzODYuMEwyOTEuMCAzOTIuMEwyODcuMCAzOTIuMEwyODAuMCAzOTkuMEwyODAuMCA0MDEuMEwyNzUuMCA0MDYuMEwyNzMuMCA0MDYuMEwyNzMuMCA0MTAuMEwyNzEuMCA0MTIuMEwyNjMuMCA0MTYuMEwyMzYuMCA0NDQuMEwyMjkuMCA0NDYuMEwyMjcuMCA0NDEuMEwyMjMuMCA0MzkuMEwyMTcuMCA0MzEuMEwyMTAuMCA0MjguMEwyMDkuMCA0MjUuMEwyMDEuMCA0MTkuMEwyMDEuMCA0MTYuMEwxNzQuMCAzOTEuMEwxNjguMCAzODEuMEwxNTMuMCAzNjcuMEwxNTEuMCAzNjcuMEwxMzQuMCAzNDcuMEwxMjguMCAzNDUuMEwxMjguMCAzNDIuMEwxMjEuMCAzMzcuMEwxMTcuMCAzMzAuMEwxMDguMCAzMjEuMEwxMDQuMCAzMjAuMEwxMDEuMCAzMTUuMEw5NC4wIDMxMi4wTDkzLjAgMzA5LjBMNzkuMCAyOTUuMEw3Ni4wIDI5NC4wTDc2LjAgMjkxLjBMNzAuMCAyODYuMEw2Ni4wIDI3OC4wTDYxLjAgMjc3LjBMNDQuMCAyNTguMEw0MC4wIDI1Ny4wTDM5LjAgMjU0LjBMMjkuMCAyNDcuMEwyNi4wIDI0Mi4wTDIxLjAgMjQwLjBMMjEuMCAyMzYuMEwzMC4wIDIyOS4wTDMwLjAgMjI3LjBMNDAuMCAyMTUuMEw0NC4wIDIxNC4wTDQ4LjAgMjA5LjBMNTAuMCAyMDkuMEw1OC4wIDIwMS4wTDU5LjAgMTk3LjBMNjUuMCAxOTQuMEw2Ny4wIDE5MC4wTDc2LjAgMTgzLjBMNzcuMCAxNzkuMEw5MS4wIDE2NS4wTDkzLjAgMTY1LjBMMTE0LjAgMTQyLjBMMTE4LjAgMTQxLjBMMTIxLjAgMTM2LjBMMTI0LjAgMTM2LjBMMTI3LjAgMTI5LjBMMTMwLjAgMTI4LjBMMTM5LjAgMTE3LjBMMTQzLjAgMTE2LjBMMTUwLjAgMTA5LjBMMTUxLjAgMTA1LjBMMTU4LjAgMTA0LjBMMTU4LjAgMTAwLjBMMTU2LjAgMTAwLjBMMTU2LjAgOTguMEwxNjAuMCA5OC4wTDE2NC4wIDkxLjBMMTcyLjAgOTAuMEwxNzkuMCA4My4wTDE4MS4wIDc0LjBMMTg2LjAgNzMuMEwxOTUuMCA2Mi4wTDIwMi4wIDU4LjBMMTk4LjAgNTEuMEwyMDMuMCA0Ny4wTDIwNi4wIDQ3LjBMMjA3LjAgNDkuMEwyMTAuMCA0OC4wTDIyMS4wIDM2LjBMMjIzLjAgMjkuMEwyMjkuMCAyMy4wTDIzMy4wIDIzLjBMMjUwLjAgNDQuMEwyNTkuMCA0NS4wTDI2Mi4wIDUwLjBMMjcwLjAgNTYuMEwyNzAuMCA2MS4wTDI5MS4wIDgyLjBMMjk3LjAgODMuMEwzMDEuMCA4OC4wTDMwNC4wIDg5LjBMMzA4LjAgOTYuMEwzMTMuMCA5OC4wTDMxNC4wIDEwMS4wTDMyMC4wIDEwMS4wTDMyMC4wIDk5LjBMMzA5LjAgODkuMEwzMDYuMCA4My4wTDMwMS4wIDc5LjBMMjk4LjAgNzkuMEwyOTQuMCA3NS4wTDI5My4wIDcxLjBMMjg5LjAgNzAuMEwyODYuMCA2My4wTDI3NS4wIDUyLjBMMjY4LjAgNDguMEwyNjcuMCA0NS4wTDI2My4wIDQzLjBMMjUwLjAgMzAuMEwyNTAuMCAyOC4wTDIzOC4wIDE4LjBMMjMzLjAgMTAuMEwyMzAuMCAxMC4wTDIwNS4wIDMzLjBMMjA1LjAgMzUuMEwxOTEuMCA0OS4wTDE4Ny4wIDU3LjBMMTc3LjAgNjQuMEwxNjMuMCA3OC4wTDE2My4wIDgwLjBMMTU0LjAgODcuMEwxNTEuMCA5Mi4wTDE0NC4wIDk2LjBMMTQ0LjAgOTkuMEwxMzIuMCAxMTAuMEwxMjguMCAxMTcuMEwxMDkuMCAxMzQuMEwxMDMuMCAxNDMuMEwxMDAuMCAxNDQuMEw5My4wIDE1Mi4wTDkxLjAgMTUyLjBMNjkuMCAxNzUuMEw2Ny4wIDE3NS4wTDU5LjAgMTg0LjBMNTcuMCAxODQuMEw0Ny4wIDE5NS4wTDQyLjAgMTk4LjBMNDAuMCAyMDUuMEwzNS4wIDIxMC4wTDMzLjAgMjEwLjBMMTAuMCAyMzQuMEwxMC4wIDI0MC4wTDM5LjAgMjY5LjBMNDMuMCAyNzkuMEw0OC4wIDI4Mi4wTDU1LjAgMjkxLjBMNjcuMCAyOTkuMEw4MS4wIDMxNS4wTDg5LjAgMzIwLjBMOTIuMCAzMjUuMEw5OS4wIDMzMi4wTDEwMS4wIDMzMi4wTDExNy4wIDM0OS4wTDExNy4wIDM1MS4wTDEyMS4wIDM1My4wTDEzNi4wIDM2OS4wTDEzOC4wIDM2OS4wTDE0NS4wIDM3Ni4wTDE0NS4wIDM3OC4wTDE1My4wIDM4NS4wTDE1My4wIDM4Ny4wTDE1OS4wIDM5MS4wTDE1OS4wIDM5My4wTDE4MC4wIDQxNS4wTDE4Ni4wIDQxNy4wTDE4Ny4wIDQxOS4wTDE5MS4wIDQxOS4wTDE5OC4wIDQzMC4wTDIzMC4wIDQ2My4wTDIzMy4wIDQ2My4wTDI1MC4wIDQ0Ni4wTDI1MC4wIDQ0NC4wTDI2Mi4wIDQzNC4wTDI2Ni4wIDQyOC4wTDI3Mi4wIDQyNS4wTDI3Ni4wIDQxNy4wTDI4MS4wIDQxNC4wTDI4My4wIDQxMC4wTDI4OC4wIDQwNy4wTDI5OC4wIDM5NS4wTDMwMi4wIDM5My4wTDMwMi4wIDM5MS4wTDMxMS4wIDM4My4wTDMxNC4wIDM3OC4wTDMyNC4wIDM3Mi4wWk0zMzcuMCAxMTguMEwzMzguMCAxMTYuMEwzMzMuMCAxMTEuMEwzMTkuMCAxMDcuMEwzMTkuMCAxMTAuMEwzMjUuMCAxMTQuMEwzMjkuMCAxMjAuMFoiLz48cGF0aCBmaWxsPSIjMjE0ODhmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yNDAuMCAyMzguMEwyNDIuMCAyMzcuMEwyNDMuMCAyMzEuMEwyNDUuMCAyMjkuMEwyNDUuMCAyMjQuMEwyNTEuMCAyMTguMEwyNTEuMCAyMDguMEwyNTguMCAyMDQuMEwyNTguMCAxOTkuMEwyNjMuMCAxOTMuMEwyNjQuMCAxNzkuMEwyNzAuMCAxNzQuMEwyNjcuMCAyMDEuMEwyNjUuMCAyMDMuMEwyNjAuMCAyNTkuMEwyNTUuMCAyODcuMEwyNTUuMCAzMjQuMEwyNTguMCAzMzQuMEwyNjMuMCAzMzkuMEwyNzguMCAzNDAuMEwyODYuMCAzMzMuMEwyODYuMCAzMzAuMEwyODQuMCAzMjguMEwyNzkuMCAzMjguMEwyNzguMCAzMjQuMEwyODAuMCAzMjIuMEwyNzkuMCAzMTUuMEwyODQuMCAzMTAuMEwyODQuMCAzMDMuMEwyODcuMCAyOTUuMEwyODcuMCAyODUuMEwyODkuMCAyODMuMEwyOTAuMCAyNTIuMEwyOTIuMCAyNDYuMEwyOTIuMCAyMzQuMEwyOTQuMCAyMzIuMEwyOTQuMCAyMjYuMEwyOTYuMCAyMjIuMEwyOTUuMCAyMTcuMEwyOTcuMCAyMTIuMEwyOTkuMCAxNzMuMEwzMDEuMCAxNjMuMEwzMDQuMCAxNjAuMEwzMDQuMCAxNTAuMEwzMDAuMCAxNDAuMEwyODkuMCAxMzMuMEwyNzYuMCAxMzQuMEwyNjkuMCAxMzkuMEwyNjguMCAxNDMuMEwyNjQuMCAxNDYuMEwyNTguMCAxNTYuMEwyNTYuMCAxNjYuMEwyNDkuMCAxNzQuMEwyNDkuMCAxODEuMEwyMzguMCAxOTguMEwyMzguMCAyMDQuMEwyMzIuMCAyMTIuMEwyMzIuMCAyMTYuMEwyMjUuMCAyMzIuMEwyMjMuMCAyMzIuMEwyMjEuMCAyMjguMEwyMjEuMCAyMjQuMEwyMTcuMCAyMTguMEwyMTcuMCAyMTAuMEwyMTMuMCAyMDQuMEwyMTQuMCAxOTkuMEwyMTIuMCAxOTcuMEwyMTIuMCAxOTAuMEwyMTAuMCAxODguMEwyMDguMCAxNzMuMEwyMDUuMCAxNjguMEwyMDUuMCAxNTguMEwyMDIuMCAxNDkuMEwxOTQuMCAxNDIuMEwxNzIuMCAxNDIuMEwxNjYuMCAxNDguMEwxNjQuMCAxNTMuMEwxNjAuMCAxOTMuMEwxNjAuMCAyNDQuMEwxNjcuMCAzMjguMEwxNzAuMCAzMzEuMEwxODkuMCAzMzEuMEwxOTIuMCAzMjcuMEwxOTEuMCAzMTUuMEwxOTQuMCAzMTEuMEwxOTQuMCAzMDguMEwxOTIuMCAyOTcuMEwxOTMuMCAyOTMuMEwxOTEuMCAyOTAuMEwxOTMuMCAyNzQuMEwxOTEuMCAyNjkuMEwxOTEuMCAyNTEuMEwxODkuMCAyNDkuMEwxOTAuMCAyMzIuMEwxOTMuMCAyMzQuMEwxOTMuMCAyMzguMEwxOTkuMCAyNTAuMEwyMDAuMCAyNTYuMEwyMDUuMCAyNjEuMEwyMTEuMCAyNjMuMEwyMjkuMCAyNjMuMEwyMzguMCAyNTMuMEwyNDAuMCAyNDguMFpNMjY4LjAgMjc1LjBMMjY2LjAgMjcxLjBMMjY4LjAgMjY5LjBMMjY5LjAgMjQ2LjBMMjcyLjAgMjQ1LjBMMjcyLjAgMjUwLjBMMjc2LjAgMjU2LjBMMjcxLjAgMjYwLjBMMjcwLjAgMjY5LjBMMjcyLjAgMjczLjBMMjcxLjAgMjc1LjBaTTI3Mi4wIDIzNi4wTDI3NC4wIDIzMy4wTDI3Ni4wIDIzNC4wTDI3NC4wIDI0MC4wTDI3Mi4wIDIzOS4wWk0yNzcuMCAyMDUuMEwyNzcuMCAyMDEuMEwyNzkuMCAyMDEuMEwyODAuMCAyMDQuMFoiLz48L3N2Zz4K" alt="" width="457" height="473"></span>
-      <span><b>Mateus Leite</b><small>Desenvolvedor web · Atendimento online</small></span>
+      <span><b>Mateus Leite</b><small>Presença digital que converte</small></span>
     </a>
     <div class="nav-links">
       <a href="#projetos">Projetos</a>
