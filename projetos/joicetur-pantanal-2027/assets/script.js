@@ -102,6 +102,15 @@
     video.defaultMuted = true;
     video.loop = true;
     video.playsInline = true;
+    /* Se o play() inicial cair antes de o vídeo estar pronto, tenta de
+       novo assim que der para tocar — desde que ele esteja na tela. */
+    video.addEventListener("canplay", function () {
+      if (reducedMotion || saveData) return;
+      var rect = video.getBoundingClientRect();
+      var visible =
+        rect.bottom > 0 && rect.top < window.innerHeight && rect.height > 0;
+      if (visible && video.paused) tryPlay(video);
+    });
   });
 
   if (!reducedMotion && !saveData) {

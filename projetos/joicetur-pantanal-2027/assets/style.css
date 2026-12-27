@@ -50,6 +50,7 @@ body {
 img {
   display:block;
   max-width:100%;
+  height:auto; /* sem isto, o atributo height vira altura fixa e estica os cards */
 }
 a {
   color:inherit;
@@ -716,13 +717,14 @@ header.solid .brand img {
 .split .photo {
   border-radius:26px;
   overflow:hidden;
+  aspect-ratio:4/4.9;
   box-shadow:0 30px 70px rgba(6,35,26,.22);
 }
 .split .photo img {
   width:100%;
   height:100%;
   object-fit:cover;
-  aspect-ratio:4/4.6;
+  aspect-ratio:4/4.9;
   transition:transform 1.2s cubic-bezier(.22,1,.36,1);
 }
 .split .photo:hover img {
@@ -766,7 +768,7 @@ header.solid .brand img {
   .split {
     grid-template-columns:1fr;
   }
-  .split .photo img {
+  .split .photo {
     aspect-ratio:4/3.4;
   }
 }
@@ -790,13 +792,13 @@ header.solid .brand img {
   border-radius:26px;
   overflow:hidden;
   position:relative;
+  aspect-ratio:16/5;
   margin-bottom:3rem;
   box-shadow:0 34px 80px rgba(0,0,0,.4);
 }
 .crz-banner img {
   width:100%;
-  height:auto;
-  aspect-ratio:16/5;
+  height:100%;
   object-fit:cover;
   object-position:center center;
   transition:transform 1.6s cubic-bezier(.22,1,.36,1);
@@ -928,8 +930,10 @@ header.solid .brand img {
   .crz-grid {
     grid-template-columns:1fr;
   }
-  .crz-banner img {
+  .crz-banner {
     aspect-ratio:16/10;
+  }
+  .crz-banner img {
     object-position:52% center;
   }
 }
@@ -951,8 +955,8 @@ header.solid .brand img {
 .boat.wide {
   grid-column:span 3;
 }
-.boat.wide img {
-  aspect-ratio:21/10;
+.boat.wide .ph {
+  aspect-ratio:16/9;
 }
 .boat {
   position:relative;
@@ -976,10 +980,11 @@ header.solid .brand img {
 }
 .boat .ph {
   overflow:hidden;
+  aspect-ratio:16/10.5;
 }
 .boat img {
   width:100%;
-  aspect-ratio:16/10.5;
+  height:100%;
   object-fit:cover;
   transition:transform 1.1s cubic-bezier(.22,1,.36,1);
 }
@@ -1023,7 +1028,7 @@ header.solid .brand img {
   .boat,.boat.wide {
     grid-column:auto;
   }
-  .boat.wide img {
+  .boat.wide .ph {
     aspect-ratio:16/10.5;
   }
 }
@@ -1161,6 +1166,7 @@ header.solid .brand img {
 .ig-track {
   display:flex;
   width:100%;
+  height:100%;
   transition:transform .6s cubic-bezier(.22,1,.36,1);
   touch-action:pan-y;
   cursor:grab;
@@ -1170,6 +1176,7 @@ header.solid .brand img {
 }
 .ig-slide {
   display:block;
+  height:100%;
   flex:0 0 100%;
   width:100%;
   min-width:100%;
@@ -1281,13 +1288,14 @@ header.solid .brand img {
 .ig-media {
   display:block;
   width:100%;
+  aspect-ratio:4/5;
   position:relative;
   overflow:hidden;
   background:#000;
 }
 .ig-media img,.ig-media video {
   width:100%;
-  aspect-ratio:4/5;
+  height:100%;
   object-fit:cover;
   display:block;
   transition:transform 1.2s cubic-bezier(.22,1,.36,1);
@@ -1367,6 +1375,7 @@ header.solid .brand img {
   border-radius:20px;
   overflow:hidden;
   position:relative;
+  aspect-ratio:3/3.6;
   box-shadow:0 18px 44px rgba(6,35,26,.14);
 }
 .gallery img,.gallery video {
@@ -1407,7 +1416,7 @@ header.solid .brand img {
   .gallery {
     grid-template-columns:1fr 1fr;
   }
-  .gallery img,.gallery video {
+  .gallery figure {
     aspect-ratio:3/3.2;
   }
 }
@@ -1619,6 +1628,9 @@ form.card .btn {
 .sobre-foto img {
   width:100%;
   height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  object-position:center 56%;
   transition:filter .8s cubic-bezier(.22,1,.36,1);
 }
 .sobre-foto::after {
@@ -1809,9 +1821,12 @@ form.card .btn {
   transform:translateY(-8px) rotate(-.8deg);
   box-shadow:0 52px 110px rgba(0,0,0,.55);
 }
+.phone {
+  aspect-ratio:9/16;
+}
 .phone video,.phone img {
   width:100%;
-  aspect-ratio:9/16;
+  height:100%;
   object-fit:cover;
   display:block;
 }
@@ -1998,8 +2013,17 @@ form.card .btn {
   transition-delay:.26s;
 }
 .pos-top {
-  object-position:center 26%;
+  object-position:center 30%;
 }
+/* enquadramentos finos (desktop): assunto inteiro no quadro, sem corte estranho */
+.pos-netuno { object-position:center 40%; }
+.pos-comodoro { object-position:center 62%; }
+.pos-kayama { object-position:58% 46%; }
+.g-rio { object-position:88% 50%; }
+.g-caiaque { object-position:72% 46%; }
+.g-banho { object-position:42% 50%; }
+.g-inscricoes { object-position:46% 50%; }
+.g-peixe { object-position:center 42%; }
 .pos-42 {
   object-position:center 42%;
 }
@@ -2016,7 +2040,7 @@ form.card .btn {
   object-position:center 56%;
 }
 .pos-right {
-  object-position:58% center;
+  object-position:34% center;
 }
 .cta-row {
   display:flex;
