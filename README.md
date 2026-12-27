@@ -20,6 +20,7 @@ Prévias de landing pages e sites criados por Mateus Leite, publicadas no GitHub
 
 - Aquaventuras Park: https://mateuzl.github.io/previews/projetos/aquaventuras-park/
 - Refrigeração Pantanal: https://mateuzl.github.io/previews/projetos/refrigeracao-pantanal/
+- Fazenda Piana: https://mateuzl.github.io/previews/projetos/fazenda-piana/
 
 ## Atenção
 
