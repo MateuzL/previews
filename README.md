@@ -18,6 +18,9 @@ Prévias de landing pages e sites criados por Mateus Leite, publicadas no GitHub
 - Clínica Psiquê Corumbá: https://mateuzl.github.io/previews/projetos/clinica-psique-corumba/
 - Balneário Iracema: https://mateuzl.github.io/previews/projetos/balneario-iracema/
 
+- Aquaventuras Park: https://mateuzl.github.io/previews/projetos/aquaventuras-park/
+- Refrigeração Pantanal: https://mateuzl.github.io/previews/projetos/refrigeracao-pantanal/
+
 ## Atenção
 
 - Repositório público: código e imagens ficam visíveis para qualquer pessoa. Antes/depois de pacientes ainda dependem de autorização das clínicas.
