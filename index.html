@@ -213,7 +213,7 @@
     background:linear-gradient(var(--navy-2),var(--navy-2)) left bottom/.0% 2px no-repeat;
     padding-bottom:3px;animation:lede-line 1s var(--ease) 1.05s forwards}
   @keyframes lede-line{to{background-size:100% 2px}}
-  /* 6 sites mais bonitos na capa, em grade editorial 3×2 com a coluna
+  /* 6 sites na capa, em grade editorial 3×2 com a coluna
      do meio deslocada: cada card é um site, rotulado pelo nome real
      do projeto + segmento, e abre a prévia daquele site.
      Animação: entrada em cascata, flutuação suave desencontrada,
@@ -796,6 +796,43 @@
     .sec-divider{width:calc(100% - 32px)}
   }
 
+
+  /* ============ animação do mouse: losango da logo seguindo o cursor ============
+     Ponto em losango gira conforme anda, anel em losango vem atrás com
+     atraso suave, brilho azul acompanha e faíscas em losango marcam o
+     caminho. Só com mouse de verdade (JS cria os elementos); no toque
+     e em prefers-reduced-motion nada aparece. */
+  .cursor-glow,.cursor-ring,.cursor-dot,.cursor-spark{
+    position:fixed;left:0;top:0;pointer-events:none;opacity:0}
+  .cursor-glow{z-index:1;width:540px;height:540px;border-radius:50%;
+    background:radial-gradient(circle,rgba(61,111,196,.20),rgba(33,72,143,.08) 42%,transparent 68%);
+    transition:opacity .6s var(--ease-soft);will-change:transform}
+  .cursor-ring{z-index:130;width:38px;height:38px;border-radius:10px;
+    border:1.5px solid rgba(126,166,230,.85);
+    box-shadow:0 0 18px rgba(126,166,230,.35),inset 0 0 12px rgba(126,166,230,.14);
+    transition:opacity .35s var(--ease-soft),background .3s,border-color .3s;
+    will-change:transform}
+  .cursor-dot{z-index:131;width:8px;height:8px;border-radius:2px;background:var(--paper);
+    box-shadow:0 0 10px rgba(215,230,255,.9);
+    transition:opacity .35s var(--ease-soft),background .3s;will-change:transform}
+  .cursor-spark{z-index:129;width:6px;height:6px;border-radius:1.5px;
+    background:var(--navy-2);opacity:.85;
+    animation:cursor-spark .72s var(--ease-soft) forwards}
+  @keyframes cursor-spark{
+    from{opacity:.85;transform:translate(-50%,-50%) rotate(45deg) scale(1)}
+    to{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,14px)))
+      rotate(225deg) scale(.25)}}
+  body.cursor-on .cursor-glow{opacity:1}
+  body.cursor-on .cursor-ring,body.cursor-on .cursor-dot{opacity:1}
+  body.cursor-on.cursor-hover .cursor-ring{background:rgba(61,111,196,.16);
+    border-color:rgba(215,230,255,.95)}
+  body.cursor-on.cursor-hover .cursor-dot{background:var(--navy-2)}
+  body.cursor-on.cursor-text .cursor-ring,body.cursor-on.cursor-text .cursor-dot{opacity:0}
+  @media (hover:hover) and (pointer:fine){
+    body.cursor-on,body.cursor-on a,body.cursor-on button,body.cursor-on label{cursor:none}
+    body.cursor-on input,body.cursor-on textarea,body.cursor-on select{cursor:text}
+  }
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .kinetic-sway,.hero-label,.hero-lede,.hero-lede strong:last-child,.hero-ctas,
@@ -816,7 +853,7 @@
     .diff-item{opacity:1}
     .q-estimate.on{animation:none}
     .reveal.pre,.reveal[data-anim].pre{opacity:1;transform:none;filter:none}
-    #scrollProgress{display:none}
+    #scrollProgress,.cursor-glow,.cursor-ring,.cursor-dot,.cursor-spark{display:none}
     .sec-divider{--sdp:.5}
     .diff-item{transform:none}
     .mani-text.scrub .mw{transform:none;filter:none}
@@ -949,7 +986,7 @@
     .menu-btn{width:40px;height:40px}
   }
   @media print{
-    nav,.wa-float,.sc-rail,.sc-controls,.hero-ctas,.q-send,.grain,.bg-fx,.ticker-wrap{display:none !important}
+    nav,.wa-float,.sc-rail,.sc-controls,.hero-ctas,.q-send,.grain,.bg-fx,.ticker-wrap,.cursor-glow,.cursor-ring,.cursor-dot,.cursor-spark{display:none !important}
     section{padding:28px 0}
     .reveal,.reveal.pre{opacity:1 !important;transform:none !important;filter:none !important}
     .sec-divider,#scrollProgress{display:none !important}
@@ -1023,18 +1060,18 @@
     </div>
     <p class="hero-lede"><strong>Landing pages, sites e vídeos</strong> que colocam sua empresa no Google e transformam visita em <strong>pedido no WhatsApp</strong>.</p>
 
-    <p class="cat-label mono">Projetos mais bonitos <b>◆</b> toque para abrir a prévia</p>
+    <p class="cat-label mono">Conheça alguns projetos <b>◆</b> toque para abrir a prévia</p>
     <div class="cat-row">
       <a class="cat-card" style="--ci:0" href="https://mateuzl.github.io/previews/projetos/clinica-maiara-almeida/" target="_blank" rel="noopener" aria-label="Abrir a prévia do site da Clínica Maiara Almeida">
-        <span class="cat-media"><img loading="lazy" decoding="async" src="assets/asset-694a515c2c140c6d.webp" srcset="assets/asset-694a515c2c140c6d.webp 960w, assets/asset-423d8980da123866.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia da Clínica Maiara Almeida" width="1920" height="1006" decoding="async" fetchpriority="high" style="object-position:50% 0%"></span>
+        <span class="cat-media"><img loading="lazy" src="assets/asset-694a515c2c140c6d.webp" srcset="assets/asset-694a515c2c140c6d.webp 960w, assets/asset-423d8980da123866.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia da Clínica Maiara Almeida" width="1920" height="1006" decoding="async" fetchpriority="high" style="object-position:50% 0%"></span>
         <span class="cat-foot"><span><span class="cat-name">Clínica Maiara Almeida</span><span class="cat-seg">Site · Harmonização</span></span><span class="arr" aria-hidden="true">↗</span></span>
       </a>
       <a class="cat-card" style="--ci:1" href="https://mateuzl.github.io/previews/projetos/aquaventuras-park/" target="_blank" rel="noopener" aria-label="Abrir a prévia do site do Aquaventuras Park">
-        <span class="cat-media"><img loading="lazy" decoding="async" src="assets/asset-a171a17654d1af79.webp" srcset="assets/asset-a171a17654d1af79.webp 960w, assets/asset-ec723af5e2fcfb4c.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia do Aquaventuras Park" width="1920" height="1006" decoding="async" style="object-position:50% 0%"></span>
+        <span class="cat-media"><img loading="lazy" src="assets/asset-a171a17654d1af79.webp" srcset="assets/asset-a171a17654d1af79.webp 960w, assets/asset-ec723af5e2fcfb4c.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia do Aquaventuras Park" width="1920" height="1006" decoding="async" style="object-position:50% 0%"></span>
         <span class="cat-foot"><span><span class="cat-name">Aquaventuras Park</span><span class="cat-seg">Site · Parque aquático</span></span><span class="arr" aria-hidden="true">↗</span></span>
       </a>
       <a class="cat-card" style="--ci:2" href="https://mateuzl.github.io/previews/projetos/balneario-iracema/" target="_blank" rel="noopener" aria-label="Abrir a prévia do site do Balneário Iracema">
-        <span class="cat-media"><img loading="lazy" decoding="async" src="assets/asset-312be78cecb824c2.webp" srcset="assets/asset-312be78cecb824c2.webp 960w, assets/asset-55039a3a98c7dd17.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia do Balneário Iracema" width="1920" height="1006" decoding="async" style="object-position:50% 0%"></span>
+        <span class="cat-media"><img loading="lazy" src="assets/asset-312be78cecb824c2.webp" srcset="assets/asset-312be78cecb824c2.webp 960w, assets/asset-55039a3a98c7dd17.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia do Balneário Iracema" width="1920" height="1006" decoding="async" style="object-position:50% 0%"></span>
         <span class="cat-foot"><span><span class="cat-name">Balneário Iracema</span><span class="cat-seg">Site · Balneário</span></span><span class="arr" aria-hidden="true">↗</span></span>
       </a>
       <a class="cat-card" style="--ci:3" href="https://mateuzl.github.io/previews/projetos/fazenda-piana/" target="_blank" rel="noopener" aria-label="Abrir a prévia do site da Fazenda Piana">
@@ -1069,11 +1106,11 @@
   <div class="wrap">
     <div class="center reveal" data-anim="zoom">
       <p class="mono" style="color:var(--muted)"><b style="color:var(--navy-2)">01</b> ◆ Portfólio</p>
-      <h2 class="poster" style="margin-top:24px">Projetos em destaque</h2>
+      <h2 class="poster" style="margin-top:24px">Conheça os projetos</h2>
       <p class="sec-sub">A capa de cada projeto é a página inicial dele, em Full HD. Toque em um card para abrir a prévia completa.</p>
     </div>
 
-    <div class="showcase reveal" data-anim="media" data-delay="120" id="showcase" role="region" aria-roledescription="carrossel" aria-label="Projetos em destaque">
+    <div class="showcase reveal" data-anim="media" data-delay="120" id="showcase" role="region" aria-roledescription="carrossel" aria-label="Conheça os projetos">
       <div class="sc-info">
         <span class="sc-cat" id="scCat">Estética · Prévia</span>
         <h3 class="sc-title" id="scTitle"><span id="scTitleText">Clínica Maristela Alberto</span></h3>
@@ -1579,6 +1616,93 @@
         card.style.setProperty('--tx', '0deg');
         card.style.setProperty('--ty', '0deg');
       });
+    });
+  }
+
+
+  /* ============ animação do mouse: losango seguindo o cursor ============
+     Ponto rápido + anel com atraso (lerp), os dois girando conforme a
+     distância percorrida; brilho azul acompanha devagar e faíscas em
+     losango ficam pelo caminho. Sobre links/botões o anel abre; em
+     campos de texto ele some e volta o cursor de digitar. */
+  if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var cGlow = document.createElement('div'); cGlow.className = 'cursor-glow';
+    var cRing = document.createElement('div'); cRing.className = 'cursor-ring';
+    var cDot = document.createElement('div'); cDot.className = 'cursor-dot';
+    cGlow.setAttribute('aria-hidden', 'true');
+    cRing.setAttribute('aria-hidden', 'true');
+    cDot.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cGlow);
+    document.body.appendChild(cRing);
+    document.body.appendChild(cDot);
+
+    var mx = -100, my = -100;              /* posição real do mouse */
+    var dx = -100, dy = -100;              /* ponto (rápido) */
+    var rx2 = -100, ry2 = -100;            /* anel (atrasado) */
+    var gx = -100, gy = -100;              /* brilho (bem atrasado) */
+    var angle = 45, ringScale = 1, ringTarget = 1;
+    var cRaf = null, lastSpark = 0, sparkX = -100, sparkY = -100, sparks = 0;
+
+    function cursorStep() {
+      dx += (mx - dx) * 0.42; dy += (my - dy) * 0.42;
+      rx2 += (mx - rx2) * 0.16; ry2 += (my - ry2) * 0.16;
+      gx += (mx - gx) * 0.055; gy += (my - gy) * 0.055;
+      ringScale += (ringTarget - ringScale) * 0.18;
+      cDot.style.transform = 'translate(' + (dx - 4) + 'px,' + (dy - 4) + 'px) rotate(' + angle + 'deg)';
+      cRing.style.transform = 'translate(' + (rx2 - 19) + 'px,' + (ry2 - 19) + 'px) rotate(' + (-angle * 0.55) + 'deg) scale(' + ringScale.toFixed(3) + ')';
+      cGlow.style.transform = 'translate(' + (gx - 270) + 'px,' + (gy - 270) + 'px)';
+      var settled = Math.abs(mx - rx2) < 0.4 && Math.abs(my - ry2) < 0.4 &&
+        Math.abs(mx - gx) < 1.5 && Math.abs(my - gy) < 1.5 &&
+        Math.abs(ringTarget - ringScale) < 0.01;
+      cRaf = settled ? null : requestAnimationFrame(cursorStep);
+    }
+    function cursorWake() { if (!cRaf) cRaf = requestAnimationFrame(cursorStep); }
+
+    function spawnSpark(x, y) {
+      if (sparks > 26) return;
+      var sp = document.createElement('span');
+      sp.className = 'cursor-spark';
+      sp.setAttribute('aria-hidden', 'true');
+      sp.style.left = x + 'px'; sp.style.top = y + 'px';
+      sp.style.setProperty('--dx', ((Math.random() * 26) - 13).toFixed(1) + 'px');
+      sp.style.setProperty('--dy', (10 + Math.random() * 16).toFixed(1) + 'px');
+      sparks++;
+      sp.addEventListener('animationend', function () { sparks--; sp.remove(); });
+      document.body.appendChild(sp);
+    }
+
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var first = !document.body.classList.contains('cursor-on');
+      var dist = Math.hypot(e.clientX - mx, e.clientY - my);
+      mx = e.clientX; my = e.clientY;
+      if (first) { dx = rx2 = gx = mx; dy = ry2 = gy = my; }
+      angle += Math.min(dist, 60) * 0.9;   /* gira conforme anda */
+      document.body.classList.add('cursor-on');
+      var t = e.target;
+      var isText = t.closest && t.closest('input, textarea, select');
+      var isHover = t.closest && t.closest('a, button, label, .q-chip, [role="button"]');
+      document.body.classList.toggle('cursor-text', !!isText);
+      document.body.classList.toggle('cursor-hover', !!isHover && !isText);
+      ringTarget = isHover && !isText ? 1.65 : 1;
+      var now = performance.now();
+      if (!isText && now - lastSpark > 55 &&
+          Math.hypot(mx - sparkX, my - sparkY) > 22) {
+        lastSpark = now; sparkX = mx; sparkY = my;
+        spawnSpark(mx, my);
+      }
+      cursorWake();
+    }, { passive: true });
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse') { ringTarget = 0.72; cursorWake(); }
+    }, { passive: true });
+    document.addEventListener('pointerup', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      ringTarget = document.body.classList.contains('cursor-hover') ? 1.65 : 1;
+      cursorWake();
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () {
+      document.body.classList.remove('cursor-on', 'cursor-hover', 'cursor-text');
     });
   }
 
