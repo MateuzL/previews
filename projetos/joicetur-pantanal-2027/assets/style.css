@@ -2135,3 +2135,65 @@ form.card .btn {
     transform:rotate(45deg);
   }
 }
+
+/* seletor de idiomas PT · EN · ES (cabeçalho) */ .lang-switch {
+  display:flex;
+  flex:0 0 auto;
+  gap:2px;
+  padding:4px;
+  border-radius:999px;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.38);
+  backdrop-filter:blur(6px);
+}
+.lang-switch button {
+  border:0;
+  background:transparent;
+  color:rgba(255,255,255,.88);
+  font-family:var(--btn);
+  font-weight:800;
+  font-size:.78rem;
+  letter-spacing:.07em;
+  min-width:42px;
+  min-height:38px;
+  padding:.45rem .65rem;
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .3s,color .3s,transform .3s;
+}
+.lang-switch button:hover {
+  color:#fff;
+  background:rgba(255,255,255,.16);
+}
+.lang-switch button.on {
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:#3a2403;
+  box-shadow:0 8px 20px rgba(217,154,43,.4);
+}
+.lang-switch button:active {
+  transform:scale(.95);
+}
+@media(max-width:1180px) {
+  .menu {
+    gap:1.05rem;
+  }
+  .nav .btn {
+    padding:.65rem 1.05rem;
+  }
+}
+@media(max-width:1040px) {
+  .nav .btn {
+    display:none;
+  }
+}
+@media(max-width:560px) {
+  .lang-switch button {
+    min-width:38px;
+    min-height:36px;
+    padding:.4rem .5rem;
+    font-size:.74rem;
+  }
+  .nav {
+    gap:.55rem;
+  }
+}
