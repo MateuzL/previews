@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0e14">
-<meta name="description" content="Portfólio de Mateus Leite, desenvolvedor web: landing pages, sites institucionais, vídeos motion e SEO para empresas de todo o Brasil, com atendimento online. Chama no WhatsApp.">
+<meta name="description" content="Portfólio de Mateus Leite, desenvolvedor web: landing pages, sites institucionais, vídeos motion, SEO e manutenção mensal para empresas de todo o Brasil, com atendimento online. Chama no WhatsApp.">
 <meta name="author" content="Mateus Leite">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mateuzleite.desenvolvedorcb.com.br/">
@@ -27,8 +27,8 @@
 <meta name="twitter:image:alt" content="Página inicial da prévia da Clínica Maristela Alberto, projeto do portfólio de Mateus Leite">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Person","@id":"https://mateuzleite.desenvolvedorcb.com.br/#mateus","name":"Mateus Leite","jobTitle":"Desenvolvedor web","url":"https://mateuzleite.desenvolvedorcb.com.br/","email":"mateuzl.dev02@outlook.com","telephone":"+55-11-95816-1406","image":"https://mateuzleite.desenvolvedorcb.com.br/assets/mateus-hq-sobre-960.jpg","sameAs":["https://github.com/MateuzL","https://br.linkedin.com/in/mateuzleite","https://www.instagram.com/mateuz_leite"],"knowsAbout":["Landing pages","Sites institucionais","Vídeos motion","SEO"]},
-{"@type":"ProfessionalService","@id":"https://mateuzleite.desenvolvedorcb.com.br/#servico","name":"Mateus Leite — Sites que vendem","slogan":"Presença digital que converte","url":"https://mateuzleite.desenvolvedorcb.com.br/","email":"mateuzl.dev02@outlook.com","telephone":"+55-11-95816-1406","founder":{"@id":"https://mateuzleite.desenvolvedorcb.com.br/#mateus"},"areaServed":{"@type":"Country","name":"Brasil"},"availableLanguage":"pt-BR","makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Landing pages"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sites institucionais"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Vídeos motion"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"SEO e auditoria"}}]},
+{"@type":"Person","@id":"https://mateuzleite.desenvolvedorcb.com.br/#mateus","name":"Mateus Leite","jobTitle":"Desenvolvedor web","url":"https://mateuzleite.desenvolvedorcb.com.br/","email":"mateuzl.dev02@outlook.com","telephone":"+55-11-95816-1406","image":"https://mateuzleite.desenvolvedorcb.com.br/assets/mateus-hq-sobre-960.jpg","sameAs":["https://github.com/MateuzL","https://br.linkedin.com/in/mateuzleite","https://www.instagram.com/mateuz_leite"],"knowsAbout":["Landing pages","Sites institucionais","Vídeos motion","SEO","Manutenção de sites"]},
+{"@type":"ProfessionalService","@id":"https://mateuzleite.desenvolvedorcb.com.br/#servico","name":"Mateus Leite — Sites que vendem","slogan":"Presença digital que converte","url":"https://mateuzleite.desenvolvedorcb.com.br/","email":"mateuzl.dev02@outlook.com","telephone":"+55-11-95816-1406","founder":{"@id":"https://mateuzleite.desenvolvedorcb.com.br/#mateus"},"areaServed":{"@type":"Country","name":"Brasil"},"availableLanguage":"pt-BR","makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Landing pages"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sites institucionais"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Vídeos motion"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"SEO e auditoria"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Manutenção mensal de sites"}}]},
 {"@type":"WebSite","@id":"https://mateuzleite.desenvolvedorcb.com.br/#site","url":"https://mateuzleite.desenvolvedorcb.com.br/","name":"Mateus Leite — Portfólio","inLanguage":"pt-BR","author":{"@id":"https://mateuzleite.desenvolvedorcb.com.br/#mateus"}}
 ]}
 </script>
@@ -454,6 +454,30 @@
     transition:transform .45s var(--ease)}
   .proj-cta:hover .go i{transform:rotate(45deg)}
   .projects-note{margin-top:26px;color:var(--muted);font-size:13.5px}
+  /* filtros por segmento da grade de projetos */
+  .proj-filters{margin-top:72px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+  .pf-label{color:var(--muted)}
+  .pf-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .pf-chip{cursor:pointer;border:1.5px solid var(--line);border-radius:999px;
+    padding:11px 19px;background:rgba(16,20,29,.78);color:var(--paper);
+    font:inherit;font-size:14.5px;font-weight:600;
+    transition:border-color .3s,background .3s,color .3s,transform .4s var(--ease)}
+  .pf-chip b{color:var(--navy-2);font-weight:700;margin-left:5px}
+  .pf-chip:hover{border-color:rgba(126,166,230,.65);transform:translateY(-2px)}
+  .pf-chip.on{border-color:var(--navy);background:var(--navy);color:#fff}
+  .pf-chip.on b{color:#bcd4fb}
+  .pf-count{color:var(--muted);font-size:13.5px;margin-left:auto}
+  .proj-grid{margin-top:26px}
+  .proj-card.pf-hide{display:none}
+  .proj-card.pf-in{animation:pf-in .55s var(--ease) both}
+  @keyframes pf-in{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+  /* filtrando, some o deslocamento alternado da grade cheia */
+  @media (min-width:1021px){
+    .proj-grid.filtered{padding-bottom:0}
+    .proj-grid.filtered>*:nth-child(3n+2){transform:none}
+    .proj-grid.filtered>*:nth-child(3n+2):hover{transform:translateY(-8px)}
+  }
+
 
   /* ============ manifesto scrub ============ */
   .manifesto{padding:96px 0 60px}
@@ -478,28 +502,29 @@
   .svc-card:nth-child(1){background:linear-gradient(150deg,#182238,#10141d 70%)}
   .svc-card:nth-child(2){background:linear-gradient(150deg,#1d2c4e,#121826 70%)}
   .svc-card:nth-child(3){background:linear-gradient(150deg,#243a68,#141c30 70%)}
-  .svc-card:nth-child(4){background:var(--paper);color:var(--ink)}
+  .svc-card:nth-child(4){background:linear-gradient(150deg,#2b4476,#16203a 70%)}
+  .svc-card:nth-child(5){background:var(--paper);color:var(--ink)}
   .svc-body{padding:clamp(30px,4.4vw,56px);display:flex;flex-direction:column}
   .svc-top{display:flex;align-items:center;justify-content:flex-end;gap:16px}
   .svc-tag{font-family:"Caveat",cursive;font-weight:700;font-size:27px;line-height:1;
     color:var(--navy-2);transform:rotate(-2deg)}
-  .svc-card:nth-child(4) .svc-tag{color:var(--navy)}
+  .svc-card:nth-child(5) .svc-tag{color:var(--navy)}
   .svc-body h3{font-size:clamp(38px,4.8vw,62px);font-weight:800;letter-spacing:-.035em;
     line-height:1;margin-top:26px}
   .svc-body>p{color:var(--muted);font-size:16.5px;margin-top:18px;max-width:44ch}
-  .svc-card:nth-child(4) .svc-body>p{color:var(--muted-d)}
+  .svc-card:nth-child(5) .svc-body>p{color:var(--muted-d)}
   .svc-body ul{list-style:none;margin-top:26px;display:grid;gap:11px}
   .svc-body li{position:relative;padding-left:28px;font-size:15px;font-weight:500}
   .svc-body li::before{content:"◆";position:absolute;left:0;top:1px;
     color:var(--navy-2);font-size:11px}
-  .svc-card:nth-child(4) .svc-body li::before{color:var(--navy)}
+  .svc-card:nth-child(5) .svc-body li::before{color:var(--navy)}
   .svc-actions{margin-top:auto;padding-top:36px;display:flex;flex-wrap:wrap;
     align-items:center;gap:16px 28px}
-  .svc-card:nth-child(4) .link-mono{color:var(--ink);border-bottom-color:var(--navy)}
+  .svc-card:nth-child(5) .link-mono{color:var(--ink);border-bottom-color:var(--navy)}
   .svc-media{position:relative;overflow:hidden;background:var(--bg-3);aspect-ratio:1920/1006;
     align-self:center;margin:30px 30px 30px 0;border-radius:18px;
     border:1px solid var(--line);box-shadow:0 30px 56px -28px rgba(0,0,0,.8)}
-  .svc-card:nth-child(4) .svc-media{border-color:var(--line-d)}
+  .svc-card:nth-child(5) .svc-media{border-color:var(--line-d)}
   .svc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
     transition:transform 1.2s var(--ease)}
   .svc-card:hover .svc-media img{transform:scale(1.045)}
@@ -623,15 +648,6 @@
   .q-chip:hover span{border-color:rgba(126,166,230,.65);transform:translateY(-2px)}
   .q-chip input:checked + span{border-color:var(--navy);background:var(--navy);color:#fff}
   .q-chip input:focus-visible + span{outline:2px solid var(--navy-2);outline-offset:3px}
-  .q-estimate{display:none;margin-top:22px;background:var(--ink);border:1px solid var(--line);
-    border-radius:16px;padding:17px 21px}
-  .q-estimate.on{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;
-    animation:q-in .5s var(--ease) both}
-  @keyframes q-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  .q-estimate small{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;
-    letter-spacing:.2em;text-transform:uppercase;color:var(--navy-2)}
-  .q-estimate b{font-size:clamp(26px,3.2vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
-  .q-estimate p{flex-basis:100%;font-size:13px;color:var(--muted)}
   .q-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
   .q-field input{width:100%;background:var(--bg-2);border:1.5px solid var(--line);
     border-radius:14px;color:var(--paper);font:inherit;font-size:15.5px;padding:15px 17px;
@@ -851,7 +867,7 @@
     .steps.tl-init .step:not(.on) .step-card{opacity:1;transform:none}
     .mani-text.scrub .mw{opacity:1}
     .diff-item{opacity:1}
-    .q-estimate.on{animation:none}
+    .proj-card.pf-in{animation:none}
     .reveal.pre,.reveal[data-anim].pre{opacity:1;transform:none;filter:none}
     #scrollProgress,.cursor-glow,.cursor-ring,.cursor-dot,.cursor-spark{display:none}
     .sec-divider{--sdp:.5}
@@ -1058,32 +1074,32 @@
       </div>
       <img class="hero-diamond" src="assets/asset-3fb38052d1a3c89e.svg" alt="" width="457" height="473">
     </div>
-    <p class="hero-lede"><strong>Landing pages, sites e vídeos</strong> que colocam sua empresa no Google e transformam visita em <strong>pedido no WhatsApp</strong>.</p>
+    <p class="hero-lede"><strong>Sites profissionais</strong> que valorizam sua empresa e facilitam a chegada de novos clientes — preparados para serem encontrados no Google, com contato direto pelo <strong>WhatsApp</strong>.</p>
 
     <p class="cat-label mono">Conheça alguns projetos <b>◆</b> toque para abrir a prévia</p>
     <div class="cat-row">
       <a class="cat-card" style="--ci:0" href="https://mateuzl.github.io/previews/projetos/clinica-maiara-almeida/" target="_blank" rel="noopener" aria-label="Abrir a prévia do site da Clínica Maiara Almeida">
-        <span class="cat-media"><img loading="lazy" src="assets/asset-694a515c2c140c6d.webp" srcset="assets/asset-694a515c2c140c6d.webp 960w, assets/asset-423d8980da123866.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia da Clínica Maiara Almeida" width="1920" height="1006" decoding="async" fetchpriority="high" style="object-position:50% 0%"></span>
+        <span class="cat-media"><img src="assets/asset-694a515c2c140c6d.webp" srcset="assets/asset-0af311ab55274312.webp 640w, assets/asset-694a515c2c140c6d.webp 960w, assets/asset-423d8980da123866.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia da Clínica Maiara Almeida" width="1920" height="1006" decoding="async" fetchpriority="high" style="object-position:50% 0%"></span>
         <span class="cat-foot"><span><span class="cat-name">Clínica Maiara Almeida</span><span class="cat-seg">Site · Harmonização</span></span><span class="arr" aria-hidden="true">↗</span></span>
       </a>
       <a class="cat-card" style="--ci:1" href="https://mateuzl.github.io/previews/projetos/aquaventuras-park/" target="_blank" rel="noopener" aria-label="Abrir a prévia do site do Aquaventuras Park">
-        <span class="cat-media"><img loading="lazy" src="assets/asset-a171a17654d1af79.webp" srcset="assets/asset-a171a17654d1af79.webp 960w, assets/asset-ec723af5e2fcfb4c.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia do Aquaventuras Park" width="1920" height="1006" decoding="async" style="object-position:50% 0%"></span>
+        <span class="cat-media"><img src="assets/asset-a171a17654d1af79.webp" srcset="assets/asset-0993ba74d73da899.webp 640w, assets/asset-a171a17654d1af79.webp 960w, assets/asset-ec723af5e2fcfb4c.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia do Aquaventuras Park" width="1920" height="1006" decoding="async" style="object-position:50% 0%"></span>
         <span class="cat-foot"><span><span class="cat-name">Aquaventuras Park</span><span class="cat-seg">Site · Parque aquático</span></span><span class="arr" aria-hidden="true">↗</span></span>
       </a>
       <a class="cat-card" style="--ci:2" href="https://mateuzl.github.io/previews/projetos/balneario-iracema/" target="_blank" rel="noopener" aria-label="Abrir a prévia do site do Balneário Iracema">
-        <span class="cat-media"><img loading="lazy" src="assets/asset-312be78cecb824c2.webp" srcset="assets/asset-312be78cecb824c2.webp 960w, assets/asset-55039a3a98c7dd17.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia do Balneário Iracema" width="1920" height="1006" decoding="async" style="object-position:50% 0%"></span>
+        <span class="cat-media"><img src="assets/asset-312be78cecb824c2.webp" srcset="assets/asset-f4d94257e3b11686.webp 640w, assets/asset-312be78cecb824c2.webp 960w, assets/asset-55039a3a98c7dd17.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia do Balneário Iracema" width="1920" height="1006" decoding="async" style="object-position:50% 0%"></span>
         <span class="cat-foot"><span><span class="cat-name">Balneário Iracema</span><span class="cat-seg">Site · Balneário</span></span><span class="arr" aria-hidden="true">↗</span></span>
       </a>
       <a class="cat-card" style="--ci:3" href="https://mateuzl.github.io/previews/projetos/fazenda-piana/" target="_blank" rel="noopener" aria-label="Abrir a prévia do site da Fazenda Piana">
-        <span class="cat-media"><img src="assets/asset-afaba5d51487881d.webp" srcset="assets/asset-afaba5d51487881d.webp 960w, assets/asset-2ecf09f742b582c4.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia da Fazenda Piana" width="1920" height="1006" decoding="async" loading="lazy" style="object-position:50% 0%"></span>
+        <span class="cat-media"><img src="assets/asset-afaba5d51487881d.webp" srcset="assets/asset-0eed2a8153ea0a87.webp 640w, assets/asset-afaba5d51487881d.webp 960w, assets/asset-2ecf09f742b582c4.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia da Fazenda Piana" width="1920" height="1006" decoding="async" loading="lazy" style="object-position:50% 0%"></span>
         <span class="cat-foot"><span><span class="cat-name">Fazenda Piana</span><span class="cat-seg">Site · Turismo rural</span></span><span class="arr" aria-hidden="true">↗</span></span>
       </a>
       <a class="cat-card" style="--ci:4" href="https://mateuzl.github.io/previews/projetos/gsolar-energia-solar/" target="_blank" rel="noopener" aria-label="Abrir a prévia do site da GSolar Energia Solar">
-        <span class="cat-media"><img src="assets/asset-df6fabf9575e6cb5.webp" srcset="assets/asset-df6fabf9575e6cb5.webp 960w, assets/asset-7c0332336e5e3773.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia da GSolar Energia Solar" width="1920" height="1006" decoding="async" loading="lazy" style="object-position:50% 0%"></span>
+        <span class="cat-media"><img src="assets/asset-df6fabf9575e6cb5.webp" srcset="assets/asset-a4d030619ab5e1aa.webp 640w, assets/asset-df6fabf9575e6cb5.webp 960w, assets/asset-7c0332336e5e3773.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia da GSolar Energia Solar" width="1920" height="1006" decoding="async" loading="lazy" style="object-position:50% 0%"></span>
         <span class="cat-foot"><span><span class="cat-name">GSolar Energia Solar</span><span class="cat-seg">Site · Energia solar</span></span><span class="arr" aria-hidden="true">↗</span></span>
       </a>
       <a class="cat-card" style="--ci:5" href="https://mateuzl.github.io/previews/projetos/joicetur-pantanal-2027/" target="_blank" rel="noopener" aria-label="Abrir a prévia do site da Joicetur Pantanal 2027">
-        <span class="cat-media"><img src="assets/asset-6ae218d306532ebc.webp" srcset="assets/asset-6ae218d306532ebc.webp 960w, assets/asset-9009a6936ed07576.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia da Joicetur Pantanal 2027" width="1920" height="1006" decoding="async" loading="lazy" style="object-position:50% 0%"></span>
+        <span class="cat-media"><img src="assets/asset-6ae218d306532ebc.webp" srcset="assets/asset-75fe8be1593d678c.webp 640w, assets/asset-6ae218d306532ebc.webp 960w, assets/asset-9009a6936ed07576.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia da Joicetur Pantanal 2027" width="1920" height="1006" decoding="async" loading="lazy" style="object-position:50% 0%"></span>
         <span class="cat-foot"><span><span class="cat-name">Joicetur Pantanal 2027</span><span class="cat-seg">Site · Pantanal</span></span><span class="arr" aria-hidden="true">↗</span></span>
       </a>
     </div>
@@ -1097,7 +1113,7 @@
 
 <div class="ticker-wrap"><div class="ticker" aria-hidden="true">
   <div class="ticker-track" id="tickerTrack">
-    <span>Landing pages</span><i>◆</i><span>Sites institucionais</span><i>◆</i><span>Vídeo motion</span><i>◆</i><span>SEO</span><i>◆</i><span>Atendimento online</span><i>◆</i>
+    <span>Landing pages</span><i>◆</i><span>Sites institucionais</span><i>◆</i><span>Vídeo motion</span><i>◆</i><span>SEO</span><i>◆</i><span>Manutenção mensal</span><i>◆</i><span>Atendimento online</span><i>◆</i>
   </div>
 </div></div>
 
@@ -1116,7 +1132,7 @@
         <h3 class="sc-title" id="scTitle"><span id="scTitleText">Clínica Maristela Alberto</span></h3>
         <p class="sc-desc" id="scDesc">Landing page de estética facial e corporal, com procedimentos, resultados e agendamento pelo WhatsApp.</p>
         <div class="sc-actions">
-          <a class="btn btn-navy" id="scLink" href="https://mateuzl.github.io/previews/projetos/clinica-maristela-alberto/" target="_blank" rel="noopener">Ver prévia completa <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn btn-navy" id="scLink" href="https://mateuzl.github.io/previews/projetos/clinica-maristela-alberto/" target="_blank" rel="noopener" aria-label="Ver a prévia completa da Clínica Maristela Alberto">Ver prévia completa <span class="arr" aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="sc-stage">
@@ -1143,6 +1159,16 @@
       </div>
     </div>
 
+    <div class="proj-filters reveal" data-anim="up">
+      <span class="pf-label mono" id="pfLabel">Filtrar por segmento</span>
+      <div class="pf-chips" role="group" aria-labelledby="pfLabel">
+        <button class="pf-chip on" type="button" data-filter="todos" aria-pressed="true">Todos <b>13</b></button>
+        <button class="pf-chip" type="button" data-filter="saude" aria-pressed="false">Saúde e estética <b>6</b></button>
+        <button class="pf-chip" type="button" data-filter="turismo" aria-pressed="false">Turismo e lazer <b>5</b></button>
+        <button class="pf-chip" type="button" data-filter="servicos" aria-pressed="false">Serviços e comércio <b>2</b></button>
+      </div>
+      <p class="pf-count" id="pfCount" aria-live="polite">Mostrando os 13 projetos.</p>
+    </div>
     <div class="proj-grid" id="projGrid"></div>
     <noscript><ul class="projects-note" style="list-style:none;display:grid;gap:10px">
       <li><a href="https://mateuzl.github.io/previews/projetos/clinica-maristela-alberto/">Clínica Maristela Alberto — prévia</a></li>
@@ -1179,7 +1205,7 @@
   <div class="wrap">
     <div class="sec-tag mono reveal" data-anim="left"><b>02</b> Serviços</div>
     <h2 class="poster reveal" data-delay="110">O que você<br>busca <em>hoje?</em></h2>
-    <p class="sec-sub reveal" data-delay="220">Quatro frentes, direto ao ponto. Escolha uma e peça o orçamento já com o tipo selecionado.</p>
+    <p class="sec-sub reveal" data-delay="220">Cinco frentes, direto ao ponto — inclusive manutenção para quem já tem site. Escolha uma e peça o orçamento já com o tipo selecionado.</p>
 
     <div class="svc-stack">
       <article class="svc-card" style="--si:0">
@@ -1194,10 +1220,10 @@
           </ul>
           <div class="svc-actions">
             <a class="btn btn-paper" href="#orcamento" data-tipo="uma landing page">Pedir orçamento <span class="arr" aria-hidden="true">↗</span></a>
-            <a class="link-mono" href="https://mateuzl.github.io/previews/projetos/clinica-maristela-alberto/" target="_blank" rel="noopener">Ver exemplo <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="link-mono" href="https://mateuzl.github.io/previews/projetos/clinica-maristela-alberto/" target="_blank" rel="noopener" aria-label="Ver o exemplo da Clínica Maristela Alberto">Ver exemplo <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="svc-media reveal" data-anim="media" data-delay="150"><img src="assets/asset-33cbaef501f86e0f.webp" srcset="assets/asset-33cbaef501f86e0f.webp 960w, assets/asset-a812ca351085c6c0.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da Clínica Maristela Alberto" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
+        <div class="svc-media reveal" data-anim="media" data-delay="150"><img src="assets/asset-33cbaef501f86e0f.webp" srcset="assets/asset-204ea57005f63fea.webp 640w, assets/asset-33cbaef501f86e0f.webp 960w, assets/asset-a812ca351085c6c0.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da Clínica Maristela Alberto" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
       </article>
 
       <article class="svc-card" style="--si:1">
@@ -1212,10 +1238,10 @@
           </ul>
           <div class="svc-actions">
             <a class="btn btn-paper" href="#orcamento" data-tipo="um site institucional">Pedir orçamento <span class="arr" aria-hidden="true">↗</span></a>
-            <a class="link-mono" href="https://mateuzl.github.io/previews/projetos/ressignificar-psicologia/" target="_blank" rel="noopener">Ver exemplo <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="link-mono" href="https://mateuzl.github.io/previews/projetos/ressignificar-psicologia/" target="_blank" rel="noopener" aria-label="Ver o exemplo da Ressignificar Psicologia">Ver exemplo <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="svc-media reveal" data-anim="media" data-delay="150"><img src="assets/asset-150b4e19fb78192f.webp" srcset="assets/asset-150b4e19fb78192f.webp 960w, assets/asset-053e9505d3aa7826.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da Ressignificar Psicologia" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
+        <div class="svc-media reveal" data-anim="media" data-delay="150"><img src="assets/asset-150b4e19fb78192f.webp" srcset="assets/asset-6bf8defc6e74410d.webp 640w, assets/asset-150b4e19fb78192f.webp 960w, assets/asset-053e9505d3aa7826.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da Ressignificar Psicologia" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
       </article>
 
       <article class="svc-card" style="--si:2">
@@ -1230,28 +1256,46 @@
           </ul>
           <div class="svc-actions">
             <a class="btn btn-paper" href="#orcamento" data-tipo="um vídeo motion">Pedir orçamento <span class="arr" aria-hidden="true">↗</span></a>
-            <a class="link-mono" href="https://mateuzl.github.io/previews/projetos/joicetur-pantanal-2027/" target="_blank" rel="noopener">Ver exemplo <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="link-mono" href="https://mateuzl.github.io/previews/projetos/joicetur-pantanal-2027/" target="_blank" rel="noopener" aria-label="Ver o exemplo da Joicetur Pantanal 2027">Ver exemplo <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="svc-media reveal" data-anim="media" data-delay="150"><img src="assets/asset-6ae218d306532ebc.webp" srcset="assets/asset-6ae218d306532ebc.webp 960w, assets/asset-9009a6936ed07576.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da Joicetur Pantanal 2027" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
+        <div class="svc-media reveal" data-anim="media" data-delay="150"><img src="assets/asset-6ae218d306532ebc.webp" srcset="assets/asset-75fe8be1593d678c.webp 640w, assets/asset-6ae218d306532ebc.webp 960w, assets/asset-9009a6936ed07576.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da Joicetur Pantanal 2027" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
       </article>
 
       <article class="svc-card" style="--si:3">
         <div class="svc-body reveal" data-anim="left">
           <div class="svc-top"><span class="svc-tag">ser encontrado</span></div>
           <h3>SEO e auditoria</h3>
-          <p>Para o site ser encontrado no Google e abrir rápido no celular.</p>
+          <p>Site preparado para ser encontrado no Google e abrir rápido no celular — melhora as chances de descoberta, sem promessa de primeiro lugar.</p>
           <ul>
             <li>Títulos, descrição e dados da empresa</li>
             <li>Capa bonita ao compartilhar</li>
             <li>HTTPS, velocidade e leitura mobile</li>
           </ul>
           <div class="svc-actions">
-            <a class="btn btn-navy" href="#orcamento" data-tipo="SEO e auditoria">Pedir orçamento <span class="arr" aria-hidden="true">↗</span></a>
-            <a class="link-mono" href="https://mateuzl.github.io/previews/projetos/gsolar-energia-solar/" target="_blank" rel="noopener">Ver exemplo <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn btn-navy" href="https://wa.me/5511958161406?text=Ol%C3%A1%2C%20Mateus!%20Quero%20saber%20sobre%20SEO%20e%20auditoria%20para%20o%20site%20da%20minha%20empresa." target="_blank" rel="noopener">Falar sobre SEO <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="link-mono" href="https://mateuzl.github.io/previews/projetos/gsolar-energia-solar/" target="_blank" rel="noopener" aria-label="Ver o exemplo da GSolar Energia Solar">Ver exemplo <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="svc-media reveal" data-anim="media" data-delay="150"><img src="assets/asset-df6fabf9575e6cb5.webp" srcset="assets/asset-df6fabf9575e6cb5.webp 960w, assets/asset-7c0332336e5e3773.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da GSolar Energia Solar" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
+        <div class="svc-media reveal" data-anim="media" data-delay="150"><img src="assets/asset-df6fabf9575e6cb5.webp" srcset="assets/asset-a4d030619ab5e1aa.webp 640w, assets/asset-df6fabf9575e6cb5.webp 960w, assets/asset-7c0332336e5e3773.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da GSolar Energia Solar" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
+      </article>
+
+      <article class="svc-card" style="--si:4">
+        <div class="svc-body reveal" data-anim="left">
+          <div class="svc-top"><span class="svc-tag">site sempre atualizado</span></div>
+          <h3>Manutenção mensal</h3>
+          <p>Seu site atualizado todo mês, sem você precisar mexer — inclusive se ele não foi feito por mim.</p>
+          <ul>
+            <li>Fotos, textos e preços atualizados</li>
+            <li>Horários, serviços e novidades no ar</li>
+            <li>Suporte direto comigo no WhatsApp</li>
+          </ul>
+          <div class="svc-actions">
+            <a class="btn btn-navy" href="#orcamento" data-tipo="manutenção mensal">Pedir orçamento <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="link-mono" href="https://wa.me/5511958161406?text=Ol%C3%A1%2C%20Mateus!%20Quero%20saber%20sobre%20a%20manuten%C3%A7%C3%A3o%20mensal%20do%20site%20da%20minha%20empresa." target="_blank" rel="noopener" aria-label="Falar no WhatsApp sobre manutenção mensal">Falar no WhatsApp <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="svc-media reveal" data-anim="media" data-delay="150"><img src="assets/asset-afaba5d51487881d.webp" srcset="assets/asset-0eed2a8153ea0a87.webp 640w, assets/asset-afaba5d51487881d.webp 960w, assets/asset-2ecf09f742b582c4.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da Fazenda Piana" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
       </article>
     </div>
     <p class="svc-note">Não sabe por onde começar? <a href="https://wa.me/5511958161406?text=Ol%C3%A1%2C%20Mateus!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20minha%20empresa." target="_blank" rel="noopener">Me chama no WhatsApp</a> que eu indico o caminho mais direto.</p>
@@ -1282,7 +1326,7 @@
         </article>
         <article class="diff-item" data-word="Performance">
           <h3>Performance</h3>
-          <p>Site leve, rápido e pronto para o Google: títulos e descrição certos, capa bonita ao compartilhar e HTTPS desde o primeiro dia.</p>
+          <p>Site leve, rápido e preparado para ser encontrado no Google: títulos e descrição certos, capa bonita ao compartilhar e HTTPS desde o primeiro dia.</p>
         </article>
       </div>
     </div>
@@ -1341,7 +1385,7 @@
     <div class="tl-cta reveal" data-anim="zoom">
       <div>
         <h3>Pronto para <em>começar?</em></h3>
-        <p>Escolha o tipo de projeto, veja a estimativa e envie pelo WhatsApp — sem compromisso.</p>
+        <p>Escolha o tipo de projeto e envie pelo WhatsApp — sem compromisso.</p>
       </div>
       <div class="actions">
         <a class="btn btn-cta-navy" href="#orcamento" data-simulate>Pedir orçamento <span class="arr" aria-hidden="true">↗</span></a>
@@ -1367,7 +1411,7 @@
         <p>Compromisso simples: <strong>nada de informação inventada</strong> — preço, horário e serviço só entram confirmados por você.</p>
         <div class="stats">
           <div class="stat"><b data-count="13">13</b><span>prévias de sites criadas</span></div>
-          <div class="stat"><b data-count="4">4</b><span>frentes de serviço</span></div>
+          <div class="stat"><b data-count="5">5</b><span>frentes de serviço</span></div>
           <div class="stat"><b><span data-count="100">100</span>%</b><span>responsivo, celular primeiro</span></div>
         </div>
         <p class="stack-label">Ferramentas que uso</p>
@@ -1393,17 +1437,12 @@
     </div>
 
     <form class="quote-card reveal" data-anim="zoom" data-delay="120" id="quoteForm" novalidate>
-      <span class="q-label" id="qTipoLabel">O que você quer criar?</span>
+      <span class="q-label" id="qTipoLabel">O que você procura?</span>
       <div class="q-chips" role="radiogroup" aria-labelledby="qTipoLabel">
         <label class="q-chip"><input type="radio" name="tipo" value="uma landing page"><span>Landing page</span></label>
         <label class="q-chip"><input type="radio" name="tipo" value="um site institucional"><span>Site institucional</span></label>
         <label class="q-chip"><input type="radio" name="tipo" value="um vídeo motion"><span>Vídeo motion</span></label>
-      </div>
-
-      <div class="q-estimate" id="qEstimate" aria-live="polite">
-        <small>Estimativa</small>
-        <b id="qEstimateValue">R$ 1.500 – 2.500</b>
-        <p id="qEstimateNote">Valor final confirmado na conversa, conforme o projeto.</p>
+        <label class="q-chip"><input type="radio" name="tipo" value="manutenção mensal"><span>Manutenção mensal</span></label>
       </div>
 
       <div class="q-fields">
@@ -1424,7 +1463,7 @@
         <svg class="wa-ico" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>
         Enviar pelo WhatsApp
       </a>
-      <p class="q-note">Atendimento online para todo o Brasil.</p>
+      <p class="q-note">Valor confirmado na conversa, conforme o projeto. Atendimento online para todo o Brasil.</p>
     </form>
   </div>
 </section>
@@ -1712,65 +1751,66 @@
 
   /* ============ projetos: uma foto oficial por projeto ============ */
   var PROJECTS = [
-    { name: 'Clínica Maristela Alberto', cat: 'Estética',
+    { name: 'Clínica Maristela Alberto', seg: 'saude', cat: 'Estética',
       desc: 'Landing page de estética facial e corporal, com procedimentos, resultados e agendamento pelo WhatsApp.',
       img: 'assets/asset-a812ca351085c6c0.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/clinica-maristela-alberto/' },
-    { name: 'Clínica Maiara Almeida', cat: 'Harmonização',
+    { name: 'Clínica Maiara Almeida', seg: 'saude', cat: 'Harmonização',
       desc: 'Site institucional em verde-petróleo, com vídeos de procedimentos, premiação e resultados.',
       img: 'assets/asset-423d8980da123866.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/clinica-maiara-almeida/' },
-    { name: 'GSolar Energia Solar', cat: 'Energia solar',
+    { name: 'GSolar Energia Solar', seg: 'servicos', cat: 'Energia solar',
       desc: 'Página comercial com projetos executados e pedido de orçamento pelo WhatsApp.',
       img: 'assets/asset-7c0332336e5e3773.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/gsolar-energia-solar/' },
-    { name: 'Pousada Pindorama', cat: 'Pousada · Pesca no Pantanal',
+    { name: 'Pousada Pindorama', seg: 'turismo', cat: 'Pousada · Pesca no Pantanal',
       desc: 'Hospedagem e pesca esportiva no Pantanal, com estrutura, quartos e reservas.',
       img: 'assets/asset-75f6991592389392.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/pousada-pindorama/' },
-    { name: 'Joicetur Pantanal 2027', cat: 'Turismo · Pantanal 2027',
+    { name: 'Joicetur Pantanal 2027', seg: 'turismo', cat: 'Turismo · Pantanal 2027',
       desc: 'Site institucional de barcos-hotéis e pesca no Pantanal para a temporada 2027.',
       img: 'assets/asset-9009a6936ed07576.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/joicetur-pantanal-2027/' },
-    { name: 'Clínica Maiara Lima', cat: 'Estética · Harmonização',
+    { name: 'Clínica Maiara Lima', seg: 'saude', cat: 'Estética · Harmonização',
       desc: 'Procedimentos com foto, antes e depois comparável e depoimentos reais, com consulta de valores pelo WhatsApp.',
       img: 'assets/asset-538f92b7f7ab098a.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/clinica-maiara-lima/' },
-    { name: 'Clínica Flávia Marinho', cat: 'Dermatologia',
+    { name: 'Clínica Flávia Marinho', seg: 'saude', cat: 'Dermatologia',
       desc: 'Site institucional de dermatologia com especialidades, protocolos e agendamento pelo WhatsApp.',
       img: 'assets/asset-390b0c1403333ea9.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/clinica-flavia-marinho/' },
-    { name: 'Ressignificar Psicologia', cat: 'Psicologia',
+    { name: 'Ressignificar Psicologia', seg: 'saude', cat: 'Psicologia',
       desc: 'Clínica de psicologia com atendimentos por público, equipe com CRP e formulário direto para o WhatsApp.',
       img: 'assets/asset-053e9505d3aa7826.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/ressignificar-psicologia/' },
-    { name: 'Clínica Psiquê Corumbá', cat: 'Psicologia',
+    { name: 'Clínica Psiquê Corumbá', seg: 'saude', cat: 'Psicologia',
       desc: 'A casa da escuta: equipe completa com CRP e agendamento por profissional pelo WhatsApp.',
       img: 'assets/asset-09ca702d1b3f2d85.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/clinica-psique-corumba/' },
-    { name: 'Balneário Iracema', cat: 'Balneário · Ecoturismo',
+    { name: 'Balneário Iracema', seg: 'turismo', cat: 'Balneário · Ecoturismo',
       desc: 'Balneário ecológico em Corumbá com lago, natureza e galeria em vídeo, horário, como chegar e WhatsApp.',
       img: 'assets/asset-55039a3a98c7dd17.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/balneario-iracema/' },
-    { name: 'Aquaventuras Park', cat: 'Balneário · Parque aquático',
+    { name: 'Aquaventuras Park', seg: 'turismo', cat: 'Balneário · Parque aquático',
       desc: 'Balneário bilíngue em Puerto Quijarro, a 10 minutos da fronteira com Corumbá: piscinas, cinco tobogãs de 15 metros, galeria do público e como chegar.',
       img: 'assets/asset-ec723af5e2fcfb4c.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/aquaventuras-park/' },
-    { name: 'Refrigeração Pantanal', cat: 'Ar-condicionado · Assistência',
+    { name: 'Refrigeração Pantanal', seg: 'servicos', cat: 'Ar-condicionado · Assistência',
       desc: 'Assistência autorizada no Centro de Corumbá: instalação, higienização e conserto de ar-condicionado, com orçamento pelo WhatsApp.',
       img: 'assets/asset-35535322e9c4f643.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/refrigeracao-pantanal/' },
-    { name: 'Fazenda Piana', cat: 'Turismo rural · Sidrolândia',
+    { name: 'Fazenda Piana', seg: 'turismo', cat: 'Turismo rural · Sidrolândia',
       desc: 'Turismo rural a cerca de 40 km de Campo Grande: lago, piscinas e atrações, valores, galeria e como chegar — em português e inglês.',
       img: 'assets/asset-2ecf09f742b582c4.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/fazenda-piana/' }
   ];
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function imgSm(p) { return p.img.replace('-home.jpg', '-home-960.jpg'); }
+  function imgXs(p) { return p.img.replace('-home.jpg', '-home-640.jpg'); }
   function preloadNext(idx) {
     [1, 2, 3, 4].forEach(function (k) {
       var i = new Image();
-      i.src = PROJECTS[(idx + k) % PROJECTS.length].img;
+      i.src = imgSm(PROJECTS[(idx + k) % PROJECTS.length]);
     });
   }
 
@@ -1783,13 +1823,15 @@
       a.setAttribute('data-anim', i % 3 === 0 ? 'left' : (i % 3 === 2 ? 'right' : 'up'));
       a.setAttribute('data-delay', (i % 3) * 110);
       a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('data-seg', p.seg);
+      a.setAttribute('aria-label', 'Abrir a prévia do site de ' + p.name);
       a.innerHTML =
         '<span class="proj-media"><img alt="" width="1920" height="1006" loading="lazy" decoding="async"></span>' +
         '<div class="proj-foot"><div><h3></h3><span class="mono"></span></div>' +
         '<span class="arr" aria-hidden="true">↗</span></div>';
       var img = a.querySelector('img');
       img.src = imgSm(p);
-      img.srcset = imgSm(p) + ' 960w, ' + p.img + ' 1920w';
+      img.srcset = imgXs(p) + ' 640w, ' + imgSm(p) + ' 960w, ' + p.img + ' 1920w';
       img.sizes = '(max-width:760px) 92vw, (max-width:1020px) 46vw, 400px';
       img.alt = 'Página inicial da prévia de ' + p.name;
       img.style.objectPosition = p.pos;
@@ -1808,6 +1850,42 @@
       '<p>Me conta o que sua empresa precisa e eu monto a prévia para você ver antes de fechar.</p>' +
       '<span class="go"><i aria-hidden="true">↗</i> Pedir orçamento</span>';
     grid.appendChild(cta);
+
+    /* filtros por segmento: só a grade filtra; o showcase segue com todos */
+    var pfChips = document.querySelectorAll('.pf-chip');
+    var pfCount = document.getElementById('pfCount');
+    pfChips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var f = chip.getAttribute('data-filter');
+        pfChips.forEach(function (c) {
+          var on = c === chip;
+          c.classList.toggle('on', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        var shown = 0;
+        grid.querySelectorAll('.proj-card').forEach(function (card) {
+          var show = f === 'todos' || card.getAttribute('data-seg') === f;
+          card.classList.toggle('pf-hide', !show);
+          card.classList.remove('pre');
+          card.dataset.revealed = '1';
+          if (show) {
+            shown++;
+            if (!reduced) {
+              card.classList.remove('pf-in');
+              void card.offsetWidth;
+              card.style.animationDelay = ((shown - 1) % 6) * 55 + 'ms';
+              card.classList.add('pf-in');
+            }
+          }
+        });
+        grid.classList.toggle('filtered', f !== 'todos');
+        if (pfCount) {
+          pfCount.textContent = f === 'todos'
+            ? 'Mostrando os 13 projetos.'
+            : 'Mostrando ' + shown + ' de 13 projetos.';
+        }
+      });
+    });
   }
 
   /* ============ showcase: miniatura expande e vira o fundo (mesma foto) ============ */
@@ -1853,7 +1931,7 @@
         var idx = (cur + i + 1) % PROJECTS.length;
         var p = PROJECTS[idx];
         var img = b.querySelector('img');
-        if (img.getAttribute('src') !== imgSm(p)) img.src = imgSm(p);
+        if (img.getAttribute('src') !== imgXs(p)) img.src = imgXs(p);
         img.style.objectPosition = p.tpos;
         b.querySelector('.t-num').textContent = pad(idx + 1);
         b.querySelector('.t-label').textContent = p.name;
@@ -1881,6 +1959,7 @@
       titleText.textContent = p.name;
       descEl.textContent = p.desc;
       linkEl.href = p.url;
+      linkEl.setAttribute('aria-label', 'Ver a prévia completa de ' + p.name);
       if (urlEl) urlEl.textContent = p.url.replace('https://', '').replace(/\/$/, '');
       numEl.textContent = pad(idx + 1);
     }
@@ -1912,7 +1991,7 @@
       var v = viewport.getBoundingClientRect();
       var vx = v.left - t.left, vy = v.top - t.top;
       var clone = document.createElement('img');
-      clone.src = p.img; clone.alt = ''; clone.className = 'sc-clone';
+      clone.src = imgSm(p); clone.alt = ''; clone.className = 'sc-clone';
       clone.setAttribute('aria-hidden', 'true');
       var expand = !!fromEl;
       if (expand) {
@@ -2309,30 +2388,12 @@
     var qSend = document.getElementById('qSend');
     var qError = document.getElementById('qError');
     var qPreview = document.getElementById('qPreview');
-    var qEstimate = document.getElementById('qEstimate');
-    var qEstimateValue = document.getElementById('qEstimateValue');
-    var qEstimateNote = document.getElementById('qEstimateNote');
     var qNome = document.getElementById('qNome');
     var qCidade = document.getElementById('qCidade');
 
     function qTipo() {
       var checked = qForm.querySelector('input[name="tipo"]:checked');
       return checked ? checked.value : '';
-    }
-    /* vídeo motion tem preço próprio, separado de site/landing page */
-    function qPreco() {
-      if (qTipo() === 'um vídeo motion') {
-        return {
-          valor: 'a partir de R$ 349',
-          nota: 'Vídeo motion curto; valor final confirmado na conversa, conforme duração e formato.',
-          mensagem: ' Vi que o vídeo motion é a partir de R$ 349 no site.'
-        };
-      }
-      return {
-        valor: 'R$ 1.500 – 2.500',
-        nota: 'Valor final confirmado na conversa, conforme o projeto.',
-        mensagem: ' Vi a estimativa de R$ 1.500 – 2.500 no site.'
-      };
     }
     function qMessage() {
       var nome = qNome.value.trim();
@@ -2344,14 +2405,9 @@
       msg += qTipo()
         ? ' Quero um orçamento para ' + qTipo() + '.'
         : ' Quero um orçamento.';
-      if (qTipo()) msg += qPreco().mensagem;
       return msg;
     }
     function qRender() {
-      var preco = qPreco();
-      qEstimateValue.textContent = preco.valor;
-      qEstimateNote.textContent = preco.nota;
-      qEstimate.classList.toggle('on', !!qTipo());
       qPreview.innerHTML = 'Vai chegar assim: <b></b>';
       qPreview.querySelector('b').textContent = '“' + qMessage() + '”';
       qSend.href = 'https://wa.me/5511958161406?text=' + encodeURIComponent(qMessage());
