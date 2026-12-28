@@ -32,9 +32,9 @@
 {"@type":"WebSite","@id":"https://mateuzleite.desenvolvedorcb.com.br/#site","url":"https://mateuzleite.desenvolvedorcb.com.br/","name":"Mateus Leite — Portfólio","inLanguage":"pt-BR","author":{"@id":"https://mateuzleite.desenvolvedorcb.com.br/#mateus"}}
 ]}
 </script>
-<link rel="icon" type="image/svg+xml" href="assets/img-a7127f0108b2.svg">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/img-73cf877ffc6f.webp">
-<link rel="apple-touch-icon" href="assets/img-eec43dc12784.webp">
+<link rel="icon" type="image/svg+xml" href="assets/asset-a7127f0108b20768.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/asset-73cf877ffc6f8b97.webp">
+<link rel="apple-touch-icon" href="assets/asset-eec43dc127842115.webp">
 <title>Mateus Leite — Portfólio · Desenvolvedor Web</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,7 +56,7 @@
     --ease-soft:cubic-bezier(.33,1,.68,1);
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;overflow-x:clip}
   body{
     background:var(--bg);color:var(--paper);
     font-family:"Archivo",system-ui,sans-serif;line-height:1.55;
@@ -208,33 +208,114 @@
   .hero-lede{max-width:58ch;margin:34px auto 0;font-size:clamp(16px,2.1vw,19px);
     color:#c6cbd6;text-wrap:balance;animation:hero-in .9s var(--ease) .22s both}
   .hero-lede strong{color:var(--paper)}
-  /* 4 cartões de categoria */
-  .cat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
-    max-width:980px;margin:52px auto 0;text-align:left}
+  /* sublinhado azul que se desenha sob "pedido no WhatsApp" ao abrir */
+  .hero-lede strong:last-child{
+    background:linear-gradient(var(--navy-2),var(--navy-2)) left bottom/.0% 2px no-repeat;
+    padding-bottom:3px;animation:lede-line 1s var(--ease) 1.05s forwards}
+  @keyframes lede-line{to{background-size:100% 2px}}
+  /* 6 sites mais bonitos na capa, em grade editorial 3×2 com a coluna
+     do meio deslocada: cada card é um site, rotulado pelo nome real
+     do projeto + segmento, e abre a prévia daquele site.
+     Animação: entrada em cascata, flutuação suave desencontrada,
+     zoom lento na capa, brilho que atravessa a imagem e, no mouse,
+     inclinação 3D seguindo o cursor (JS define --tx/--ty/--lift). */
+  .cat-label{max-width:1120px;margin:52px auto 0;text-align:left;color:var(--muted);
+    animation:hero-in .8s var(--ease) .42s backwards}
+  .cat-label b{color:var(--navy-2);font-weight:600;display:inline-block;
+    animation:cat-diamond 3.2s ease-in-out 1.4s infinite}
+  @keyframes cat-diamond{0%,100%{transform:rotate(0deg) scale(1)}
+    50%{transform:rotate(45deg) scale(1.25)}}
+  .cat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+    align-items:start;max-width:1120px;margin:16px auto 0;text-align:left;perspective:1200px}
+  @media (min-width:761px){
+    .cat-card:nth-child(3n+2){margin-top:32px}
+  }
   .cat-card{display:block;text-decoration:none;background:rgba(16,20,29,.78);
     border:1.5px solid var(--line);border-radius:18px;padding:10px 10px 16px;
-    backdrop-filter:blur(6px);
-    transition:transform .55s var(--ease),border-color .4s,box-shadow .55s var(--ease);
-    animation:hero-in .9s var(--ease) both;animation-delay:calc(.3s + var(--ci)*.09s)}
-  .cat-card:hover{transform:translateY(-7px);border-color:rgba(126,166,230,.6);
-    box-shadow:0 30px 52px -26px rgba(0,0,0,.85)}
-  .cat-media{display:block;border-radius:12px;overflow:hidden;aspect-ratio:1920/1006;background:var(--bg-3)}
-  .cat-media img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-  .cat-card:hover .cat-media img{transform:scale(1.07)}
-  .cat-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:14px 6px 0;font-weight:700;font-size:16.5px;letter-spacing:-.01em}
-  .cat-foot .arr{color:var(--navy-2);font-size:17px}
+    backdrop-filter:blur(6px);will-change:transform,translate;
+    transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))
+      translateY(var(--lift,0px));
+    transition:transform .5s var(--ease),border-color .4s,box-shadow .55s var(--ease);
+    /* backwards (não both): ao terminar, hover/tilt voltam a valer */
+    animation:cat-in 1s var(--ease) backwards,cat-float 6.5s ease-in-out infinite alternate;
+    animation-delay:calc(.35s + var(--ci)*.13s),calc(1.6s + var(--ci)*.85s)}
+  @keyframes cat-in{
+    from{opacity:0;transform:translateY(52px) rotate(1.6deg) scale(.95)}
+    60%{opacity:1}
+    to{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}}
+  /* flutuação usa a propriedade translate, separada do transform do
+     hover/tilt: os dois movimentos se somam sem se anularem */
+  @keyframes cat-float{from{translate:0 0}to{translate:0 -7px}}
+  .cat-card:hover,.cat-card:focus-visible{--lift:-8px;border-color:rgba(126,166,230,.65);
+    box-shadow:0 34px 56px -26px rgba(0,0,0,.88)}
+  .cat-card.tilting{transition:transform .16s ease-out,border-color .4s,box-shadow .55s var(--ease)}
+  .cat-card:active{--lift:-3px}
+  .cat-media{position:relative;display:block;border-radius:12px;overflow:hidden;
+    aspect-ratio:1920/1006;background:var(--bg-3)}
+  /* brilho que atravessa a capa de tempos em tempos, um card por vez */
+  .cat-media::after{content:"";position:absolute;inset:-20% -60%;pointer-events:none;
+    background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.28) 50%,transparent 58%);
+    transform:translateX(-70%);
+    animation:cat-shine 7s var(--ease-soft) infinite;
+    animation-delay:calc(2s + var(--ci)*1.7s)}
+  @keyframes cat-shine{0%{transform:translateX(-70%)}
+    16%,100%{transform:translateX(70%)}}
+  .cat-media img{width:100%;height:100%;object-fit:cover;
+    transition:transform 1s var(--ease);
+    /* zoom lento contínuo via scale (separado do transform do hover) */
+    animation:cat-ken 11s ease-in-out infinite alternate;
+    animation-delay:calc(var(--ci)*-2.6s)}
+  @keyframes cat-ken{from{scale:1.02}to{scale:1.1}}
+  .cat-card:hover .cat-media img{transform:scale(1.05)}
+  .cat-foot .arr{animation:cat-arrow 3.4s ease-in-out infinite;
+    animation-delay:calc(1.8s + var(--ci)*.5s)}
+  @keyframes cat-arrow{0%,72%,100%{transform:translate(0,0)}
+    82%{transform:translate(3px,-3px)}92%{transform:translate(1px,-1px)}}
+  .cat-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+    padding:14px 6px 0}
+  .cat-name{display:block;font-weight:700;font-size:17.5px;letter-spacing:-.01em;line-height:1.2}
+  .cat-seg{display:block;margin-top:5px;font-family:"IBM Plex Mono",monospace;
+    font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);line-height:1.45}
+  .cat-foot .arr{color:var(--navy-2);font-size:17px;flex:none;margin-top:1px}
   .hero-ctas{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
     gap:18px 30px;margin-top:48px;animation:hero-in .9s var(--ease) .55s both}
 
-  /* ============ letreiro ============ */
-  .ticker{overflow:hidden;border-block:1px solid var(--line);
-    padding:18px 0;position:relative;z-index:1;background:rgba(11,14,20,.55)}
-  .ticker-track{display:flex;gap:0;width:max-content;animation:tick 30s linear infinite}
+  /* ============ letreiro: faixa inclinada em degradê azul-marinho,
+     palavras cheias alternando com vazadas e losangos girando ============ */
+  .ticker-wrap{overflow:clip;padding:20px 0;margin:-6px 0;position:relative;z-index:2}
+  .ticker{overflow:hidden;position:relative;z-index:2;
+    margin:14px 0;padding:24px 0;
+    transform:rotate(-1.15deg) scale(1.045);
+    background:linear-gradient(92deg,var(--navy-d) 0%,var(--navy) 38%,
+      var(--navy-mid) 62%,var(--navy) 82%,var(--navy-d) 100%);
+    border-block:1px solid rgba(126,166,230,.55);
+    box-shadow:0 30px 60px -28px rgba(33,72,143,.85),
+      inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.35);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+  /* brilho suave atravessando a faixa */
+  .ticker::after{content:"";position:absolute;inset:-40% -10%;pointer-events:none;
+    background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.16) 50%,transparent 56%);
+    transform:translateX(-65%);animation:ticker-shine 6.5s var(--ease-soft) infinite}
+  @keyframes ticker-shine{0%{transform:translateX(-65%)}
+    45%,100%{transform:translateX(65%)}}
+  .ticker-track{display:flex;align-items:center;gap:0;width:max-content;
+    animation:tick 28s linear infinite}
   .ticker:hover .ticker-track{animation-play-state:paused}
-  .ticker span{font-weight:800;letter-spacing:-.02em;text-transform:uppercase;
-    font-size:clamp(19px,2.6vw,28px);white-space:nowrap;padding-right:.9em}
-  .ticker i{font-style:normal;color:var(--navy-2);padding-right:.9em}
+  .ticker span{font-weight:800;letter-spacing:-.015em;text-transform:uppercase;
+    font-size:clamp(21px,2.9vw,34px);line-height:1;white-space:nowrap;
+    padding-right:.75em;color:#fff;text-shadow:0 3px 18px rgba(8,14,30,.45)}
+  /* palavra vazada, alternando com a cheia */
+  .ticker span:nth-of-type(even){color:transparent;text-shadow:none}
+  @supports (-webkit-text-stroke:1px black){
+    .ticker span:nth-of-type(even){-webkit-text-stroke:1.6px rgba(240,238,231,.92)}
+  }
+  .ticker i{font-style:normal;color:#bcd4fb;font-size:15px;line-height:1;
+    padding-right:1.7em;display:inline-block;
+    animation:ticker-diamond 3.6s ease-in-out infinite}
+  @keyframes ticker-diamond{0%,100%{transform:translateY(2px) rotate(0deg) scale(1);opacity:.75}
+    50%{transform:translateY(2px) rotate(90deg) scale(1.3);opacity:1}}
   @keyframes tick{to{transform:translateX(-50%)}}
 
   /* ============ seções / cabeçalhos ============ */
@@ -633,21 +714,113 @@
   .reveal{transition:transform .95s var(--ease)}
   .reveal.pre{transform:translateY(34px) scale(.99)}
 
+
+  /* ============ transição de uma seção pra outra ============
+     Divisor com losango que atravessa a linha conforme a rolagem
+     (JS define --sdp 0→1), barra de progresso no topo e reveals
+     com direção própria por seção. Conteúdo nasce visível sem JS;
+     o JS só esconde quem ainda está fora da tela. */
+  #scrollProgress{position:fixed;top:0;left:0;right:0;height:3px;z-index:120;
+    transform-origin:0 50%;transform:scaleX(0);pointer-events:none;
+    background:linear-gradient(90deg,var(--navy),var(--navy-2),#d7e6ff);
+    box-shadow:0 1px 12px rgba(126,166,230,.55)}
+  .sec-divider{--sdp:.5;position:relative;z-index:2;height:28px;
+    width:min(1180px,calc(100% - 56px));margin:var(--sd-m,-52px) auto;
+    pointer-events:none}
+  .sec-divider::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;
+    background:linear-gradient(90deg,transparent,var(--line) 16%,var(--line) 84%,transparent)}
+  .sec-divider::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;
+    border-radius:99px;transform-origin:0 50%;transform:scaleX(var(--sdp));
+    background:linear-gradient(90deg,transparent,var(--navy-mid) 10%,var(--navy-2) 58%,#d7e6ff);
+    box-shadow:0 0 18px rgba(126,166,230,.5)}
+  .sec-divider[data-dir="reverse"]::after{transform-origin:100% 50%;
+    background:linear-gradient(270deg,transparent,var(--navy-mid) 10%,var(--navy-2) 58%,#d7e6ff)}
+  .sd-diamond{position:absolute;top:50%;left:calc(var(--sdp)*100%);
+    width:11px;height:11px;border-radius:2.5px;background:var(--navy-2);
+    box-shadow:0 0 0 5px rgba(126,166,230,.16),0 0 20px rgba(126,166,230,.75);
+    transform:translate(-50%,-50%) rotate(calc(45deg + var(--sdp)*360deg))}
+  .sec-divider[data-dir="reverse"] .sd-diamond{left:calc((1 - var(--sdp))*100%)}
+  .sd-dot{position:absolute;top:50%;width:5px;height:5px;border-radius:50%;
+    background:var(--navy-2);transform:translate(-50%,-50%)}
+  .sd-dot-l{left:0;opacity:.35}
+  .sd-dot-r{left:100%;opacity:calc(.15 + var(--sdp)*.85)}
+  .sec-divider[data-dir="reverse"] .sd-dot-r{opacity:.35}
+  .sec-divider[data-dir="reverse"] .sd-dot-l{opacity:calc(.15 + var(--sdp)*.85)}
+
+  /* reveals: sobe com desfoque; direção muda conforme o papel na seção */
+  .reveal{transition:opacity .95s var(--ease-soft),transform 1.05s var(--ease),
+    filter .95s var(--ease-soft)}
+  .reveal.pre{opacity:0;filter:blur(7px);
+    transform:translateY(clamp(30px,4.5vw,54px)) scale(.99)}
+  .reveal[data-anim="left"].pre{transform:translateX(clamp(-64px,-5vw,-36px)) translateY(12px)}
+  .reveal[data-anim="right"].pre{transform:translateX(clamp(36px,5vw,64px)) translateY(12px)}
+  .reveal[data-anim="zoom"].pre{transform:translateY(38px) scale(.94)}
+  .reveal[data-anim="media"].pre{transform:translateY(44px) scale(.965);
+    filter:blur(5px) saturate(.65)}
+  /* cards mantêm a transição própria do hover junto da entrada */
+  .proj-card.reveal{transition:opacity .95s var(--ease-soft),transform .7s var(--ease),
+    filter .95s var(--ease-soft),border-color .45s,box-shadow .6s var(--ease)}
+  .proj-cta.reveal{transition:opacity .95s var(--ease-soft),transform .7s var(--ease),
+    filter .95s var(--ease-soft),box-shadow .6s var(--ease),filter .4s}
+  .quote-card.reveal{transition:opacity .95s var(--ease-soft),transform 1.05s var(--ease),
+    filter .95s var(--ease-soft),box-shadow .6s var(--ease)}
+  /* imagem dentro do card assenta do zoom quando o card entra */
+  .proj-card.pre .proj-media img{transform:scale(1.16)}
+  .about-photo.pre img.photo{transform:scale(1.12)}
+  .svc-media.pre img{transform:scale(1.14)}
+  /* diferenciais deslizam ao ativar; manifesto sobe palavra a palavra */
+  .diff-item{transform:translateX(22px);
+    transition:opacity .55s var(--ease-soft),transform .7s var(--ease)}
+  .diff-item.on{transform:none}
+  .mani-text.scrub .mw{display:inline-block;transform:translateY(.14em);
+    filter:blur(3px);transition:opacity .45s var(--ease-soft),color .45s,
+    transform .55s var(--ease),filter .45s var(--ease-soft)}
+  .mani-text.scrub .mw.lit{transform:none;filter:none}
+  /* logo do fechamento flutua depois que a seção entra */
+  .contact.reveal:not(.pre) .contact-logo{animation:contact-float 5.5s ease-in-out infinite alternate}
+  @keyframes contact-float{from{transform:rotate(-6deg) translateY(0)}
+    to{transform:rotate(-3deg) translateY(-9px)}}
+
+  /* responsivo: distâncias menores e nada de entrada lateral no celular */
+  @media (max-width:760px){
+    .sec-divider{width:calc(100% - 40px);height:24px}
+    .sd-diamond{width:9px;height:9px}
+    .reveal.pre,.reveal[data-anim="left"].pre,.reveal[data-anim="right"].pre{
+      transform:translateY(30px) scale(.99);filter:blur(5px)}
+    .reveal[data-anim="zoom"].pre{transform:translateY(28px) scale(.96)}
+    .reveal[data-anim="media"].pre{transform:translateY(32px) scale(.975)}
+    .diff-item{transform:translateY(16px)}
+    .diff-item.on{transform:none}
+  }
+  @media (max-width:400px){
+    .sec-divider{width:calc(100% - 32px)}
+  }
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .kinetic-sway,.hero-label,.hero-lede,.hero-ctas,.cat-card,.hero-diamond,
-    .sc-thumb,.btn-cta-navy,.step.on .dot,.ticker-track,.bg-drift,.bg-drift-2,
-    .steps.tl-init .step.on .step-card,.mobile-menu.open{animation:none}
+    .kinetic-sway,.hero-label,.hero-lede,.hero-lede strong:last-child,.hero-ctas,
+    .cat-card,.cat-label,.cat-label b,.cat-media::after,.cat-media img,.cat-foot .arr,
+    .hero-diamond,.sc-thumb,.btn-cta-navy,.step.on .dot,.ticker-track,.ticker::after,.ticker i,
+    .bg-drift,.bg-drift-2,.steps.tl-init .step.on .step-card,
+    .mobile-menu.open{animation:none}
+    .cat-card{translate:none;transform:none}
+    .cat-media img{scale:none}
+    .hero-lede strong:last-child{background-size:100% 2px}
     .reveal,.sc-thumb,.sc-rail,.cat-card,.cat-media img,.proj-card,.proj-media img,
     .sc-info .sc-cat,.sc-info .sc-desc,.sc-info .sc-actions,.sc-title span,
     .q-chip span,.sc-segs i,.step .dot,.step-card,.quote-card,.btn,.wa-float,.arr,
     .stack span,.about-photo img.photo,.nav-links a::after,.skip-link,nav,
-    .mani-text .mw,.diff-item,.diff-word,.svc-media img,.brand-sticker{transition:none}
+    .mani-text .mw,.diff-item,.diff-word,.svc-media img,.brand-sticker,.proj-card.reveal,.proj-cta.reveal,.quote-card.reveal{transition:none}
     .steps.tl-init .step:not(.on) .step-card{opacity:1;transform:none}
     .mani-text.scrub .mw{opacity:1}
     .diff-item{opacity:1}
     .q-estimate.on{animation:none}
-    .reveal.pre{transform:none}
+    .reveal.pre,.reveal[data-anim].pre{opacity:1;transform:none;filter:none}
+    #scrollProgress{display:none}
+    .sec-divider{--sdp:.5}
+    .diff-item{transform:none}
+    .mani-text.scrub .mw{transform:none;filter:none}
+    .contact.reveal:not(.pre) .contact-logo{animation:none}
     .bg-shape,.bg-glow{transform:none}
   }
 
@@ -718,8 +891,10 @@
     .kinetic{padding:8px 6px 4px}
     .kinetic h1{font-size:clamp(42px,16.2vw,118px)}
     .hero-diamond{display:none}
-    .cat-row{grid-template-columns:1fr 1fr;gap:12px;margin-top:42px}
-    .cat-foot{font-size:15px}
+    .cat-label{margin-top:42px}
+    .cat-row{grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+    .cat-name{font-size:14.5px}
+    .cat-seg{font-size:9px;letter-spacing:.12em}
     .showcase{grid-template-columns:1fr;margin-top:44px;padding:20px 16px 22px;row-gap:18px;
       grid-template-areas:"info" "stage" "rail" "controls"}
     .sc-info{padding-top:2px}
@@ -774,8 +949,10 @@
     .menu-btn{width:40px;height:40px}
   }
   @media print{
-    nav,.wa-float,.sc-rail,.sc-controls,.hero-ctas,.q-send,.grain,.bg-fx,.ticker{display:none !important}
+    nav,.wa-float,.sc-rail,.sc-controls,.hero-ctas,.q-send,.grain,.bg-fx,.ticker-wrap{display:none !important}
     section{padding:28px 0}
+    .reveal,.reveal.pre{opacity:1 !important;transform:none !important;filter:none !important}
+    .sec-divider,#scrollProgress{display:none !important}
     body{background:#fff}
   }
 </style>
@@ -797,11 +974,12 @@
   <div class="bg-shape shape-d"><svg class="bg-drift-2" viewBox="0 0 600 600"><defs><linearGradient id="gD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a55a3"/><stop offset="1" stop-color="#0e1a33"/></linearGradient></defs><path fill="url(#gD)" d="M300 54 358 242 546 300 358 358 300 546 242 358 54 300 242 242Z"/></svg></div>
 </div>
 <div class="grain" aria-hidden="true"></div>
+<div id="scrollProgress" aria-hidden="true"></div>
 
 <nav id="topnav" aria-label="Navegação principal">
   <div class="wrap nav-in">
     <a class="brand" href="#topo" aria-label="Mateus Leite — voltar ao topo">
-      <span class="brand-sticker"><img decoding="async" src="assets/img-f19ae3d35c65.svg" alt="" width="457" height="473"></span>
+      <span class="brand-sticker"><img src="assets/asset-f19ae3d35c651926.svg" alt="" width="457" height="473"></span>
       <span><b>Mateus Leite</b><small>Presença digital que converte</small></span>
     </a>
     <div class="nav-links">
@@ -841,26 +1019,35 @@
           <span class="layer face">Mateus <span class="it">Leite</span></span>
         </h1>
       </div>
-      <img decoding="async" class="hero-diamond" src="assets/img-3fb38052d1a3.svg" alt="" width="457" height="473">
+      <img class="hero-diamond" src="assets/asset-3fb38052d1a3c89e.svg" alt="" width="457" height="473">
     </div>
     <p class="hero-lede"><strong>Landing pages, sites e vídeos</strong> que colocam sua empresa no Google e transformam visita em <strong>pedido no WhatsApp</strong>.</p>
 
+    <p class="cat-label mono">Projetos mais bonitos <b>◆</b> toque para abrir a prévia</p>
     <div class="cat-row">
-      <a class="cat-card" style="--ci:0" href="#orcamento" data-tipo="uma landing page">
-        <span class="cat-media"><img loading="lazy" src="assets/img-694a515c2c14.webp" srcset="assets/img-694a515c2c14.webp 960w, assets/img-423d8980da12.webp 1920w" sizes="(max-width:760px) 46vw, 240px" alt="Página inicial da prévia da Clínica Maiara Almeida" width="1920" height="1006" decoding="async" fetchpriority="high" style="object-position:50% 0%"></span>
-        <span class="cat-foot">Landing pages <span class="arr" aria-hidden="true">↗</span></span>
+      <a class="cat-card" style="--ci:0" href="https://mateuzl.github.io/previews/projetos/clinica-maiara-almeida/" target="_blank" rel="noopener" aria-label="Abrir a prévia do site da Clínica Maiara Almeida">
+        <span class="cat-media"><img loading="lazy" decoding="async" src="assets/asset-694a515c2c140c6d.webp" srcset="assets/asset-694a515c2c140c6d.webp 960w, assets/asset-423d8980da123866.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia da Clínica Maiara Almeida" width="1920" height="1006" decoding="async" fetchpriority="high" style="object-position:50% 0%"></span>
+        <span class="cat-foot"><span><span class="cat-name">Clínica Maiara Almeida</span><span class="cat-seg">Site · Harmonização</span></span><span class="arr" aria-hidden="true">↗</span></span>
       </a>
-      <a class="cat-card" style="--ci:1" href="#orcamento" data-tipo="um site institucional">
-        <span class="cat-media"><img loading="lazy" src="assets/img-a171a17654d1.webp" srcset="assets/img-a171a17654d1.webp 960w, assets/img-ec723af5e2fc.webp 1920w" sizes="(max-width:760px) 46vw, 240px" alt="Página inicial da prévia do Aquaventuras Park" width="1920" height="1006" decoding="async" style="object-position:50% 0%"></span>
-        <span class="cat-foot">Sites institucionais <span class="arr" aria-hidden="true">↗</span></span>
+      <a class="cat-card" style="--ci:1" href="https://mateuzl.github.io/previews/projetos/aquaventuras-park/" target="_blank" rel="noopener" aria-label="Abrir a prévia do site do Aquaventuras Park">
+        <span class="cat-media"><img loading="lazy" decoding="async" src="assets/asset-a171a17654d1af79.webp" srcset="assets/asset-a171a17654d1af79.webp 960w, assets/asset-ec723af5e2fcfb4c.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia do Aquaventuras Park" width="1920" height="1006" decoding="async" style="object-position:50% 0%"></span>
+        <span class="cat-foot"><span><span class="cat-name">Aquaventuras Park</span><span class="cat-seg">Site · Parque aquático</span></span><span class="arr" aria-hidden="true">↗</span></span>
       </a>
-      <a class="cat-card" style="--ci:2" href="#orcamento" data-tipo="um vídeo motion">
-        <span class="cat-media"><img loading="lazy" src="assets/img-312be78cecb8.webp" srcset="assets/img-312be78cecb8.webp 960w, assets/img-55039a3a98c7.webp 1920w" sizes="(max-width:760px) 46vw, 240px" alt="Página inicial da prévia do Balneário Iracema" width="1920" height="1006" decoding="async" style="object-position:50% 0%"></span>
-        <span class="cat-foot">Vídeos motion <span class="arr" aria-hidden="true">↗</span></span>
+      <a class="cat-card" style="--ci:2" href="https://mateuzl.github.io/previews/projetos/balneario-iracema/" target="_blank" rel="noopener" aria-label="Abrir a prévia do site do Balneário Iracema">
+        <span class="cat-media"><img loading="lazy" decoding="async" src="assets/asset-312be78cecb824c2.webp" srcset="assets/asset-312be78cecb824c2.webp 960w, assets/asset-55039a3a98c7dd17.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia do Balneário Iracema" width="1920" height="1006" decoding="async" style="object-position:50% 0%"></span>
+        <span class="cat-foot"><span><span class="cat-name">Balneário Iracema</span><span class="cat-seg">Site · Balneário</span></span><span class="arr" aria-hidden="true">↗</span></span>
       </a>
-      <a class="cat-card" style="--ci:3" href="#orcamento" data-tipo="SEO e auditoria">
-        <span class="cat-media"><img loading="lazy" src="assets/img-df6fabf9575e.webp" srcset="assets/img-df6fabf9575e.webp 960w, assets/img-7c0332336e5e.webp 1920w" sizes="(max-width:760px) 46vw, 240px" alt="Página inicial da prévia da GSolar Energia Solar" width="1920" height="1006" decoding="async" style="object-position:50% 0%"></span>
-        <span class="cat-foot">SEO e auditoria <span class="arr" aria-hidden="true">↗</span></span>
+      <a class="cat-card" style="--ci:3" href="https://mateuzl.github.io/previews/projetos/fazenda-piana/" target="_blank" rel="noopener" aria-label="Abrir a prévia do site da Fazenda Piana">
+        <span class="cat-media"><img src="assets/asset-afaba5d51487881d.webp" srcset="assets/asset-afaba5d51487881d.webp 960w, assets/asset-2ecf09f742b582c4.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia da Fazenda Piana" width="1920" height="1006" decoding="async" loading="lazy" style="object-position:50% 0%"></span>
+        <span class="cat-foot"><span><span class="cat-name">Fazenda Piana</span><span class="cat-seg">Site · Turismo rural</span></span><span class="arr" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="cat-card" style="--ci:4" href="https://mateuzl.github.io/previews/projetos/gsolar-energia-solar/" target="_blank" rel="noopener" aria-label="Abrir a prévia do site da GSolar Energia Solar">
+        <span class="cat-media"><img src="assets/asset-df6fabf9575e6cb5.webp" srcset="assets/asset-df6fabf9575e6cb5.webp 960w, assets/asset-7c0332336e5e3773.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia da GSolar Energia Solar" width="1920" height="1006" decoding="async" loading="lazy" style="object-position:50% 0%"></span>
+        <span class="cat-foot"><span><span class="cat-name">GSolar Energia Solar</span><span class="cat-seg">Site · Energia solar</span></span><span class="arr" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="cat-card" style="--ci:5" href="https://mateuzl.github.io/previews/projetos/joicetur-pantanal-2027/" target="_blank" rel="noopener" aria-label="Abrir a prévia do site da Joicetur Pantanal 2027">
+        <span class="cat-media"><img src="assets/asset-6ae218d306532ebc.webp" srcset="assets/asset-6ae218d306532ebc.webp 960w, assets/asset-9009a6936ed07576.webp 1920w" sizes="(max-width:760px) 46vw, 360px" alt="Página inicial da prévia da Joicetur Pantanal 2027" width="1920" height="1006" decoding="async" loading="lazy" style="object-position:50% 0%"></span>
+        <span class="cat-foot"><span><span class="cat-name">Joicetur Pantanal 2027</span><span class="cat-seg">Site · Pantanal</span></span><span class="arr" aria-hidden="true">↗</span></span>
       </a>
     </div>
 
@@ -871,22 +1058,22 @@
   </div>
 </header>
 
-<div class="ticker" aria-hidden="true">
+<div class="ticker-wrap"><div class="ticker" aria-hidden="true">
   <div class="ticker-track" id="tickerTrack">
     <span>Landing pages</span><i>◆</i><span>Sites institucionais</span><i>◆</i><span>Vídeo motion</span><i>◆</i><span>SEO</span><i>◆</i><span>Atendimento online</span><i>◆</i>
   </div>
-</div>
+</div></div>
 
 <main>
 <section id="projetos">
   <div class="wrap">
-    <div class="center reveal">
+    <div class="center reveal" data-anim="zoom">
       <p class="mono" style="color:var(--muted)"><b style="color:var(--navy-2)">01</b> ◆ Portfólio</p>
       <h2 class="poster" style="margin-top:24px">Projetos em destaque</h2>
       <p class="sec-sub">A capa de cada projeto é a página inicial dele, em Full HD. Toque em um card para abrir a prévia completa.</p>
     </div>
 
-    <div class="showcase reveal" id="showcase" role="region" aria-roledescription="carrossel" aria-label="Projetos em destaque">
+    <div class="showcase reveal" data-anim="media" data-delay="120" id="showcase" role="region" aria-roledescription="carrossel" aria-label="Projetos em destaque">
       <div class="sc-info">
         <span class="sc-cat" id="scCat">Estética · Prévia</span>
         <h3 class="sc-title" id="scTitle"><span id="scTitleText">Clínica Maristela Alberto</span></h3>
@@ -902,8 +1089,8 @@
             <span class="sc-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span id="scUrl">mateuzl.github.io/previews/projetos/clinica-maristela-alberto</span></span>
           </div>
           <div class="sc-viewport" id="scViewport">
-            <div class="sc-bg on" id="scBgA"><img src="assets/img-33cbaef501f8.webp" srcset="assets/img-33cbaef501f8.webp 960w, assets/img-a812ca351085.webp 1920w" sizes="(max-width:1020px) 92vw, 760px" alt="Página inicial da prévia de Clínica Maristela Alberto" width="1920" height="1006" loading="lazy" decoding="async"></div>
-            <div class="sc-bg" id="scBgB"><img src="assets/img-694a515c2c14.webp" alt="" width="1920" height="1006" loading="lazy" decoding="async"></div>
+            <div class="sc-bg on" id="scBgA"><img src="assets/asset-33cbaef501f86e0f.webp" srcset="assets/asset-33cbaef501f86e0f.webp 960w, assets/asset-a812ca351085c6c0.webp 1920w" sizes="(max-width:1020px) 92vw, 760px" alt="Página inicial da prévia de Clínica Maristela Alberto" width="1920" height="1006" loading="lazy" decoding="async"></div>
+            <div class="sc-bg" id="scBgB"><img src="assets/asset-694a515c2c140c6d.webp" alt="" width="1920" height="1006" loading="lazy" decoding="async"></div>
           </div>
         </div>
       </div>
@@ -939,23 +1126,27 @@
   </div>
 </section>
 
+<div class="sec-divider" style="--sd-m:-52px" aria-hidden="true"><span class="sd-dot sd-dot-l"></span><span class="sd-diamond"></span><span class="sd-dot sd-dot-r"></span></div>
+
 <section class="manifesto" id="manifesto">
   <div class="wrap">
-    <span class="mono reveal"><b>◆</b> Manifesto</span>
+    <span class="mono reveal" data-anim="left"><b>◆</b> Manifesto</span>
     <p class="mani-text" id="maniText">Seu cliente decide em segundos. Eu crio a página que faz ele <span class="hl">ficar</span>, <span class="hl">confiar</span> e chamar no <span class="script">WhatsApp</span> — com a cara da sua empresa, sem informação inventada.</p>
-    <img class="mani-logo reveal" src="assets/img-3fb38052d1a3.svg" alt="" width="457" height="473" loading="lazy" decoding="async">
+    <img class="mani-logo reveal" data-anim="zoom" src="assets/asset-3fb38052d1a3c89e.svg" alt="" width="457" height="473" loading="lazy" decoding="async">
   </div>
 </section>
 
+<div class="sec-divider" data-dir="reverse" style="--sd-m:-30px" aria-hidden="true"><span class="sd-dot sd-dot-l"></span><span class="sd-diamond"></span><span class="sd-dot sd-dot-r"></span></div>
+
 <section id="servicos">
   <div class="wrap">
-    <div class="sec-tag mono reveal"><b>02</b> Serviços</div>
-    <h2 class="poster reveal">O que você<br>busca <em>hoje?</em></h2>
-    <p class="sec-sub reveal">Quatro frentes, direto ao ponto. Escolha uma e peça o orçamento já com o tipo selecionado.</p>
+    <div class="sec-tag mono reveal" data-anim="left"><b>02</b> Serviços</div>
+    <h2 class="poster reveal" data-delay="110">O que você<br>busca <em>hoje?</em></h2>
+    <p class="sec-sub reveal" data-delay="220">Quatro frentes, direto ao ponto. Escolha uma e peça o orçamento já com o tipo selecionado.</p>
 
     <div class="svc-stack">
       <article class="svc-card" style="--si:0">
-        <div class="svc-body">
+        <div class="svc-body reveal" data-anim="left">
           <div class="svc-top"><span class="svc-tag">página que vende</span></div>
           <h3>Landing pages</h3>
           <p>Página única e direta que apresenta o serviço e leva o visitante ao WhatsApp.</p>
@@ -969,11 +1160,11 @@
             <a class="link-mono" href="https://mateuzl.github.io/previews/projetos/clinica-maristela-alberto/" target="_blank" rel="noopener">Ver exemplo <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="svc-media"><img src="assets/img-33cbaef501f8.webp" srcset="assets/img-33cbaef501f8.webp 960w, assets/img-a812ca351085.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da Clínica Maristela Alberto" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
+        <div class="svc-media reveal" data-anim="media" data-delay="150"><img src="assets/asset-33cbaef501f86e0f.webp" srcset="assets/asset-33cbaef501f86e0f.webp 960w, assets/asset-a812ca351085c6c0.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da Clínica Maristela Alberto" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
       </article>
 
       <article class="svc-card" style="--si:1">
-        <div class="svc-body">
+        <div class="svc-body reveal" data-anim="left">
           <div class="svc-top"><span class="svc-tag">presença completa</span></div>
           <h3>Sites institucionais</h3>
           <p>O site completo da empresa: quem é, o que faz e como chamar.</p>
@@ -987,11 +1178,11 @@
             <a class="link-mono" href="https://mateuzl.github.io/previews/projetos/ressignificar-psicologia/" target="_blank" rel="noopener">Ver exemplo <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="svc-media"><img src="assets/img-150b4e19fb78.webp" srcset="assets/img-150b4e19fb78.webp 960w, assets/img-053e9505d3aa.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da Ressignificar Psicologia" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
+        <div class="svc-media reveal" data-anim="media" data-delay="150"><img src="assets/asset-150b4e19fb78192f.webp" srcset="assets/asset-150b4e19fb78192f.webp 960w, assets/asset-053e9505d3aa7826.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da Ressignificar Psicologia" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
       </article>
 
       <article class="svc-card" style="--si:2">
-        <div class="svc-body">
+        <div class="svc-body reveal" data-anim="left">
           <div class="svc-top"><span class="svc-tag">para postar e vender</span></div>
           <h3>Vídeos motion</h3>
           <p>Reels e apresentações com fotos reais e a logo da empresa, prontos para postar.</p>
@@ -1005,11 +1196,11 @@
             <a class="link-mono" href="https://mateuzl.github.io/previews/projetos/joicetur-pantanal-2027/" target="_blank" rel="noopener">Ver exemplo <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="svc-media"><img src="assets/img-6ae218d30653.webp" srcset="assets/img-6ae218d30653.webp 960w, assets/img-9009a6936ed0.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da Joicetur Pantanal 2027" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
+        <div class="svc-media reveal" data-anim="media" data-delay="150"><img src="assets/asset-6ae218d306532ebc.webp" srcset="assets/asset-6ae218d306532ebc.webp 960w, assets/asset-9009a6936ed07576.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da Joicetur Pantanal 2027" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
       </article>
 
       <article class="svc-card" style="--si:3">
-        <div class="svc-body">
+        <div class="svc-body reveal" data-anim="left">
           <div class="svc-top"><span class="svc-tag">ser encontrado</span></div>
           <h3>SEO e auditoria</h3>
           <p>Para o site ser encontrado no Google e abrir rápido no celular.</p>
@@ -1023,16 +1214,18 @@
             <a class="link-mono" href="https://mateuzl.github.io/previews/projetos/gsolar-energia-solar/" target="_blank" rel="noopener">Ver exemplo <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="svc-media"><img src="assets/img-df6fabf9575e.webp" srcset="assets/img-df6fabf9575e.webp 960w, assets/img-7c0332336e5e.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da GSolar Energia Solar" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
+        <div class="svc-media reveal" data-anim="media" data-delay="150"><img src="assets/asset-df6fabf9575e6cb5.webp" srcset="assets/asset-df6fabf9575e6cb5.webp 960w, assets/asset-7c0332336e5e3773.webp 1920w" sizes="(max-width:1020px) 92vw, 560px" alt="Página inicial da prévia da GSolar Energia Solar" width="1920" height="1006" loading="lazy" decoding="async" style="object-position:50% 0%"></div>
       </article>
     </div>
     <p class="svc-note">Não sabe por onde começar? <a href="https://wa.me/5511958161406?text=Ol%C3%A1%2C%20Mateus!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20minha%20empresa." target="_blank" rel="noopener">Me chama no WhatsApp</a> que eu indico o caminho mais direto.</p>
   </div>
 </section>
 
+<div class="sec-divider" style="--sd-m:-52px" aria-hidden="true"><span class="sd-dot sd-dot-l"></span><span class="sd-diamond"></span><span class="sd-dot sd-dot-r"></span></div>
+
 <section id="diferenciais">
   <div class="wrap">
-    <div class="sec-tag mono reveal"><b>◆</b> Diferenciais</div>
+    <div class="sec-tag mono reveal" data-anim="left"><b>◆</b> Diferenciais</div>
     <div class="diff-grid">
       <div class="diff-word-wrap">
         <div class="diff-word" id="diffWord">Estratégia</div>
@@ -1059,11 +1252,13 @@
   </div>
 </section>
 
+<div class="sec-divider" data-dir="reverse" style="--sd-m:-40px" aria-hidden="true"><span class="sd-dot sd-dot-l"></span><span class="sd-diamond"></span><span class="sd-dot sd-dot-r"></span></div>
+
 <div class="process-outer" id="processo">
-  <section class="process-sec" style="padding-top:clamp(56px,7vw,96px)">
-    <div class="sec-tag mono reveal"><b>03</b> Metodologia</div>
-    <h2 class="poster reveal">Como<br><span class="out">trabalho</span></h2>
-    <p class="sec-sub reveal">Do primeiro olhar até o site no ar, sem complicação.</p>
+  <section class="process-sec reveal" data-anim="media" style="padding-top:clamp(56px,7vw,96px)">
+    <div class="sec-tag mono reveal" data-anim="left"><b>03</b> Metodologia</div>
+    <h2 class="poster reveal" data-delay="110">Como<br><span class="out">trabalho</span></h2>
+    <p class="sec-sub reveal" data-delay="220">Do primeiro olhar até o site no ar, sem complicação.</p>
     <div class="steps" id="timeline">
       <svg class="tl-svg tl-svg-h" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true">
         <path class="tl-track" d="M-30,32 C60,62 220,2 314,32 C408,62 524,2 618,32 C712,62 828,2 921,32 C1014,62 1130,8 1230,32" pathLength="1" vector-effect="non-scaling-stroke"/>
@@ -1106,7 +1301,7 @@
         </div>
       </div>
     </div>
-    <div class="tl-cta reveal">
+    <div class="tl-cta reveal" data-anim="zoom">
       <div>
         <h3>Pronto para <em>começar?</em></h3>
         <p>Escolha o tipo de projeto, veja a estimativa e envie pelo WhatsApp — sem compromisso.</p>
@@ -1118,16 +1313,18 @@
   </section>
 </div>
 
+<div class="sec-divider" style="--sd-m:-40px" aria-hidden="true"><span class="sd-dot sd-dot-l"></span><span class="sd-diamond"></span><span class="sd-dot sd-dot-r"></span></div>
+
 <section id="sobre">
   <div class="wrap">
-    <div class="sec-tag mono reveal"><b>04</b> Sobre</div>
-    <h2 class="poster reveal">Prazer,<br><em>Mateus Leite</em></h2>
+    <div class="sec-tag mono reveal" data-anim="left"><b>04</b> Sobre</div>
+    <h2 class="poster reveal" data-delay="110">Prazer,<br><em>Mateus Leite</em></h2>
     <div class="about">
-      <figure class="about-photo reveal">
-        <img class="photo" src="assets/img-2103e3dd33ac.webp" srcset="assets/img-2103e3dd33ac.webp 640w, assets/img-f534d618b524.webp 960w" sizes="(max-width:1020px) 440px, 520px" width="960" height="1056" alt="Foto real de Mateus Leite, desenvolvedor web, de camiseta preta e correntinha de prata" loading="lazy" decoding="async">
+      <figure class="about-photo reveal" data-anim="media">
+        <img class="photo" src="assets/asset-2103e3dd33aca89c.webp" srcset="assets/asset-2103e3dd33aca89c.webp 640w, assets/asset-f534d618b524575e.webp 960w" sizes="(max-width:1020px) 440px, 520px" width="960" height="1056" alt="Foto real de Mateus Leite, desenvolvedor web, de camiseta preta e correntinha de prata" loading="lazy" decoding="async">
         <figcaption><b>Mateus Leite</b><span class="role">Desenvolvedor · Atendimento online</span></figcaption>
       </figure>
-      <div class="reveal">
+      <div class="reveal" data-anim="right" data-delay="140">
         <p>Sou <strong>Mateus Leite</strong>, desenvolvedor web. Crio sites, landing pages e vídeos para empresas de todo o Brasil serem encontradas e receberem clientes pelo WhatsApp.</p>
         <p>Estudo <strong>Técnico em Desenvolvimento de Sistemas no Senac</strong> e já publiquei um sistema em Python e Flask com MySQL. Cada prévia acima nasce de uma empresa real, com foto real e identidade própria.</p>
         <p>Compromisso simples: <strong>nada de informação inventada</strong> — preço, horário e serviço só entram confirmados por você.</p>
@@ -1148,15 +1345,17 @@
   </div>
 </section>
 
+<div class="sec-divider" data-dir="reverse" style="--sd-m:-52px" aria-hidden="true"><span class="sd-dot sd-dot-l"></span><span class="sd-diamond"></span><span class="sd-dot sd-dot-r"></span></div>
+
 <section id="orcamento">
   <div class="wrap">
-    <div class="center reveal">
+    <div class="center reveal" data-anim="zoom">
       <p class="mono" style="color:var(--muted)"><b style="color:var(--navy-2)">05</b> ◆ Orçamento</p>
       <h2 class="poster" style="margin-top:24px">Peça um <em>orçamento</em></h2>
       <p class="sec-sub">Escolha o projeto, deixe seu nome e sua cidade e envie. Sem compromisso.</p>
     </div>
 
-    <form class="quote-card reveal" id="quoteForm" novalidate>
+    <form class="quote-card reveal" data-anim="zoom" data-delay="120" id="quoteForm" novalidate>
       <span class="q-label" id="qTipoLabel">O que você quer criar?</span>
       <div class="q-chips" role="radiogroup" aria-labelledby="qTipoLabel">
         <label class="q-chip"><input type="radio" name="tipo" value="uma landing page"><span>Landing page</span></label>
@@ -1193,10 +1392,12 @@
   </div>
 </section>
 
+<div class="sec-divider" style="--sd-m:-36px" aria-hidden="true"><span class="sd-dot sd-dot-l"></span><span class="sd-diamond"></span><span class="sd-dot sd-dot-r"></span></div>
+
 <section id="contato" style="padding-top:30px">
   <div class="wrap">
-    <div class="contact reveal">
-      <img class="contact-logo" src="assets/img-3fb38052d1a3.svg" alt="Logo de Mateus Leite" width="457" height="473" loading="lazy" decoding="async">
+    <div class="contact reveal" data-anim="zoom">
+      <img class="contact-logo" src="assets/asset-3fb38052d1a3c89e.svg" alt="Logo de Mateus Leite" width="457" height="473" loading="lazy" decoding="async">
       <p class="contact-script" aria-hidden="true">vamos conversar?</p>
       <h2 class="poster">Sua empresa merece um site <em>à altura dela</em></h2>
       <p>Me chama no WhatsApp e eu monto uma prévia para você ver como ficaria — sem compromisso, de onde você estiver.</p>
@@ -1220,7 +1421,7 @@
 
 <footer>
   <div class="wrap foot-in">
-    <span class="foot-brand"><img class="foot-logo" src="assets/img-3fb38052d1a3.svg" alt="" width="457" height="473" loading="lazy" decoding="async"><b>Mateus Leite</b></span>
+    <span class="foot-brand"><img class="foot-logo" src="assets/asset-3fb38052d1a3c89e.svg" alt="" width="457" height="473" loading="lazy" decoding="async"><b>Mateus Leite</b></span>
     <span>Sites e vídeos para empresas de todo o Brasil</span>
     <span class="note"><a href="https://wa.me/5511958161406" target="_blank" rel="noopener"><svg class="wa-ico wa-ico-sm" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg> WhatsApp (11) 95816-1406</a></span>
   </div>
@@ -1362,6 +1563,25 @@
     heroSection.addEventListener('pointercancel', tiltRest, { passive: true });
   }
 
+  /* ============ cards da capa: inclinação 3D seguindo o mouse ============ */
+  if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.cat-card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+        var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+        card.classList.add('tilting');
+        card.style.setProperty('--ty', (nx * 7).toFixed(2) + 'deg');
+        card.style.setProperty('--tx', (-ny * 6).toFixed(2) + 'deg');
+      }, { passive: true });
+      card.addEventListener('pointerleave', function () {
+        card.classList.remove('tilting');
+        card.style.setProperty('--tx', '0deg');
+        card.style.setProperty('--ty', '0deg');
+      });
+    });
+  }
+
   /* letreiro: duplica o conteúdo para o loop fechar sem salto */
   var ticker = document.getElementById('tickerTrack');
   if (ticker) ticker.innerHTML += ticker.innerHTML;
@@ -1370,55 +1590,55 @@
   var PROJECTS = [
     { name: 'Clínica Maristela Alberto', cat: 'Estética',
       desc: 'Landing page de estética facial e corporal, com procedimentos, resultados e agendamento pelo WhatsApp.',
-      img: 'assets/img-a812ca351085.webp', pos: '50% 0%', tpos: '50% 0%',
+      img: 'assets/asset-a812ca351085c6c0.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/clinica-maristela-alberto/' },
     { name: 'Clínica Maiara Almeida', cat: 'Harmonização',
       desc: 'Site institucional em verde-petróleo, com vídeos de procedimentos, premiação e resultados.',
-      img: 'assets/img-423d8980da12.webp', pos: '50% 0%', tpos: '50% 0%',
+      img: 'assets/asset-423d8980da123866.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/clinica-maiara-almeida/' },
     { name: 'GSolar Energia Solar', cat: 'Energia solar',
       desc: 'Página comercial com projetos executados e pedido de orçamento pelo WhatsApp.',
-      img: 'assets/img-7c0332336e5e.webp', pos: '50% 0%', tpos: '50% 0%',
+      img: 'assets/asset-7c0332336e5e3773.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/gsolar-energia-solar/' },
     { name: 'Pousada Pindorama', cat: 'Pousada · Pesca no Pantanal',
       desc: 'Hospedagem e pesca esportiva no Pantanal, com estrutura, quartos e reservas.',
-      img: 'assets/img-75f699159238.webp', pos: '50% 0%', tpos: '50% 0%',
+      img: 'assets/asset-75f6991592389392.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/pousada-pindorama/' },
     { name: 'Joicetur Pantanal 2027', cat: 'Turismo · Pantanal 2027',
       desc: 'Site institucional de barcos-hotéis e pesca no Pantanal para a temporada 2027.',
-      img: 'assets/img-9009a6936ed0.webp', pos: '50% 0%', tpos: '50% 0%',
+      img: 'assets/asset-9009a6936ed07576.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/joicetur-pantanal-2027/' },
     { name: 'Clínica Maiara Lima', cat: 'Estética · Harmonização',
       desc: 'Procedimentos com foto, antes e depois comparável e depoimentos reais, com consulta de valores pelo WhatsApp.',
-      img: 'assets/img-538f92b7f7ab.webp', pos: '50% 0%', tpos: '50% 0%',
+      img: 'assets/asset-538f92b7f7ab098a.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/clinica-maiara-lima/' },
     { name: 'Clínica Flávia Marinho', cat: 'Dermatologia',
       desc: 'Site institucional de dermatologia com especialidades, protocolos e agendamento pelo WhatsApp.',
-      img: 'assets/img-390b0c140333.webp', pos: '50% 0%', tpos: '50% 0%',
+      img: 'assets/asset-390b0c1403333ea9.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/clinica-flavia-marinho/' },
     { name: 'Ressignificar Psicologia', cat: 'Psicologia',
       desc: 'Clínica de psicologia com atendimentos por público, equipe com CRP e formulário direto para o WhatsApp.',
-      img: 'assets/img-053e9505d3aa.webp', pos: '50% 0%', tpos: '50% 0%',
+      img: 'assets/asset-053e9505d3aa7826.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/ressignificar-psicologia/' },
     { name: 'Clínica Psiquê Corumbá', cat: 'Psicologia',
       desc: 'A casa da escuta: equipe completa com CRP e agendamento por profissional pelo WhatsApp.',
-      img: 'assets/img-09ca702d1b3f.webp', pos: '50% 0%', tpos: '50% 0%',
+      img: 'assets/asset-09ca702d1b3f2d85.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/clinica-psique-corumba/' },
     { name: 'Balneário Iracema', cat: 'Balneário · Ecoturismo',
       desc: 'Balneário ecológico em Corumbá com lago, natureza e galeria em vídeo, horário, como chegar e WhatsApp.',
-      img: 'assets/img-55039a3a98c7.webp', pos: '50% 0%', tpos: '50% 0%',
+      img: 'assets/asset-55039a3a98c7dd17.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/balneario-iracema/' },
     { name: 'Aquaventuras Park', cat: 'Balneário · Parque aquático',
       desc: 'Balneário bilíngue em Puerto Quijarro, a 10 minutos da fronteira com Corumbá: piscinas, cinco tobogãs de 15 metros, galeria do público e como chegar.',
-      img: 'assets/img-ec723af5e2fc.webp', pos: '50% 0%', tpos: '50% 0%',
+      img: 'assets/asset-ec723af5e2fcfb4c.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/aquaventuras-park/' },
     { name: 'Refrigeração Pantanal', cat: 'Ar-condicionado · Assistência',
       desc: 'Assistência autorizada no Centro de Corumbá: instalação, higienização e conserto de ar-condicionado, com orçamento pelo WhatsApp.',
-      img: 'assets/img-35535322e9c4.webp', pos: '50% 0%', tpos: '50% 0%',
+      img: 'assets/asset-35535322e9c4f643.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/refrigeracao-pantanal/' },
     { name: 'Fazenda Piana', cat: 'Turismo rural · Sidrolândia',
       desc: 'Turismo rural a cerca de 40 km de Campo Grande: lago, piscinas e atrações, valores, galeria e como chegar — em português e inglês.',
-      img: 'assets/img-2ecf09f742b5.webp', pos: '50% 0%', tpos: '50% 0%',
+      img: 'assets/asset-2ecf09f742b582c4.webp', pos: '50% 0%', tpos: '50% 0%',
       url: 'https://mateuzl.github.io/previews/projetos/fazenda-piana/' }
   ];
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -1436,6 +1656,8 @@
     PROJECTS.forEach(function (p, i) {
       var a = document.createElement('a');
       a.className = 'proj-card reveal';
+      a.setAttribute('data-anim', i % 3 === 0 ? 'left' : (i % 3 === 2 ? 'right' : 'up'));
+      a.setAttribute('data-delay', (i % 3) * 110);
       a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
       a.innerHTML =
         '<span class="proj-media"><img alt="" width="1920" height="1006" loading="lazy" decoding="async"></span>' +
@@ -1453,6 +1675,8 @@
     });
     var cta = document.createElement('a');
     cta.className = 'proj-cta reveal';
+    cta.setAttribute('data-anim', 'zoom');
+    cta.setAttribute('data-delay', 220);
     cta.href = '#orcamento';
     cta.innerHTML =
       '<span class="mono">◆ O próximo</span>' +
@@ -1750,33 +1974,45 @@
     diffItems.forEach(function (d) { diffIO.observe(d); });
   }
 
-  /* ============ reveal no scroll (stagger) ============ */
+  /* ============ transição entre seções: reveal com cascata ============
+     Cada bloco entra com a direção do data-anim e o atraso do
+     data-delay (cascata menor no celular). O atraso é limpo ao
+     fim da entrada para não pesar no hover depois. */
   var revealEls = document.querySelectorAll('.reveal');
+  function revealEl(el) {
+    if (!el.classList.contains('pre')) { el.dataset.revealed = '1'; return; }
+    var delay = parseInt(el.getAttribute('data-delay') || '0', 10) || 0;
+    if (window.innerWidth <= 760) {
+      delay = el.classList.contains('proj-card') ? 0 : Math.round(delay * 0.55);
+    }
+    el.dataset.revealed = '1';
+    el.style.transitionDelay = delay + 'ms';
+    el.classList.remove('pre');
+    setTimeout(function () { el.style.transitionDelay = ''; }, delay + 1250);
+  }
   if (!reduced && 'IntersectionObserver' in window) {
     var vh0 = window.innerHeight;
     revealEls.forEach(function (el) {
       if (el.getBoundingClientRect().top > vh0 * 0.94) el.classList.add('pre');
+      else el.dataset.revealed = '1';
     });
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry, i) {
+      entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.dataset.revealed = '1';
-          entry.target.style.transitionDelay = (i % 4) * 90 + 'ms';
-          entry.target.classList.remove('pre');
+          revealEl(entry.target);
           io.unobserve(entry.target);
         }
       });
     }, { threshold: 0.08, rootMargin: '0px 0px 12% 0px' });
     revealEls.forEach(function (el) { io.observe(el); });
+    /* rede de segurança: nada fica escondido se o observer falhar */
     var revealSweep = setInterval(function () {
       var pending = false;
       revealEls.forEach(function (el) { if (el.classList.contains('pre')) pending = true; });
       if (!pending) { clearInterval(revealSweep); return; }
       revealEls.forEach(function (el) {
         if (el.classList.contains('pre') &&
-            el.getBoundingClientRect().top < window.innerHeight * 0.92) {
-          el.dataset.revealed = '1'; el.classList.remove('pre');
-        }
+            el.getBoundingClientRect().top < window.innerHeight * 0.92) revealEl(el);
       });
     }, 1600);
     var ticking = false;
@@ -1792,6 +2028,43 @@
         });
       });
     }, { passive: true });
+  }
+
+  /* ============ divisores entre seções + barra de progresso ============
+     O losango atravessa a linha conforme a rolagem passa de uma
+     seção para a outra (scrub, nos dois sentidos); a barra no topo
+     mostra o avanço da página inteira. */
+  var dividers = document.querySelectorAll('.sec-divider');
+  var progressBar = document.getElementById('scrollProgress');
+  if (!reduced && (dividers.length || progressBar)) {
+    var divTick = false;
+    function divSync() {
+      divTick = false;
+      var vh = window.innerHeight || 800;
+      dividers.forEach(function (d) {
+        var r = d.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > vh + 80) {
+          d.style.setProperty('--sdp', r.bottom < 0 ? 1 : 0);
+          return;
+        }
+        var prog = (vh * 0.88 - r.top) / (vh * 0.72);
+        prog = Math.min(Math.max(prog, 0), 1);
+        /* suaviza as pontas para o losango não bater seco */
+        prog = prog * prog * (3 - 2 * prog);
+        d.style.setProperty('--sdp', prog.toFixed(3));
+      });
+      if (progressBar) {
+        var max = document.documentElement.scrollHeight - vh;
+        var p = max > 0 ? Math.min(Math.max((window.scrollY || 0) / max, 0), 1) : 0;
+        progressBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      }
+    }
+    window.addEventListener('scroll', function () {
+      if (!divTick) { divTick = true; requestAnimationFrame(divSync); }
+    }, { passive: true });
+    window.addEventListener('resize', divSync);
+    window.addEventListener('load', divSync);
+    divSync();
   }
 
   /* ============ WhatsApp flutuante: só entre hero e contato ============ */
