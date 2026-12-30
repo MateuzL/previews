@@ -3873,3 +3873,17 @@ section { padding-block: clamp(64px, 7vw, 104px); }
   .ba-grid figure { grid-column: span 3; }
   .book-info { margin-top: 8px; }
 }
+
+/* Ícones (família única, traço fino) — organizar sem poluir */
+.ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ico-s { width: 16px; height: 16px; }
+.ico-btn { width: 18px; height: 18px; margin-right: 9px; vertical-align: -3px; }
+.p-ico { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(15,39,31,.25); border-radius: 50%; color: var(--petrol); align-self: center; transition: background .4s, color .4s; }
+details.proc[open] .p-ico { background: var(--petrol); color: var(--cap-claro); }
+.hero-proof span { display: inline-flex; align-items: center; gap: 7px; }
+.fact-h, .info-h, .proof-line { display: flex; align-items: center; gap: 8px; }
+.proof-line { margin: 0; }
+@media (max-width: 640px) {
+  details.proc summary { grid-template-columns: 44px 1fr auto 28px; gap: 12px; }
+  .p-ico { width: 40px; height: 40px; }
+}

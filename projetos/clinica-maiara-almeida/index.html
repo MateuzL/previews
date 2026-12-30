@@ -32,7 +32,7 @@
        CLÍNICA MAIARA ALMEIDA — index.html: só estrutura e conteúdo (prévia)
        Manutenção rápida:
        · WhatsApp da clínica: busque 5567998285784 (HTML + CONFIG em assets/script.js)
-       · Preços: seção Procedimentos E opções do formulário (2 lugares)
+       · Preços: só na seção Procedimentos
        · Visual/cores/fontes: assets/style.css (variáveis na seção 0)
        · Comportamento/motion: assets/script.js (módulos numerados)
        ================================================================ -->
@@ -41,6 +41,18 @@
   <svg class="svg-defs" width="0" height="0" aria-hidden="true">
     <defs>
       <path id="marca" d="M58 122 C22 96 10 68 24 44 C36 24 58 28 64 50 C68 24 92 8 110 24 C130 42 116 88 64 130 M64 50 C72 72 70 96 52 114" />
+      <!-- Ícones: família única, traço fino (viewBox 24) -->
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 12 4 20 4c0 8-6 15-15 15z"/><path d="M5 19c3-6 7-10 11-12"/></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3 4.5 6 8.2 6 11a6 6 0 1 1-12 0c0-2.8 3-6.5 6-11z"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9.5 13l2 2 3.5-4"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></symbol>
     </defs>
   </svg>
 
@@ -89,13 +101,13 @@
         </h1>
         <p class="hero-sub">Facial e corporal, micropigmentação, massagem e unhas — num só endereço.</p>
         <div class="hero-cta">
-          <a class="btn btn-dark" href="https://wa.me/5567998285784?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Maiara%20Almeida." target="_blank" rel="noopener">Agendar avaliação <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-dark" href="https://wa.me/5567998285784?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Maiara%20Almeida." target="_blank" rel="noopener"><svg class="ico ico-btn" aria-hidden="true"><use href="#i-chat"/></svg>Agendar avaliação <span class="arr" aria-hidden="true">→</span></a>
           <a class="link-u" href="#procedimentos">Ver procedimentos</a>
         </div>
         <p class="hero-proof mono">
-          <span><b>Prêmio Corumbá 2026</b></span>
-          <span><b>5,0</b> · 16 avaliações</span>
-          <span>Desde <b>2020</b></span>
+          <span><svg class="ico ico-s" aria-hidden="true"><use href="#i-award"/></svg><b>Prêmio Corumbá 2026</b></span>
+          <span><svg class="ico ico-s" aria-hidden="true"><use href="#i-star"/></svg><b>5,0</b> · 16 avaliações</span>
+          <span><svg class="ico ico-s" aria-hidden="true"><use href="#i-cal"/></svg>Desde <b>2020</b></span>
         </p>
       </div>
       <figure class="hero-photo">
@@ -107,8 +119,7 @@
     <!-- ===== 01 · Procedimentos principais e preços =====
          Cada categoria é um <details class="proc" data-img="N">; N é a posição
          da mídia correspondente na coluna .proc-photo (desktop). No mobile a
-         mídia aparece dentro do próprio item (.ph-m). Ao trocar preço aqui,
-         trocar também na opção equivalente do formulário. -->
+         mídia aparece dentro do próprio item (.ph-m). -->
     <section id="procedimentos">
       <div class="wrap">
         <div class="sec-head rv">
@@ -138,7 +149,7 @@
 
             <details class="proc" data-img="0" open>
               <summary>
-                <span class="no mono">01</span>
+                <span class="p-ico"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
                 <h3>Estética <em>facial</em></h3>
                 <span class="area mono">Rosto · pele</span>
                 <span class="plus" aria-hidden="true">+</span>
@@ -165,7 +176,7 @@
 
             <details class="proc" data-img="1">
               <summary>
-                <span class="no mono">02</span>
+                <span class="p-ico"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg></span>
                 <h3>Lábios &amp; <em>micropigmentação</em></h3>
                 <span class="area mono">Cor · contorno</span>
                 <span class="plus" aria-hidden="true">+</span>
@@ -188,7 +199,7 @@
 
             <details class="proc" data-img="2">
               <summary>
-                <span class="no mono">03</span>
+                <span class="p-ico"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg></span>
                 <h3>Corporal &amp; <em>massagem</em></h3>
                 <span class="area mono">Corpo · bem-estar</span>
                 <span class="plus" aria-hidden="true">+</span>
@@ -212,7 +223,7 @@
 
             <details class="proc" data-img="3">
               <summary>
-                <span class="no mono">04</span>
+                <span class="p-ico"><svg class="ico" aria-hidden="true"><use href="#i-drop"/></svg></span>
                 <h3><em>Unhas</em></h3>
                 <span class="area mono">Mãos · pés</span>
                 <span class="plus" aria-hidden="true">+</span>
@@ -289,11 +300,11 @@
             <p class="team-line">Equipe completa num só endereço: biomédica, fisioterapeuta e manicure.</p>
             <div class="facts">
               <div class="fact">
-                <span class="mono">Desde 2020</span>
+                <span class="mono fact-h"><svg class="ico ico-s" aria-hidden="true"><use href="#i-cal"/></svg>Desde 2020</span>
                 <p>Clientela construída no boca a boca, em Ladário e Corumbá.</p>
               </div>
               <div class="fact">
-                <span class="mono">Avaliação primeiro</span>
+                <span class="mono fact-h"><svg class="ico ico-s" aria-hidden="true"><use href="#i-check"/></svg>Avaliação primeiro</span>
                 <p>Plano e valores explicados antes de você decidir.</p>
               </div>
             </div>
@@ -317,7 +328,7 @@
       </div>
     </div>
 
-    <!-- ===== 03 · Prêmio e prova ===== -->, avaliações e antes/depois ===== -->
+    <!-- ===== 03 · Prêmio e prova: avaliações e antes/depois ===== -->
     <section id="avaliacoes" class="award">
       <div class="wrap">
         <div class="award-grid">
@@ -341,7 +352,7 @@
             <h2><span class="tl"><span>Prêmio Corumbá <em>2026</em></span></span></h2>
             <p>Empreendedorismo, Criatividade e Inovação — o primeiro prêmio dela como empresária, pelo trabalho construído desde 2020 em Ladário.</p>
             <p class="stars" role="img" aria-label="Cinco de cinco estrelas">★★★★★</p>
-            <p><strong>Nota 5,0</strong> em 16 avaliações.</p>
+            <p class="proof-line"><svg class="ico ico-s" aria-hidden="true"><use href="#i-star"/></svg><span><strong>Nota 5,0</strong> em 16 avaliações.</span></p>
             <p class="bigquote">“A melhor clínica de beleza da região!!!!”</p>
             <p class="quote-who mono">Aline</p>
           </div>
@@ -393,21 +404,21 @@
             </h2>
             <p class="sub">Chama no WhatsApp, conta o que você quer e a clínica confirma o melhor horário. Sem compromisso.</p>
             <div class="book-cta">
-              <a class="btn btn-paper" href="https://wa.me/5567998285784?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Maiara%20Almeida." target="_blank" rel="noopener">WhatsApp (67) 99828-5784</a>
+              <a class="btn btn-paper" href="https://wa.me/5567998285784?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Maiara%20Almeida." target="_blank" rel="noopener"><svg class="ico ico-btn" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp (67) 99828-5784</a>
               <a class="link-u" href="https://online.maapp.com.br/esteticamaiaraalmeida" target="_blank" rel="noopener">Agendar online ↗</a>
             </div>
           </div>
           <div class="book-info rv d1">
               <div>
-                <h3>Endereço</h3>
+                <h3 class="info-h"><svg class="ico ico-s" aria-hidden="true"><use href="#i-pin"/></svg>Endereço</h3>
                 <p>Rua Nossa Sra. dos Navegantes, 80<br>Santo Antônio · Ladário-MS · 79370-000</p>
               </div>
               <div>
-                <h3>Horário</h3>
+                <h3 class="info-h"><svg class="ico ico-s" aria-hidden="true"><use href="#i-clock"/></svg>Horário</h3>
                 <p>Terça a sexta · 9h–11h e 13h–18h<br>Sábado · 9h–11h e 13h–17h<br><span class="note-hours">Com hora marcada.</span></p>
               </div>
               <div>
-                <h3>Contato</h3>
+                <h3 class="info-h"><svg class="ico ico-s" aria-hidden="true"><use href="#i-chat"/></svg>Contato</h3>
                 <p><a href="https://wa.me/5567998285784" target="_blank" rel="noopener">WhatsApp (67) 99828-5784</a><br><a href="https://www.instagram.com/esteticamaiaraalmeida/" target="_blank" rel="noopener">Instagram @esteticamaiaraalmeida</a></p>
               </div>
           </div>
