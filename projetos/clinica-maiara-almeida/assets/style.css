@@ -3496,3 +3496,12 @@ footer { padding: 60px 0 44px; }
   .clinic-photo .ph { aspect-ratio: 4/3.95; }
   .clinic-photo img { object-position: center 52%; }
 }
+
+/* Estética facial: vídeo só do produto caindo sobre o rosto (5,25s–10,65s,
+   topo vazio cortado na fonte). Desktop mostra frasco e queixo inteiros;
+   no mobile a caixa do facial fica mais alta para não cortar o rosto. */
+.proc-photo .crop-facial { object-position: center 40%; }
+@media (max-width: 1020px) {
+  .proc-body .ph-m:has(.crop-facial) { aspect-ratio: 4/4.8; }
+  .proc-body .ph-m .crop-facial { object-position: center 45%; }
+}
