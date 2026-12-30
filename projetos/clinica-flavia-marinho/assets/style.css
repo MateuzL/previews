@@ -262,7 +262,10 @@ h3{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--grafite);
 @media (max-width:900px){
   .protocolos{grid-template-columns:1fr 1fr}
   .dra-grade{grid-template-columns:1fr}
-  .dra-foto{aspect-ratio:4/3;max-width:520px}
+  /* Retrato vertical no mobile: respiro acima da cabeça e ombros,
+     sem o corte apertado do 4/3 (desktop 3/4 intacto) */
+  .dra-foto{aspect-ratio:4/5;max-width:520px}
+  .dra-foto img{object-position:center 10%}
 }
 @media (max-width:820px){
   body{font-size:16px}
@@ -300,7 +303,12 @@ h3{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--grafite);
 }
 @media (max-width:460px){
   .protocolos{grid-template-columns:1fr}
-  .protocolo figure{aspect-ratio:16/10}
+  /* 5/4 (não 16/10): preserva o assunto das fotos quadradas.
+     Posição por foto só aqui — desktop 1/1 intacto. */
+  .protocolo figure{aspect-ratio:5/4}
+  .protocolo figure img.pos-m-ultra{object-position:center 35%} /* rosto + tela do Ultraformer inteiros */
+  .protocolo figure img.pos-m-topo{object-position:center top} /* cabeças inteiras (Sculptra, Laser) */
+  .protocolo figure img.pos-m-base{object-position:center bottom} /* lábios inteiros (Injetáveis) */
   .marca{font-size:16px}
 }
 
