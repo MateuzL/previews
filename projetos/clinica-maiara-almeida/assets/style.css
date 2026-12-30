@@ -3856,3 +3856,20 @@ img { height: auto; }
   .hero-proof span:first-child { padding-left: 0; }
   .facts { gap: 0 16px; }
 }
+
+/* ================================================================
+   24 · Versão enxuta (30/12/2026): objetivo único — agendar.
+   4 capítulos: Procedimentos → Sobre → Prêmio/prova → Agendar.
+   ================================================================ */
+.divide--salvia-areia { --from: var(--cap-salvia); --to: var(--cap-areia); }
+.divide--escuro-salvia { --from: var(--cap-escuro); --to: var(--cap-salvia); }
+.divide { height: clamp(72px, 8vw, 104px); }
+section { padding-block: clamp(64px, 7vw, 104px); }
+#procedimentos { padding-top: clamp(48px, 5vw, 72px); }
+.team-line { font-weight: 500; }
+.ba-grid figure { grid-column: span 3; }
+.book-info { margin-top: 0; align-self: center; }
+@media (max-width: 900px) {
+  .ba-grid figure { grid-column: span 3; }
+  .book-info { margin-top: 8px; }
+}
