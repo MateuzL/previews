@@ -571,3 +571,36 @@ summary .ic{color:var(--arara);width:22px;height:22px}
   .hero .s1,.hero .m1{opacity:1;transform:none}
   .hero .hero-dots,.hero .hero-dots-m{display:none}
 }
+
+/* ===== hero 30/12/2026 (2): reenquadramento desktop + mobile =====
+   Desktop: mesma sequencia de 5 fotos, zoom do looping reduzido
+   (scale 1 -> 1.015, nao corta cabecas/moldura), hero limitada a 52vw
+   (proporcao >= 1,92:1, quase o quadro inteiro das panoramicas 2:1) e
+   pontos focais revistos foto a foto. A arara desktop troca a panoramica
+   (cabeca cortada na propria fonte) por recorte 1300x650 da foto vertical
+   da arara-azul, espelhada para o assunto ficar a direita do texto, com
+   respiro acima da cabeca.
+   Mobile: as panoramicas nao sustentavam a faixa (recortes de 739-1035px
+   ampliados no Galaxy A55 e assuntos cortados). Entram fotos verticais
+   reais do acervo, recortes 1080x1123 (exibidos sem ampliar alem da
+   fonte): aerea do poco, rede na agua, arara-azul inteira, luau a noite
+   e moldura do mirante inteira com a visitante. Faixa de 104vw no topo,
+   degrade funde para o marinho solido onde comeca o texto; hero em
+   98svh para o texto nao subir sobre o assunto. Botoes, indicadores,
+   aviso no rodape e noindex preservados. */
+@keyframes heroLoop5{0%{opacity:0;transform:scale(1)}3.5%{opacity:1}20%{opacity:1}23.5%{opacity:0;transform:scale(1.015)}100%{opacity:0;transform:scale(1.015)}}
+@keyframes heroLoopM5{0%{opacity:0;transform:scale(.985) translateY(.8%)}4%{opacity:1}20%{opacity:1}24%{opacity:0;transform:scale(1) translateY(0)}100%{opacity:0;transform:scale(1) translateY(0)}}
+@media (min-width:761px){
+  .hero{min-height:min(88svh,52vw)}
+  .hero .s1{object-position:58% 42%}
+  .hero .s2{object-position:42% 68%}
+  .hero .s3{object-position:50% 38%}
+  .hero .s4{object-position:62% 58%}
+  .hero .s5{object-position:56% 12%}
+}
+@media (max-width:760px){
+  .hero{min-height:98svh}
+  .hero .slides-m{height:min(104vw,58svh)}
+  .hero .slide-m{object-position:50% 50%}
+  .hero .foto::after{background:linear-gradient(90deg,rgba(15,19,42,.35) 0%,transparent 14%,transparent 86%,rgba(15,19,42,.35) 100%),linear-gradient(180deg,rgba(15,19,42,.55) 0%,rgba(15,19,42,.08) 12%,rgba(15,19,42,.10) 29%,rgba(15,19,42,.55) 39%,rgba(18,22,48,.92) 45%,#151a36 50%,#151a36 100%)}
+}
