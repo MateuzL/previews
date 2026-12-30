@@ -3709,3 +3709,150 @@ footer .foot-small { border-top-color: rgba(15, 39, 31, .22); color: var(--ink-s
     transform: none; opacity: 1; transition: none;
   }
 }
+
+/* ====================================================================
+   23 · Refino mobile premium (30/12/2026) — pedido do Mateus:
+   "poderia ficar mais bonito, principalmente no mobile".
+   Diagnóstico rolando em 390×844/360×780: a primeira tela era só
+   texto (foto abaixo da dobra, prova quebrando), a sala perdia a
+   parede petrol, o vídeo do prêmio cortava as cabeças e os capítulos
+   respiravam demais. Correção cirúrgica, só CSS:
+   · Hero mobile/tablet: foto full-bleed primeiro (rosto inteiro,
+     fonte 1600×1600 reduzida, nunca ampliada), folha marfim
+     sobreposta com o título, um CTA só na primeira tela (a barra
+     fixa segue nascendo oculta) e prova em faixa de 3 colunas.
+   · Fotos mais altas no mobile, enquadradas pelo assunto.
+   · Ritmo mais enxuto: seções, divisões, fatos em 2 colunas.
+   Menu, vídeo facial, capítulos e desktop intocados. Conteúdo
+   visível por padrão; reveal continua só deslocamento suave.
+   ==================================================================== */
+
+/* width/height no HTML não pode esticar imagem: altura sempre auto,
+   salvo onde a caixa manda (hero/fotos com height:100% têm classe) */
+img { height: auto; }
+.hero-photo img, .clinic-photo img, .proc-body .ph-m img,
+.ba-grid img, .award-photo .trophy img { height: 100%; }
+.brand img { height: 40px; }
+
+/* --- Tablet e mobile: hero com a foto abrindo a página --- */
+@media (max-width: 1020px) {
+  .hero { display: flex; flex-direction: column; }
+  .hero-photo {
+    order: -1;
+    margin-inline: 0;
+    aspect-ratio: auto;
+    height: min(54svh, 560px);
+    max-height: none;
+    min-height: 0;
+  }
+  .hero-photo img { object-position: 50% 24%; }
+  .hero-photo figcaption { left: var(--pad); bottom: 44px; }
+  .hero-txt {
+    position: relative;
+    z-index: 2;
+    margin-top: -30px;
+    background: var(--cap-claro);
+    border-radius: 26px 26px 0 0;
+    padding: 34px var(--pad) 40px;
+  }
+  .hero-eyebrow { margin-bottom: 18px; }
+  .hero-sub { margin-top: 20px; }
+  .hero-cta { margin-top: 28px; }
+  .hero-proof { margin-top: 34px; }
+}
+
+/* --- Mobile: primeira tela = rosto + título + CTA --- */
+@media (max-width: 640px) {
+  body { line-height: 1.6; }
+  section { padding-block: 58px 66px; }
+  .sec-head { margin-bottom: 38px; gap: 14px; }
+  h2 { font-size: clamp(37px, 10vw, 44px); letter-spacing: -.015em; }
+  .sec-head .side { font-size: 16px; line-height: 1.55; }
+  .label { margin-bottom: 16px; }
+
+  .hero { padding-top: 59px; }
+  .hero-photo { height: min(47svh, 430px); }
+  .hero-photo img { object-position: 50% 22%; }
+  .hero-photo figcaption { left: 20px; bottom: 42px; font-size: 10px; padding: 7px 12px; }
+  .hero-txt { margin-top: -26px; border-radius: 24px 24px 0 0; padding: 26px 20px 30px; }
+  .hero-eyebrow { margin-bottom: 14px; font-size: 10.5px; letter-spacing: .12em; }
+  .hero h1 { font-size: clamp(43px, 11.8vw, 52px); line-height: .99; }
+  .hero-sub { margin-top: 16px; font-size: 16.5px; line-height: 1.55; max-width: 34ch; }
+  .hero-cta { margin-top: 24px; gap: 2px; }
+  .hero-cta .btn { min-height: 57px; font-size: 15.5px; }
+  .hero-cta .link-u { min-height: 46px; padding: 8px 4px; }
+  /* Prova: faixa única de 3 colunas com fios, sem quebrar torto */
+  .hero-proof {
+    display: grid;
+    grid-template-columns: 1.25fr 1.1fr .75fr;
+    gap: 0;
+    margin-top: 22px;
+    padding-top: 18px;
+    font-size: 9.5px;
+    letter-spacing: .05em;
+    line-height: 1.7;
+  }
+  .hero-proof span { padding-inline: 12px; }
+  .hero-proof span:first-child { grid-column: auto; padding-left: 0; }
+  .hero-proof span + span { border-left: 1px solid var(--line); }
+  .hero-proof span:last-child { text-align: left; padding-right: 0; }
+
+  /* Divisão de capítulo mais curta: transição, não respiro vazio */
+  .divide { height: 72px; }
+  .d-badge { width: 44px; height: 44px; }
+  .d-badge svg { width: 27px; height: 30px; }
+
+  /* Clínica: fatos em 2 colunas; sala alta mostrando petrol + mesa */
+  .clinic { gap: 32px; }
+  .clinic-txt p { font-size: 16.5px; line-height: 1.62; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; margin-top: 30px; border-top: 0; }
+  .fact { grid-template-columns: 1fr; gap: 5px; padding: 16px 0 18px; border-top: 1px solid rgba(15,39,31,.28); border-bottom: 0; }
+  .fact p { font-size: 14.5px; line-height: 1.55; }
+  .clinic-cta { margin-top: 26px; }
+  .clinic-photo .ph { aspect-ratio: 4/4.7; border-radius: 18px; }
+  .clinic-photo img { object-position: center 42%; }
+  .timeline { margin-top: 36px; padding-top: 26px; gap: 20px; }
+  .t-item p { font-size: 15.5px; }
+
+  /* Procedimentos: mídia um pouco mais alta (facial mantém a dele) */
+  details.proc summary { padding: 21px 0; min-height: 68px; }
+  details.proc h3 { font-size: clamp(27px, 7.6vw, 31px); }
+  .proc-body .ph-m { aspect-ratio: 4/3.5; border-radius: 16px; margin-bottom: 16px; }
+  .proc-items li { padding: 10px 0; font-size: 15px; }
+
+  /* Equipe enxuta sobre o petrol */
+  .member { padding: 21px 0; }
+  .member h3 { font-size: 27px; }
+  .member p { font-size: 15px; line-height: 1.55; }
+
+  /* Reconhecimento: vídeo alto com as cabeças no quadro, troféu menor */
+  .award-photo .ph { aspect-ratio: 4/4.55; border-radius: 18px; }
+  .award-photo .ph video { object-position: 56% 8%; }
+  .award-photo .trophy { width: 34%; right: 12px; bottom: 48px; border-width: 4px; border-radius: 10px; }
+  .award-txt > p { font-size: 16.5px; line-height: 1.62; }
+  .bigquote { font-size: 29px; line-height: 1.25; }
+  .results { margin-top: 44px; padding-top: 34px; gap: 24px; }
+  .results h3 { font-size: 31px; }
+  .ba-grid { gap: 24px; }
+  .ba-grid .ph { border-radius: 16px; overflow: hidden; }
+
+  /* Agendamento e dúvidas: respiro certo, sem sobra */
+  .book .sub { margin: 18px 0 26px; }
+  .book-info { margin-top: 34px; }
+  .form { padding: 24px 18px 22px; border-radius: 18px; }
+  .faq summary { font-size: 21px; padding: 20px 0; min-height: 60px; }
+
+  /* Rodapé: logo proporcional, colunas calmas */
+  footer { padding: 48px 0 38px; }
+  .foot-grid { gap: 28px; }
+  .foot-grid .flogo { width: min(210px, 64vw); }
+}
+
+/* Mobile pequeno: prova continua em 3 colunas, título não estoura */
+@media (max-width: 380px) {
+  .hero h1 { font-size: 11.6vw; }
+  .hero-proof { grid-template-columns: 1.25fr 1.1fr .75fr; gap: 0; font-size: 9px; }
+  .hero-proof span { padding-inline: 9px; }
+  .hero-proof span:first-child { padding-left: 0; }
+  .facts { gap: 0 16px; }
+}
