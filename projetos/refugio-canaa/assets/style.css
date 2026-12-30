@@ -532,16 +532,17 @@ summary .ic{color:var(--arara);width:22px;height:22px}
    sem ampliar artificialmente; mobile usa recortes focais 1,22:1 numa faixa de
    82vw (antes quadrada), exibidos menores no aparelho = menos ampliação e mais
    nitidez, com o texto sobre o marinho sólido. */
-@keyframes heroLoop5{0%{opacity:0;transform:scale(1.015)}3.5%{opacity:1}20%{opacity:1}23.5%{opacity:0;transform:scale(1.07)}100%{opacity:0;transform:scale(1.07)}}
+@keyframes heroLoop5{0%{opacity:0;transform:scale(1)}3.5%{opacity:1}20%{opacity:1}23.5%{opacity:0;transform:scale(1.035)}100%{opacity:0;transform:scale(1.035)}}
 @keyframes heroLoopM5{0%{opacity:0;transform:scale(.97) translateY(1.2%)}4%{opacity:1}20%{opacity:1}24%{opacity:0;transform:scale(1) translateY(0)}100%{opacity:0;transform:scale(1) translateY(0)}}
 @keyframes heroDot5{0%{transform:scaleX(0)}20%{transform:scaleX(1)}21%,100%{transform:scaleX(0)}}
 @media (min-width:761px){
+  .hero{min-height:min(88svh,54vw)}
   .hero .slide{animation:heroLoop5 30s cubic-bezier(.4,0,.2,1) infinite}
-  .hero .s1{object-position:64% 42%;animation-delay:-1.05s}
-  .hero .s2{object-position:50% 45%;animation-delay:4.95s}
-  .hero .s3{object-position:35% 38%;animation-delay:10.95s}
-  .hero .s4{object-position:62% 45%;animation-delay:16.95s}
-  .hero .s5{object-position:52% 42%;animation-delay:22.95s}
+  .hero .s1{object-position:62% 45%;animation-delay:-1.05s}
+  .hero .s2{object-position:50% 72%;animation-delay:4.95s}
+  .hero .s3{object-position:35% 0%;animation-delay:10.95s}
+  .hero .s4{object-position:50% 58%;animation-delay:16.95s}
+  .hero .s5{object-position:45% 0%;animation-delay:22.95s}
   .hero .hero-dots span::after{animation:heroDot5 30s linear infinite}
   .hero .hero-dots span:nth-child(1)::after{animation-delay:-1.05s}
   .hero .hero-dots span:nth-child(2)::after{animation-delay:4.95s}
@@ -550,13 +551,13 @@ summary .ic{color:var(--arara);width:22px;height:22px}
   .hero .hero-dots span:nth-child(5)::after{animation-delay:22.95s}
 }
 @media (max-width:760px){
-  .hero .slides-m{height:min(82vw,54svh)}
+  .hero .slides-m{height:min(87vw,56svh)}
   .hero .slide-m{animation:heroLoopM5 30s cubic-bezier(.4,0,.2,1) infinite}
-  .hero .m1{object-position:50% 38%;animation-delay:-1.2s}
-  .hero .m2{object-position:50% 45%;animation-delay:4.8s}
-  .hero .m3{object-position:42% 40%;animation-delay:10.8s}
-  .hero .m4{object-position:55% 45%;animation-delay:16.8s}
-  .hero .m5{object-position:50% 42%;animation-delay:22.8s}
+  .hero .m1{object-position:50% 50%;animation-delay:-1.2s}
+  .hero .m2{object-position:50% 50%;animation-delay:4.8s}
+  .hero .m3{object-position:50% 50%;animation-delay:10.8s}
+  .hero .m4{object-position:50% 50%;animation-delay:16.8s}
+  .hero .m5{object-position:50% 50%;animation-delay:22.8s}
   .hero .foto::after{background:linear-gradient(90deg,rgba(15,19,42,.42) 0%,transparent 14%,transparent 86%,rgba(15,19,42,.42) 100%),linear-gradient(180deg,rgba(15,19,42,.6) 0%,rgba(15,19,42,.12) 10%,rgba(15,19,42,.22) 20%,rgba(15,19,42,.58) 30%,rgba(18,22,48,.92) 38%,rgba(21,26,54,.99) 44%,#151a36 48%,#151a36 100%)}
   .hero .hero-dots-m span::after{animation:heroDot5 30s linear infinite}
   .hero .hero-dots-m span:nth-child(1)::after{animation-delay:-1.2s}
