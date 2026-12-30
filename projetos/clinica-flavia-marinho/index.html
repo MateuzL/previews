@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
-  <!-- Marca que há JS: só então o reveal pode esconder antes de animar.
-       Sem JS (ou com reduced-motion), tudo nasce visível. -->
+  <!-- Só com JS (e sem reduced-motion) o reveal pode partir de um estado
+       levemente deslocado. Sem JS, todo o conteúdo nasce visível. -->
   <script>
     if ('IntersectionObserver' in window &&
         !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -33,103 +33,137 @@
     </defs>
   </svg>
 
-  <!-- 01 · Cabeçalho compacto -->
+  <!-- Cabeçalho compacto com menu completo (desktop e mobile) -->
   <header class="topo">
     <a class="marca" href="#inicio" aria-label="Clínica Flávia Marinho — início">
       <svg class="marca-f" aria-hidden="true"><use href="#logo-f"/></svg>
       <span>Clínica Flávia Marinho<small>Corumbá · MS</small></span>
     </a>
-    <nav class="nav" aria-label="Seções">
+
+    <button class="menu-btn" id="menuBtn" type="button"
+            aria-expanded="false" aria-controls="menuPainel" aria-label="Abrir menu">
+      <span class="menu-btn-linhas" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menu-btn-texto">Menu</span>
+    </button>
+
+    <nav class="nav" id="menuPainel" aria-label="Seções da página">
+      <a href="#inicio">Início</a>
       <a href="#especialidades">Especialidades</a>
       <a href="#protocolos">Protocolos</a>
       <a href="#dra-flavia">Dra. Flávia</a>
+      <a href="#agendar">Agendar</a>
     </nav>
+
     <a class="btn btn-topo" href="https://wa.me/5567984665430?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Fl%C3%A1via%20Marinho." target="_blank" rel="noopener noreferrer">Agendar</a>
   </header>
 
   <main>
-    <!-- 02 · Hero: uma ideia, um botão -->
-    <section class="hero" id="inicio">
-      <div class="hero-texto">
-        <p class="rotulo reveal">Dermatologia integrada · Corumbá-MS</p>
-        <h1 class="reveal" style="--d:.08s">Beleza com <em>critério.</em></h1>
-        <p class="hero-sub reveal" style="--d:.16s">Dermatologia, endocrinologia, alergia e psicologia no mesmo cuidado. A indicação vem antes do procedimento.</p>
-        <div class="hero-acoes reveal" style="--d:.24s">
-          <a class="btn btn-primario" href="https://wa.me/5567984665430?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Fl%C3%A1via%20Marinho." target="_blank" rel="noopener noreferrer">Agendar avaliação</a>
-          <a class="link-seta" href="#especialidades">Ver especialidades <span aria-hidden="true">→</span></a>
+    <!-- Capítulo 01 · Hero — fundo osso, F gigante como marca d'água,
+         retrato em arco com moldura dourada deslocada -->
+    <section class="capitulo hero" id="inicio">
+      <svg class="hero-f" aria-hidden="true"><use href="#logo-f"/></svg>
+      <div class="hero-grade">
+        <div class="hero-texto">
+          <p class="rotulo reveal"><span class="cap-num">01</span> Dermatologia integrada · Corumbá-MS</p>
+          <h1 class="reveal" style="--d:.08s">Beleza com <em>critério.</em></h1>
+          <p class="hero-sub reveal" style="--d:.16s">Dermatologia, endocrinologia, alergia e psicologia no mesmo cuidado. A indicação vem antes do procedimento.</p>
+          <div class="hero-acoes reveal" style="--d:.24s">
+            <a class="btn btn-primario" href="https://wa.me/5567984665430?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Fl%C3%A1via%20Marinho." target="_blank" rel="noopener noreferrer">Agendar avaliação</a>
+            <a class="link-seta" href="#especialidades">Ver especialidades <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="hero-meta reveal" style="--d:.32s">Dra. Flávia Marinho · CRM/MS 4342 · +10 mil pacientes atendidos</p>
         </div>
-        <p class="hero-meta reveal" style="--d:.32s">Dra. Flávia Marinho · CRM/MS 4342 · +10 mil pacientes atendidos</p>
-      </div>
-      <figure class="hero-foto reveal-img" style="--d:.16s">
-        <img src="assets/img-abea7d10817a.webp" alt="Retrato da Dra. Flávia Marinho, dermatologista, de blazer branco na clínica" width="915" height="918" fetchpriority="high" loading="eager" decoding="async">
-      </figure>
-    </section>
-
-    <!-- 03 · Especialidades: índice enxuto, tudo visível, sem accordion -->
-    <section class="secao" id="especialidades">
-      <div class="secao-cab reveal">
-        <p class="rotulo">Especialidades</p>
-        <h2>Quatro áreas, <em>um só cuidado</em></h2>
-      </div>
-      <ul class="indice">
-        <li class="reveal">
-          <h3>Dermatologia</h3>
-          <p>Clínica e estética: qualidade de pele, flacidez, envelhecimento facial e corporal, cabelo e skincare orientado.</p>
-        </li>
-        <li class="reveal" style="--d:.06s">
-          <h3>Endocrinologia</h3>
-          <p>Hormônios, tireoide e menopausa em diálogo com a pele e o corpo.</p>
-        </li>
-        <li class="reveal" style="--d:.12s">
-          <h3>Alergia e Imunologia</h3>
-          <p>Investigação e tratamento de alergias, incluindo imunoterapia, com a Dra. Thaís de Sá Brito.</p>
-        </li>
-        <li class="reveal" style="--d:.18s">
-          <h3>Psicologia</h3>
-          <p>Saúde mental como parte do cuidado com o corpo, com Ana Cecília.</p>
-        </li>
-      </ul>
-    </section>
-
-    <!-- 04 · Protocolos: quatro frentes, sem repetir botão em cada card -->
-    <section class="secao" id="protocolos">
-      <div class="secao-cab reveal">
-        <p class="rotulo">Protocolos &amp; tecnologias</p>
-        <h2>Indicação antes <em>do procedimento</em></h2>
-        <p class="secao-intro">O protocolo nasce da avaliação. Valores são definidos conforme a indicação — consulte pelo WhatsApp.</p>
-      </div>
-      <div class="protocolos">
-        <article class="protocolo reveal">
-          <figure><img src="assets/img-5978bef0d748.webp" alt="Dra. Flávia Marinho ao lado do equipamento Ultraformer III" width="1200" height="1205" loading="lazy" decoding="async"></figure>
-          <h3>Ultraformer III</h3>
-          <p>Ultrassom micro e macrofocado para firmeza facial e corporal, sem cirurgia.</p>
-        </article>
-        <article class="protocolo reveal" style="--d:.06s">
-          <figure><img src="assets/img-49e60abc4436.webp" alt="Caixa do bioestimulador Sculptra" width="940" height="940" loading="lazy" decoding="async"></figure>
-          <h3>Bioestimuladores</h3>
-          <p>Sculptra e Radiesse para estimular colágeno e devolver sustentação com naturalidade.</p>
-        </article>
-        <article class="protocolo reveal" style="--d:.12s">
-          <figure><img src="assets/img-6eb763a7b355.webp" alt="Sala de procedimentos da clínica" width="540" height="502" loading="lazy" decoding="async"></figure>
-          <h3>Laser Lavieen &amp; tecnologias</h3>
-          <p>Lavieen, criolipólise, microagulhamento e terapias regenerativas em sala própria.</p>
-        </article>
-        <article class="protocolo reveal" style="--d:.18s">
-          <figure><img src="assets/img-b59b88c34147.webp" alt="Estruturação labial com injetáveis na clínica" width="1200" height="1198" loading="lazy" decoding="async"></figure>
-          <h3>Injetáveis</h3>
-          <p>Toxina botulínica e preenchimento com estratégia e propósito, sem exagero.</p>
-        </article>
+        <figure class="hero-foto reveal-img" style="--d:.16s">
+          <img src="assets/img-abea7d10817a.webp" alt="Retrato da Dra. Flávia Marinho, dermatologista, de blazer branco na clínica" width="915" height="918" fetchpriority="high" loading="eager" decoding="async">
+        </figure>
       </div>
     </section>
 
-    <!-- 05 · Dra. Flávia + clínica, fundidas numa seção só -->
-    <section class="secao escura" id="dra-flavia">
-      <div class="dra-grade">
-        <figure class="reveal-img">
+    <!-- Capítulo 02 · Especialidades — fundo taupe (cor da logo),
+         índice clínico numerado, texto osso -->
+    <section class="capitulo especialidades" id="especialidades">
+      <div class="cap-miolo">
+        <div class="secao-cab reveal">
+          <p class="rotulo"><span class="cap-num">02</span> Especialidades</p>
+          <h2>Quatro áreas, <em>um só cuidado</em></h2>
+        </div>
+        <ul class="indice">
+          <li class="reveal">
+            <span class="indice-num" aria-hidden="true">01</span>
+            <div>
+              <h3>Dermatologia</h3>
+              <p>Clínica e estética: qualidade de pele, flacidez, envelhecimento facial e corporal, cabelo e skincare orientado.</p>
+            </div>
+          </li>
+          <li class="reveal" style="--d:.06s">
+            <span class="indice-num" aria-hidden="true">02</span>
+            <div>
+              <h3>Endocrinologia</h3>
+              <p>Hormônios, tireoide e menopausa em diálogo com a pele e o corpo.</p>
+            </div>
+          </li>
+          <li class="reveal" style="--d:.12s">
+            <span class="indice-num" aria-hidden="true">03</span>
+            <div>
+              <h3>Alergia e Imunologia</h3>
+              <p>Investigação e tratamento de alergias, incluindo imunoterapia, com a Dra. Thaís de Sá Brito.</p>
+            </div>
+          </li>
+          <li class="reveal" style="--d:.18s">
+            <span class="indice-num" aria-hidden="true">04</span>
+            <div>
+              <h3>Psicologia</h3>
+              <p>Saúde mental como parte do cuidado com o corpo, com Ana Cecília.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Capítulo 03 · Protocolos — fundo osso claro, cards brancos
+         desencontrados (ritmo), régua dourada no topo de cada card -->
+    <section class="capitulo protocolos-cap" id="protocolos">
+      <div class="cap-miolo">
+        <div class="secao-cab reveal">
+          <p class="rotulo"><span class="cap-num">03</span> Protocolos &amp; tecnologias</p>
+          <h2>Indicação antes <em>do procedimento</em></h2>
+          <p class="secao-intro">O protocolo nasce da avaliação. Valores são definidos conforme a indicação — consulte pelo WhatsApp.</p>
+        </div>
+        <div class="protocolos">
+          <article class="protocolo reveal">
+            <figure><img class="pos-topo" src="assets/img-5978bef0d748.webp" alt="Dra. Flávia Marinho ao lado do equipamento Ultraformer III" width="1200" height="1205" loading="lazy" decoding="async"></figure>
+            <h3>Ultraformer III</h3>
+            <p>Ultrassom micro e macrofocado para firmeza facial e corporal, sem cirurgia.</p>
+          </article>
+          <article class="protocolo reveal" style="--d:.06s">
+            <figure><img class="pos-centro" src="assets/img-49e60abc4436.webp" alt="Caixa do bioestimulador Sculptra" width="940" height="940" loading="lazy" decoding="async"></figure>
+            <h3>Bioestimuladores</h3>
+            <p>Sculptra e Radiesse para estimular colágeno e devolver sustentação com naturalidade.</p>
+          </article>
+          <article class="protocolo reveal" style="--d:.12s">
+            <figure><img class="pos-centro" src="assets/img-6eb763a7b355.webp" alt="Sala de procedimentos da clínica" width="540" height="502" loading="lazy" decoding="async"></figure>
+            <h3>Laser Lavieen &amp; tecnologias</h3>
+            <p>Lavieen, criolipólise, microagulhamento e terapias regenerativas em sala própria.</p>
+          </article>
+          <article class="protocolo reveal" style="--d:.18s">
+            <figure><img class="pos-topo" src="assets/img-b59b88c34147.webp" alt="Estruturação labial com injetáveis na clínica" width="1200" height="1198" loading="lazy" decoding="async"></figure>
+            <h3>Injetáveis</h3>
+            <p>Toxina botulínica e preenchimento com estratégia e propósito, sem exagero.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 04 · Dra. Flávia — fundo grafite, F dourado em marca
+         d'água, retrato com moldura deslocada -->
+    <section class="capitulo escura" id="dra-flavia">
+      <svg class="dra-f" aria-hidden="true"><use href="#logo-f"/></svg>
+      <div class="cap-miolo dra-grade">
+        <figure class="dra-foto reveal-img">
           <img src="assets/img-ff0c10f8e63f.webp" alt="Retrato da Dra. Flávia Marinho, de blazer branco" width="785" height="1026" loading="lazy" decoding="async">
         </figure>
         <div class="dra-texto">
-          <p class="rotulo reveal">A clínica</p>
+          <p class="rotulo reveal"><span class="cap-num">04</span> A clínica</p>
           <h2 class="reveal" style="--d:.06s">Dra. Flávia <em>Marinho</em></h2>
           <p class="reveal" style="--d:.12s">Médica dermatologista (CRM/MS 4342), Flávia Addor de Barros Marinho construiu em Corumbá uma clínica de cuidado integrado — onde estética é consequência de medicina bem indicada.</p>
           <ul class="credenciais reveal" style="--d:.18s">
@@ -145,23 +179,26 @@
       </div>
     </section>
 
-    <!-- 06 · Agendar: um botão, contato direto, sem formulário -->
-    <section class="secao agendar" id="agendar">
-      <div class="secao-cab reveal">
-        <p class="rotulo">Agende sua avaliação</p>
-        <h2>Comece pela <em>conversa</em></h2>
-        <p class="secao-intro">Rua América, 1228 · Centro, Corumbá-MS</p>
+    <!-- Capítulo 05 · Agendar — fundo dourado suave, centro, F da marca -->
+    <section class="capitulo agendar" id="agendar">
+      <div class="cap-miolo">
+        <svg class="agendar-f reveal" aria-hidden="true"><use href="#logo-f"/></svg>
+        <div class="secao-cab reveal">
+          <p class="rotulo"><span class="cap-num">05</span> Agende sua avaliação</p>
+          <h2>Comece pela <em>conversa</em></h2>
+          <p class="secao-intro">Rua América, 1228 · Centro, Corumbá-MS</p>
+        </div>
+        <a class="btn btn-primario btn-grande reveal" href="https://wa.me/5567984665430?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Fl%C3%A1via%20Marinho." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp · (67) 98466-5430</a>
+        <p class="agendar-meta reveal" style="--d:.08s"><a href="https://www.instagram.com/clinicaflaviamarinho" target="_blank" rel="noopener noreferrer">@clinicaflaviamarinho</a></p>
       </div>
-      <a class="btn btn-primario btn-grande reveal" href="https://wa.me/5567984665430?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Fl%C3%A1via%20Marinho." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp · (67) 98466-5430</a>
-      <p class="agendar-meta reveal" style="--d:.08s"><a href="https://www.instagram.com/clinicaflaviamarinho" target="_blank" rel="noopener noreferrer">@clinicaflaviamarinho</a></p>
     </section>
   </main>
 
-  <!-- Rodapé: único lugar com o aviso discreto de projeto demonstrativo -->
+  <!-- Rodapé grafite: único lugar com o aviso simples de prévia -->
   <footer class="rodape">
     <svg class="rodape-f" aria-hidden="true"><use href="#logo-f"/></svg>
     <p>Clínica Flávia Marinho · Rua América, 1228, Centro, Corumbá-MS · Dra. Flávia Addor de Barros Marinho · CRM/MS 4342</p>
-    <p class="rodape-aviso">Projeto demonstrativo de Mateus Leite — não é o site oficial da empresa. Conteúdo informativo, sem promessa de resultado.</p>
+    <p class="rodape-aviso">Projeto demonstrativo de Mateus Leite — não é o site oficial da empresa.</p>
   </footer>
 
   <!-- Barra inferior mobile: só depois que o hero sai da tela -->
