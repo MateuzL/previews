@@ -604,3 +604,26 @@ summary .ic{color:var(--arara);width:22px;height:22px}
   .hero .slide-m{object-position:50% 50%}
   .hero .foto::after{background:linear-gradient(90deg,rgba(15,19,42,.35) 0%,transparent 14%,transparent 86%,rgba(15,19,42,.35) 100%),linear-gradient(180deg,rgba(15,19,42,.55) 0%,rgba(15,19,42,.08) 12%,rgba(15,19,42,.10) 29%,rgba(15,19,42,.55) 39%,rgba(18,22,48,.92) 45%,#151a36 50%,#151a36 100%)}
 }
+
+/* ===== hero 30/12/2026 (3): desktop reenquadrado foto a foto + texto fluido =====
+   Desktop: recortes focais 1,92:1 (hero-d2-*) com assunto a direita do
+   texto: curva do rio, serra+lago sem banhistas no canto, arara no terco
+   direito com respiro, quiosque/redes a direita, moldura+sol+visitante.
+   Texto sobre a imagem fluido nos dois formatos: degrade marinho em
+   paradas suaves (sem faixa dura), sombra difusa. Mobile: enquadramento
+   aprovado intocado; texto mais aparente com degrade mais presente na
+   zona de leitura e sombras reforcadas, ainda sem faixa dura. */
+@media (min-width:761px){
+  .hero .slide{object-position:50% 50%}
+  .hero .foto::after{background:linear-gradient(90deg,rgba(15,19,42,.78) 0%,rgba(15,19,42,.58) 26%,rgba(15,19,42,.34) 46%,rgba(15,19,42,.14) 64%,rgba(15,19,42,.03) 82%,transparent 100%),linear-gradient(180deg,rgba(15,19,42,.42) 0%,rgba(15,19,42,.14) 24%,rgba(15,19,42,.10) 44%,rgba(15,19,42,.34) 66%,rgba(15,19,42,.68) 86%,rgba(15,19,42,.88) 100%)}
+  .hero h1{text-shadow:0 2px 14px rgba(10,13,34,.55),0 10px 44px rgba(10,13,34,.55)}
+  .hero .sub{text-shadow:0 1px 8px rgba(10,13,34,.65),0 6px 28px rgba(10,13,34,.6)}
+  .hero .eyebrow{text-shadow:0 1px 6px rgba(10,13,34,.8),0 4px 20px rgba(10,13,34,.7)}
+}
+@media (max-width:760px){
+  .hero .foto::after{background:linear-gradient(90deg,rgba(15,19,42,.38) 0%,transparent 16%,transparent 84%,rgba(15,19,42,.38) 100%),linear-gradient(180deg,rgba(15,19,42,.58) 0%,rgba(15,19,42,.20) 14%,rgba(15,19,42,.22) 26%,rgba(15,19,42,.52) 36%,rgba(15,19,42,.80) 44%,rgba(18,22,48,.95) 52%,rgba(21,26,54,.99) 60%,#151a36 72%,#151a36 100%)}
+  .hero h1{text-shadow:0 2px 10px rgba(10,13,34,.75),0 8px 38px rgba(10,13,34,.8)}
+  .hero .sub{font-weight:700;text-shadow:0 1px 6px rgba(10,13,34,.85),0 5px 26px rgba(10,13,34,.8)}
+  .hero .eyebrow{font-weight:800;text-shadow:0 1px 6px rgba(10,13,34,.95),0 4px 18px rgba(10,13,34,.9)}
+  .hero .prova,.hero .hero-prova{text-shadow:0 1px 6px rgba(10,13,34,.85)}
+}
