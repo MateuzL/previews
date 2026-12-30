@@ -3505,3 +3505,64 @@ footer { padding: 60px 0 44px; }
   .proc-body .ph-m:has(.crop-facial) { aspect-ratio: 4/4.8; }
   .proc-body .ph-m .crop-facial { object-position: center 45%; }
 }
+
+/* ====================================================================
+   21 · Menu completo + capítulo da clínica (30/12/2026)
+   · Menu desktop/mobile com Início e Agendar (#agendar); item ativo
+     ao rolar (script.js, módulo 9) em petrol/sand, sem poluir.
+   · Linha do tempo enxuta da clínica: 2020 · sala nova · prêmio.
+   ==================================================================== */
+
+nav.desk { gap: 28px; }
+nav.desk a.active:not(.btn) {
+  color: var(--petrol);
+  font-weight: 600;
+  background-size: 100% 1px;
+}
+nav.desk a.btn.active { background: #1b3a2f; border-color: #1b3a2f; }
+
+/* Menu mobile com seis itens: fonte um pouco menor, tudo na tela */
+.mmenu { padding-top: 84px; justify-content: center; }
+.mmenu a.big {
+  font-size: clamp(30px, 8.6vw, 44px);
+  line-height: 1.12;
+  padding: 9px 0;
+}
+.mmenu a.big.active { color: var(--sand); }
+.mmenu.open a.big:nth-child(1) { animation-delay: .06s; }
+.mmenu.open a.big:nth-child(2) { animation-delay: .12s; }
+.mmenu.open a.big:nth-child(3) { animation-delay: .18s; }
+.mmenu.open a.big:nth-child(4) { animation-delay: .24s; }
+.mmenu.open a.big:nth-child(5) { animation-delay: .3s; }
+.mmenu.open a.big:nth-child(6) { animation-delay: .36s; }
+.mmenu.open .btn { animation-delay: .44s; margin-top: 28px; }
+.mmenu.open .mono { animation-delay: .52s; }
+
+/* Linha do tempo da clínica */
+.timeline {
+  margin-top: clamp(44px, 5vw, 64px);
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px clamp(28px, 4vw, 64px);
+}
+.t-item .mono { color: var(--sage); display: block; margin-bottom: 10px; }
+.t-item p { color: var(--ink-soft); font-size: 16px; max-width: 34ch; }
+.t-item { position: relative; padding-top: 18px; }
+.t-item::before {
+  content: "";
+  position: absolute;
+  top: -34px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--petrol);
+}
+@media (max-width: 640px) {
+  .timeline { grid-template-columns: 1fr; gap: 22px; margin-top: 40px; }
+  .t-item { padding-top: 0; padding-left: 22px; }
+  .t-item::before { top: 7px; left: 0; }
+  .mmenu a.big { font-size: clamp(29px, 8.4vw, 38px); padding: 8px 0; }
+}

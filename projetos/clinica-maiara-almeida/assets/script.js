@@ -3,6 +3,7 @@
    1 menu mobile · 2 cabeçalho/progresso · 3 foto dos procedimentos
    4 formulário → WhatsApp · 5 vídeos · 6 reveal no scroll · 7 parallax
    8 barra mobile (agendar/WhatsApp só após os botões do hero)
+   9 menu completo: item ativo ao rolar (desktop e mobile)
    Sem JS a página continua legível e o formulário abre o WhatsApp
    com mensagem genérica.
    ================================================================ */
@@ -365,8 +366,44 @@
     observer.observe(heroCta);
   }
 
+  /* ---------- 9 · Menu completo: item ativo ao rolar ----------
+     Marca .active + aria-current no item (desktop e mobile) da seção
+     que está no meio da tela. Início observa o hero; Agendar, #agendar. */
+  function initScrollSpy() {
+    var links = $$('nav.desk a[href^="#"], .mmenu a.big[href^="#"]');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+
+    function setActive(id) {
+      links.forEach(function (a) {
+        var on = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('active', on);
+        if (on) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    }
+
+    var seen = {};
+    var targets = [];
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      if (seen[id]) return;
+      seen[id] = true;
+      var el = id === 'inicio' ? $('.hero') : document.getElementById(id);
+      if (el) { el.setAttribute('data-spy', id); targets.push(el); }
+    });
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setActive(entry.target.getAttribute('data-spy'));
+      });
+    }, { rootMargin: '-38% 0px -55% 0px' });
+    targets.forEach(function (el) { observer.observe(el); });
+    setActive('inicio');
+  }
+
   /* ---------- Liga tudo ---------- */
   initMenu();
+  initScrollSpy();
   initMobileBar();
   initProcedures();
   initBookingForm();
