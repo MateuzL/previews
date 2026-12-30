@@ -1,16 +1,23 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta name="robots" content="noindex, follow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Clínica Maiara Almeida: estética facial e corporal, micropigmentação, massagem e unhas em Ladário-MS. Agende pelo WhatsApp.">
   <meta property="og:title" content="Maiara Almeida — Estética Avançada · Ladário-MS">
   <meta property="og:description" content="Estética facial e corporal, micropigmentação, massagem e unhas em Ladário-MS, desde 2020.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img-91380a6f75a7.webp">
-  <link rel="icon" type="image/svg+xml" href="assets/img-69f31bc53ac1.svg">
+  <meta property="og:image" content="assets/maiara-hero.webp">
+  <!-- Fotos das seções: pré-carregadas para nada nascer vazio -->
+  <link rel="preload" as="image" href="assets/sala.webp">
+  <link rel="preload" as="image" href="assets/premio-trofeu.webp">
+  <link rel="preload" as="image" href="assets/antes-depois-toxina.webp">
+  <link rel="preload" as="image" href="assets/micro-labial.webp">
+  <link rel="preload" as="image" href="assets/antes-depois-labial-1ml.webp">
+  <link rel="preload" as="image" href="assets/antes-depois-toxina-sorrindo.webp">
+  <link rel="icon" type="image/svg+xml" href="assets/simbolo.svg">
   <title>Maiara Almeida — Estética Avançada · Ladário-MS</title>
 
   <!-- Marca que há JavaScript: as animações de entrada só valem com .js -->
@@ -20,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Todo o visual fica em assets/style.css (seções numeradas) -->
-  <link rel="stylesheet" href="assets/style-25f482d11be0.css">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <!-- ================================================================
@@ -45,7 +52,7 @@
   <header>
     <div class="head-in">
       <a class="brand" href="#inicio" aria-label="Maiara Almeida — Estética Avançada, voltar ao início">
-        <img decoding="async" src="assets/img-8ff637d92e0e.svg" alt="Logo Maiara Almeida — Estética Avançada" width="886" height="352">
+        <img src="assets/logo.svg" alt="Logo Maiara Almeida — Estética Avançada" width="886" height="352">
       </a>
       <nav class="desk" aria-label="Navegação principal">
         <a href="#clinica">A clínica</a>
@@ -95,15 +102,13 @@
         </p>
       </div>
       <figure class="hero-photo">
-        <img decoding="async" src="assets/img-91380a6f75a7.webp" alt="Retrato de Maiara Almeida em luz dourada do fim de tarde" width="1600" height="1600" fetchpriority="high">
+        <img src="assets/maiara-hero.webp" alt="Retrato de Maiara Almeida em luz dourada do fim de tarde" width="1600" height="1600" fetchpriority="high">
         <figcaption class="mono">Maiara Almeida · fundadora</figcaption>
       </figure>
-      <svg class="hero-line" viewBox="0 0 130 140" aria-hidden="true"><use href="#marca" /></svg>
     </div>
 
     <!-- Divisão de capítulo: --from/--to são as cores das seções vizinhas -->
     <div class="divide divide--to-alt" aria-hidden="true">
-      <span class="ghost" data-px-x="0.07">cuidado</span>
       <div class="divide-in">
         <span class="d-rule"></span>
         <span class="d-badge"><svg viewBox="0 0 130 140"><use href="#marca" /></svg></span>
@@ -144,7 +149,7 @@
           </div>
           <figure class="clinic-photo rv d1">
             <div class="ph">
-              <img data-px="0.045" data-px-scale src="assets/img-878ca5f0a56d.webp" alt="Sala nova da Clínica Maiara Almeida, parede verde-petróleo e mesa de atendimento" width="1152" height="2096" loading="lazy" decoding="async">
+              <img data-px="0.045" data-px-scale src="assets/sala.webp" alt="Sala nova da Clínica Maiara Almeida, parede verde-petróleo e mesa de atendimento" width="1152" height="2096">
             </div>
             <figcaption class="mono"><span>Sala nova</span></figcaption>
           </figure>
@@ -153,7 +158,6 @@
     </section>
 
     <div class="divide divide--to-paper" aria-hidden="true">
-      <span class="ghost" data-px-x="-0.07">procedimentos</span>
       <div class="divide-in">
         <span class="d-rule"></span>
         <span class="d-badge"><svg viewBox="0 0 130 140"><use href="#marca" /></svg></span>
@@ -202,8 +206,8 @@
               </summary>
               <div class="proc-body">
                 <figure class="ph-m">
-                  <video data-loop muted loop playsinline preload="none" poster="assets/img-542e27c2c80b.webp" aria-label="Vídeo de tratamento facial na Clínica Maiara Almeida">
-                    <source data-src="assets/video-3d4364e27ab4.mp4" type="video/mp4">
+                  <video class="crop-facial" data-loop muted loop playsinline preload="none" poster="assets/facial-poster.webp" aria-label="Vídeo de tratamento facial na Clínica Maiara Almeida">
+                    <source data-src="assets/facial-video.mp4" type="video/mp4">
                   </video>
                 </figure>
                 <p>Resultado natural, pele cuidada.</p>
@@ -231,7 +235,7 @@
               </summary>
               <div class="proc-body">
                 <figure class="ph-m">
-                  <img class="crop-lips" src="assets/img-139aa4b91e9b.webp" alt="Close de lábios após preenchimento labial na clínica" width="1179" height="2096" loading="lazy" decoding="async">
+                  <img class="crop-lips" src="assets/labios-gloss.webp" alt="Close de lábios após preenchimento labial na clínica" width="1179" height="2096">
                 </figure>
                 <p>Cor e contorno com efeito batom.</p>
                 <ul class="proc-items">
@@ -256,7 +260,7 @@
               </summary>
               <div class="proc-body">
                 <figure class="ph-m">
-                  <img class="crop-leg" src="assets/img-aef37227760a.webp" alt="Aplicação de PEIM para microvasos na perna de uma cliente" width="1152" height="2096" loading="lazy" decoding="async">
+                  <img class="crop-leg" src="assets/corporal-peim.webp" alt="Aplicação de PEIM para microvasos na perna de uma cliente" width="1152" height="2096">
                 </figure>
                 <p>Massagem e tratamentos corporais.</p>
                 <ul class="proc-items">
@@ -306,11 +310,11 @@
           <!-- Coluna visual (desktop): a mídia .on é a da categoria ativa.
                A ordem aqui precisa acompanhar o data-img de cada categoria. -->
           <figure class="proc-photo rv d1" aria-hidden="true">
-            <video class="on" data-loop muted loop playsinline preload="none" poster="assets/img-542e27c2c80b.webp" aria-hidden="true" tabindex="-1">
-              <source data-src="assets/video-3d4364e27ab4.mp4" type="video/mp4">
+            <video class="on crop-facial" data-loop muted loop playsinline preload="none" poster="assets/facial-poster.webp" aria-hidden="true" tabindex="-1">
+              <source data-src="assets/facial-video.mp4" type="video/mp4">
             </video>
-            <img class="crop-lips" src="assets/img-139aa4b91e9b.webp" alt="" width="1179" height="2096" loading="lazy" decoding="async">
-            <img class="crop-leg" src="assets/img-aef37227760a.webp" alt="" width="1152" height="2096" loading="lazy" decoding="async">
+            <img class="crop-lips" src="assets/labios-gloss.webp" alt="" width="1179" height="2096">
+            <img class="crop-leg" src="assets/corporal-peim.webp" alt="" width="1152" height="2096">
             <div class="proc-ph">
               <svg viewBox="0 0 130 140" aria-hidden="true"><use href="#marca" /></svg>
               <span class="ph-tag mono">Foto real a caminho</span>
@@ -326,7 +330,6 @@
     </section>
 
     <div class="divide divide--to-alt" aria-hidden="true">
-      <span class="ghost" data-px-x="0.07">equipe</span>
       <div class="divide-in">
         <span class="d-rule"></span>
         <span class="d-badge"><svg viewBox="0 0 130 140"><use href="#marca" /></svg></span>
@@ -384,7 +387,6 @@
     </section>
 
     <div class="divide divide--to-paper" aria-hidden="true">
-      <span class="ghost" data-px-x="-0.06">reconhecimento</span>
       <div class="divide-in">
         <span class="d-rule"></span>
         <span class="d-badge"><svg viewBox="0 0 130 140"><use href="#marca" /></svg></span>
@@ -401,12 +403,12 @@
                premio-video.mp4 (1080×1118) é a versão leve, para mobile. -->
           <figure class="award-photo rv">
             <div class="ph">
-              <video data-px="0.04" data-px-scale data-loop data-hires="assets/video-71fd2cac7ad4.mp4" muted loop playsinline preload="none" poster="assets/img-53b4f750b3d4.webp" aria-label="Vídeo de Maiara Almeida recebendo o Prêmio Corumbá 2026 no palco">
-                <source data-src="assets/video-5d013f93509b.mp4" type="video/mp4">
+              <video data-px="0.04" data-px-scale data-loop data-hires="assets/premio-video-4k.mp4" muted loop playsinline preload="none" poster="assets/premio-poster.webp" aria-label="Vídeo de Maiara Almeida recebendo o Prêmio Corumbá 2026 no palco">
+                <source data-src="assets/premio-video.mp4" type="video/mp4">
               </video>
             </div>
             <div class="trophy" data-px="0.07">
-              <img src="assets/img-4a11e974a2dc.webp" alt="Troféu do Prêmio Corumbá 2026 com o nome Maiara Almeida Estética Avançada" width="1400" height="1451" loading="lazy" decoding="async">
+              <img src="assets/premio-trofeu.webp" alt="Troféu do Prêmio Corumbá 2026 com o nome Maiara Almeida Estética Avançada" width="1400" height="1451">
             </div>
             <figcaption class="mono">Prêmio Corumbá 2026</figcaption>
           </figure>
@@ -447,18 +449,18 @@
           </div>
           <div class="ba-grid">
             <figure>
-              <div class="ph"><img src="assets/img-9210dc68ac82.webp" alt="Antes e depois de aplicação de toxina botulínica" width="1080" height="1080" loading="lazy" decoding="async"></div>
+              <div class="ph"><img src="assets/antes-depois-toxina.webp" alt="Antes e depois de aplicação de toxina botulínica" width="1080" height="1080"></div>
               <figcaption class="mono"><span>Toxina botulínica</span><b>antes · depois</b></figcaption>
             </figure>
             <figure>
-              <div class="ph"><img src="assets/img-3965e712edea.webp" alt="Close de lábios com micropigmentação labial em tom vermelho" width="1400" height="1400" loading="lazy" decoding="async"></div>
+              <div class="ph"><img src="assets/micro-labial.webp" alt="Close de lábios com micropigmentação labial em tom vermelho" width="1400" height="1400"></div>
               <figcaption class="mono"><span>Micropigmentação labial</span><b>resultado</b></figcaption>
             </figure>
             <!-- Vídeo real do Instagram oficial (reel DaQ8dlhI0kO), close de lábios 5,7s–9,4s, mudo em loop. -->
             <figure>
               <div class="ph">
-                <video data-loop muted loop playsinline preload="none" poster="assets/img-d359a2106056.webp" aria-label="Vídeo de close de lábios após preenchimento labial">
-                  <source data-src="assets/video-5bb542f8cb6c.mp4" type="video/mp4">
+                <video class="crop-ba-lips" data-loop muted loop playsinline preload="none" poster="assets/labios-poster.webp" aria-label="Vídeo de close de lábios após preenchimento labial">
+                  <source data-src="assets/labios-video.mp4" type="video/mp4">
                 </video>
               </div>
               <figcaption class="mono"><span>Preenchimento labial</span><b>resultado em vídeo</b></figcaption>
@@ -467,11 +469,11 @@
                  preenchimento labial 1 ml https://www.instagram.com/p/DdFGWEpGaLy/
                  toxina + preenchimento, cliente sorrindo https://www.instagram.com/p/DaTOikOlb9Y/?img_index=2 -->
             <figure>
-              <div class="ph"><img class="crop-profile" src="assets/img-e6f482cbf12d.webp" alt="Antes e depois de preenchimento labial de 1 ml, perfil dos lábios" width="1080" height="1299" loading="lazy" decoding="async"></div>
+              <div class="ph"><img class="crop-profile" src="assets/antes-depois-labial-1ml.webp" alt="Antes e depois de preenchimento labial de 1 ml, perfil dos lábios" width="1080" height="1299"></div>
               <figcaption class="mono"><span>Preenchimento labial · 1 ml</span><b>antes · depois</b></figcaption>
             </figure>
             <figure>
-              <div class="ph"><img src="assets/img-4e2edb156261.webp" alt="Antes e depois de toxina botulínica, cliente sorrindo nos dois momentos" width="1080" height="1080" loading="lazy" decoding="async"></div>
+              <div class="ph"><img src="assets/antes-depois-toxina-sorrindo.webp" alt="Antes e depois de toxina botulínica, cliente sorrindo nos dois momentos" width="1080" height="1080"></div>
               <figcaption class="mono"><span>Toxina botulínica</span><b>antes · depois</b></figcaption>
             </figure>
           </div>
@@ -480,7 +482,6 @@
     </section>
 
     <div class="divide to-dark" aria-hidden="true">
-      <span class="ghost" data-px-x="0.07">agende</span>
       <div class="divide-in">
         <span class="d-rule"></span>
         <span class="d-badge"><svg viewBox="0 0 130 140"><use href="#marca" /></svg></span>
@@ -490,7 +491,6 @@
 
     <!-- ===== 05 · Agendamento ===== -->
     <section id="agendar" class="book">
-      <svg class="wm" viewBox="0 0 130 140" aria-hidden="true"><use href="#marca" /></svg>
       <div class="wrap">
         <div class="book-grid">
           <div class="rv stagger">
@@ -621,7 +621,6 @@
     </section>
 
     <div class="divide divide--from-dark" aria-hidden="true">
-      <span class="ghost" data-px-x="-0.07">dúvidas</span>
       <div class="divide-in">
         <span class="d-rule"></span>
         <span class="d-badge"><svg viewBox="0 0 130 140"><use href="#marca" /></svg></span>
@@ -660,7 +659,6 @@
   </main>
 
   <div class="divide divide--to-alt" aria-hidden="true">
-    <span class="ghost" data-px-x="0.06">Maiara</span>
     <div class="divide-in">
       <span class="d-rule"></span>
       <span class="d-badge"><svg viewBox="0 0 130 140"><use href="#marca" /></svg></span>
@@ -673,7 +671,7 @@
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <img class="flogo" src="assets/img-8ff637d92e0e.svg" alt="Logo Maiara Almeida — Estética Avançada" width="886" height="352" loading="lazy" decoding="async">
+          <img class="flogo" src="assets/logo.svg" alt="Logo Maiara Almeida — Estética Avançada" width="886" height="352">
         </div>
         <div>
           <h3>Navegação</h3>
@@ -701,9 +699,9 @@
           </ul>
         </div>
       </div>
-      <p class="foot-small">© 2026 Clínica Maiara Almeida · Ladário-MS</p>
+      <p class="foot-small">© 2026 Clínica Maiara Almeida · Ladário-MS<br>Página demonstrativa, criada para apresentação à clínica, com conteúdo e imagens públicos dela. Valores e horários sujeitos a confirmação no agendamento.</p>
     </div>
-  <p style="grid-column:1/-1;flex:1 1 100%;width:100%;margin:18px 0 0;padding:14px 20px 4px;text-align:center;font-size:.78rem;line-height:1.5;opacity:.72">Projeto demonstrativo de Mateus Leite — não é o site oficial da empresa.</p></footer>
+  </footer>
 
   <!-- Barra fixa do mobile: agendar + WhatsApp. Com JS, nasce oculta e só
        aparece quando os botões do hero saem da tela (script.js, módulo 8),
@@ -714,12 +712,13 @@
   </div>
 
   <!-- Comportamento da página: assets/script.js -->
-  <script src="assets/script-cdd58e8a21cc.js"></script>
+  <script src="assets/script.js"></script>
   <!-- Rede de segurança: se o script.js não carregar, nada fica escondido -->
   <script>
     setTimeout(function () {
       if (!window.__maiaraReady) document.documentElement.classList.add('anim-off');
     }, 3500);
-  </script></body>
+  </script>
+</body>
 
 </html>
