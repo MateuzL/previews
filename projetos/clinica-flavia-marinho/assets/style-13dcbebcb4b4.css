@@ -343,3 +343,34 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.6vw,3.9rem)
 .escura .foto-caixa{background:#3A352F}
 .caixa-derm{padding-top:77.6%} /* 696×540, sem resíduo na borda esquerda */
 @media (max-width:860px){.manifesto-grade .caixa-manifesto{padding-top:111.9%}}
+
+/* ---------- 10 · Refinamento (auditoria) ----------
+   Âncoras não somem sob o cabeçalho fixo; contraste de textos
+   pequenos; foco/hover consistentes; nada muda o layout aprovado. */
+section[id]{scroll-margin-top:calc(var(--topo-h) + 12px)}
+.pular{
+  position:fixed;left:16px;top:-64px;z-index:60;background:var(--grafite);
+  color:var(--osso);padding:12px 20px;border-radius:999px;text-decoration:none;
+  font-weight:600;transition:top .3s;
+}
+.pular:focus-visible{top:12px}
+.marca-texto small{color:var(--taupe-escuro)}
+.secao-num,.indice-n,.principios li::before{color:#8A7350} /* dourado legível em texto pequeno */
+.escura .secao-num{color:var(--dourado)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.contato a{transition:border-color .3s,color .3s}
+.contato a:hover{color:var(--dourado);border-color:var(--dourado)}
+.barra-mobile a{transition:background .3s,color .3s}
+.barra-whats:hover{background:var(--taupe-escuro)}
+.galeria .foto-caixa img,.indice-corpo .foto-caixa img{transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+@media (hover:hover){
+  .galeria figure:hover .foto-caixa img{transform:scale(1.03)}
+}
+.faq summary:hover{color:var(--taupe-escuro)}
+.menu-mobile nav a{transition:color .3s,padding-left .3s}
+.menu-mobile nav a:hover{color:var(--taupe-escuro);padding-left:8px}
+@media (prefers-reduced-motion:reduce){
+  .btn:hover{transform:none}
+  .galeria figure:hover .foto-caixa img{transform:none}
+}

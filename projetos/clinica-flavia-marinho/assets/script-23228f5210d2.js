@@ -15,6 +15,19 @@
      reduzido, a página aparece inteira do mesmo jeito. */
   var semMovimento = window.matchMedia(
     "(prefers-reduced-motion: reduce)").matches;
+
+  /* Abertura suave (menu, acordeão, FAQ): altura + fade via Web
+     Animations; sem movimento reduzido nem suporte, abre direto. */
+  function animarAbertura(el) {
+    if (semMovimento || !el.animate) return;
+    var altura = el.scrollHeight;
+    el.style.overflow = "hidden";
+    var anim = el.animate(
+      [{ height: "0px", opacity: "0" },
+       { height: altura + "px", opacity: "1" }],
+      { duration: 420, easing: "cubic-bezier(.2,.65,.2,1)" });
+    anim.onfinish = anim.oncancel = function () { el.style.overflow = ""; };
+  }
   if (!semMovimento && "IntersectionObserver" in window &&
       document.body.animate) {
     var observador = new IntersectionObserver(function (entradas) {
@@ -76,6 +89,7 @@
   menuBtn.addEventListener("click", function () {
     var abrir = menuMobile.hidden;
     menuMobile.hidden = !abrir;
+    if (abrir) animarAbertura(menuMobile);
     menuBtn.setAttribute("aria-expanded", String(abrir));
     menuBtn.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
   });
@@ -118,8 +132,19 @@
         outro.querySelector(".indice-sinal").textContent = "+";
       });
       corpo.hidden = !abrir;
+      if (abrir) animarAbertura(corpo);
       cab.setAttribute("aria-expanded", String(abrir));
       sinal.textContent = abrir ? "−" : "+";
+    });
+  });
+
+  /* ---------- 03b · FAQ com abertura suave ---------- */
+  document.querySelectorAll(".faq details").forEach(function (det) {
+    det.querySelector("summary").addEventListener("click", function () {
+      if (!det.open) {
+        var corpo = det.querySelector("p");
+        requestAnimationFrame(function () { animarAbertura(corpo); });
+      }
     });
   });
 
