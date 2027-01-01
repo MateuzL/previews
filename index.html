@@ -1413,12 +1413,12 @@
     <div class="proj-filters reveal" data-anim="up">
       <span class="pf-label mono" id="pfLabel">Filtrar por segmento</span>
       <div class="pf-chips" role="group" aria-labelledby="pfLabel">
-        <button class="pf-chip on" type="button" data-filter="todos" aria-pressed="true">Todos <b>15</b></button>
+        <button class="pf-chip on" type="button" data-filter="todos" aria-pressed="true">Todos <b>16</b></button>
         <button class="pf-chip" type="button" data-filter="saude" aria-pressed="false">Saúde e estética <b>6</b></button>
-        <button class="pf-chip" type="button" data-filter="turismo" aria-pressed="false">Turismo e lazer <b>6</b></button>
+        <button class="pf-chip" type="button" data-filter="turismo" aria-pressed="false">Turismo e lazer <b>7</b></button>
         <button class="pf-chip" type="button" data-filter="servicos" aria-pressed="false">Serviços e comércio <b>3</b></button>
       </div>
-      <p class="pf-count" id="pfCount" aria-live="polite">Mostrando os 15 projetos.</p>
+      <p class="pf-count" id="pfCount" aria-live="polite">Mostrando os 16 projetos.</p>
     </div>
     <div class="proj-grid" id="projGrid"></div>
     <noscript><ul class="projects-note" style="list-style:none;display:grid;gap:10px">
@@ -1437,6 +1437,7 @@
       <li><a href="https://mateuzl.github.io/previews/projetos/fazenda-piana/">Fazenda Piana — prévia</a></li>
       <li><a href="https://mateuzl.github.io/previews/projetos/refugio-canaa/">Refúgio Canaã — prévia</a></li>
       <li><a href="https://mateuzl.github.io/previews/projetos/climatec/">Climatec — prévia</a></li>
+      <li><a href="https://previews-blond.vercel.app/projetos/balneario-nuevo-horizonte/">Balneario Nuevo Horizonte — prévia</a></li>
     </ul></noscript>
     <p class="projects-note">Prévias de apresentação — não são os sites oficiais dessas empresas.</p>
   </div>
@@ -1663,7 +1664,7 @@
         <p>Estudo <strong>Técnico em Desenvolvimento de Sistemas no Senac</strong> e já publiquei um sistema em Python e Flask com MySQL. Cada prévia acima nasce de uma empresa real, com foto real e identidade própria.</p>
         <p>Compromisso simples: <strong>nada de informação inventada</strong> — preço, horário e serviço só entram confirmados por você.</p>
         <div class="stats">
-          <div class="stat"><b data-count="15">15</b><span>prévias de sites criadas</span></div>
+          <div class="stat"><b data-count="16">16</b><span>prévias de sites criadas</span></div>
           <div class="stat"><b data-count="5">5</b><span>frentes de serviço</span></div>
           <div class="stat"><b><span data-count="100">100</span>%</b><span>responsivo, celular primeiro</span></div>
         </div>
@@ -2111,7 +2112,12 @@
       desc: 'Manutenção de ar-condicionado para leves, caminhões e máquinas em Corumbá, com oficina móvel, avaliações e contato pelo WhatsApp.',
       img: 'assets/capa-climatec-960.webp', pos: '50% 50%', tpos: '50% 50%',
       alt: 'Wagner Caramit na oficina da Climatec, capa do projeto',
-      url: 'https://mateuzl.github.io/previews/projetos/climatec/' }
+      url: 'https://mateuzl.github.io/previews/projetos/climatec/' },
+    { name: 'Balneario Nuevo Horizonte', seg: 'turismo', cat: 'Balneário · Puerto Quijarro',
+      desc: 'Parque aquático a poucos minutos da fronteira com Corumbá: piscina com tobogã e cascata, churrasqueiras, campo society e pousada, em português e espanhol, com preços em R$ e Bs.',
+      img: 'assets/capa-balneario-nuevo-horizonte-960.webp', pos: '50% 50%', tpos: '50% 50%',
+      alt: 'Vista do alto da piscina do Balneario Nuevo Horizonte, capa do projeto',
+      url: 'https://previews-blond.vercel.app/projetos/balneario-nuevo-horizonte/' }
   ];
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function imgSm(p) { return p.img.replace('-home.jpg', '-home-960.jpg'); }
@@ -2200,8 +2206,8 @@
         grid.classList.toggle('filtered', f !== 'todos');
         if (pfCount) {
           pfCount.textContent = f === 'todos'
-            ? 'Mostrando os 15 projetos.'
-            : 'Mostrando ' + shown + ' de 15 projetos.';
+            ? 'Mostrando os 16 projetos.'
+            : 'Mostrando ' + shown + ' de 16 projetos.';
         }
       });
     });
